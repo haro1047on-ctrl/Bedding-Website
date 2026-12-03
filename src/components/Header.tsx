@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ShoppingBag, Search, Menu, X, ArrowRight, ChevronDown, ChevronRight, Sparkles } from 'lucide-react';
 import { BeddingCategory } from '../types';
+import { LoomhouseLockup, LoomhouseWordmark } from './LoomhouseLogo';
 
 interface HeaderProps {
   cartCount: number;
@@ -160,21 +161,21 @@ export const Header: React.FC<HeaderProps> = ({
     >
       
       {/* 
-        Announcement Strip: MORFE Ticker (#E6EFB4 / #4B262B)
+        Announcement Strip: Loomhouse Ticker (#2C1F16 Deep Brown / #EBDEC7 Warm Beige)
       */}
       <div 
-        className="w-full py-2 px-3 sm:px-6 text-center transition-colors duration-300 pointer-events-auto bg-[#E6EFB4] text-[#4B262B] border-b border-[#d8e49e] font-grotesque text-xs font-medium"
+        className="w-full py-2 px-3 sm:px-6 text-center transition-colors duration-300 pointer-events-auto bg-[#2C1F16] text-[#EBDEC7] border-b border-[#C8BAAF]/25 font-grotesque text-xs font-medium"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center justify-between text-[10px] sm:text-xs">
-          <span className="hidden md:inline font-semibold tracking-wider uppercase">
-            MORFE Atelier
+          <span className="hidden md:inline font-semibold tracking-[0.2em] uppercase text-[#C8BAAF]">
+            Loomhouse
           </span>
           <div className="mx-auto flex items-center space-x-2 truncate font-medium">
-            <span className="truncate">Thoughtfully made for everyday comfort</span>
+            <span className="truncate">Textiles · Home · Living — Thoughtfully crafted for everyday comfort</span>
             <span>·</span>
             <button 
               type="button" 
-              className="underline cursor-pointer flex-shrink-0 font-semibold hover:opacity-80" 
+              className="underline decoration-[#C8BAAF] underline-offset-2 cursor-pointer flex-shrink-0 font-semibold hover:text-white" 
               onClick={() => handleCategoryClick('all')}
             >
               Shop Bedding
@@ -182,7 +183,7 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="hidden sm:inline">·</span>
             <span className="hidden sm:inline">Complimentary express delivery over Rs. 15,000</span>
           </div>
-          <span className="hidden md:inline font-semibold tracking-wider">
+          <span className="hidden md:inline font-semibold tracking-wider text-[#C8BAAF]">
             PKR (Rs.)
           </span>
         </div>
@@ -196,7 +197,7 @@ export const Header: React.FC<HeaderProps> = ({
         className={`w-full transition-all duration-300 pointer-events-auto ${
           isTransparent
             ? 'bg-transparent text-chalk border-b border-white/10'
-            : 'bg-porcelain/98 backdrop-blur-md text-umber border-b border-sand-border shadow-subtle'
+            : 'bg-[#EBDEC7]/95 backdrop-blur-md text-umber border-b border-sand-border shadow-subtle'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-3 pb-3 sm:pb-3.5">
@@ -217,26 +218,27 @@ export const Header: React.FC<HeaderProps> = ({
                 <Menu className="w-5 h-5 stroke-[1.5]" />
               </button>
               <span className={`hidden lg:inline text-[11px] font-grotesque tracking-[0.2em] uppercase transition-colors ${
-                isTransparent ? 'text-chalk/75' : 'text-umber/60'
+                isTransparent ? 'text-chalk/80' : 'text-umber/70'
               }`}>
-                Est. 2026 · Melbourne &amp; Lahore
+                Textiles · Home · Living
               </span>
             </div>
 
-            {/* Centered Brand Wordmark: MORFE */}
+            {/* Centered Brand Wordmark: Loomhouse */}
             <div className="flex-1 text-center flex justify-center items-center">
               <button
                 type="button"
                 data-testid="header-logo-button"
                 onClick={onNavigateHome}
                 className="group inline-flex flex-col items-center focus:outline-none py-1 focus-visible:ring-1 focus-visible:ring-umber"
-                aria-label="MORFE Homepage"
+                aria-label="Loomhouse Homepage"
               >
-                <span className={`font-sans font-bold text-lg sm:text-2xl tracking-[0.26em] uppercase transition-colors ${
-                  isTransparent ? 'text-chalk drop-shadow-sm group-hover:text-white' : 'text-umber group-hover:text-soft-graphite'
-                }`}>
-                  MORFE
-                </span>
+                <LoomhouseLockup
+                  className={`h-8 sm:h-10 w-auto transition-colors ${
+                    isTransparent ? 'text-[#EBDEC7] drop-shadow-sm group-hover:text-white' : 'text-[#2C1F16] group-hover:text-[#2C1F16]/80'
+                  }`}
+                />
+                <span className="sr-only">Loomhouse</span>
               </button>
             </div>
 
@@ -325,7 +327,9 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <span>Bed Studio</span>
-              <span className="text-[9px] uppercase tracking-wider font-bold text-terracotta bg-terracotta/10 px-1 py-0.2 rounded-xs">
+              <span className={`text-[9px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded-xs ${
+                isTransparent ? 'bg-[#EBDEC7] text-[#2C1F16]' : 'bg-[#2C1F16] text-[#EBDEC7]'
+              }`}>
                 New
               </span>
             </button>
@@ -433,7 +437,7 @@ export const Header: React.FC<HeaderProps> = ({
         {shopMenuOpen && (
           <div 
             id="desktop-mega-menu-panel"
-            className="w-full bg-porcelain/98 backdrop-blur-md border-b border-sand-border shadow-elevated transition-all animate-fadeIn z-50 text-left pointer-events-auto"
+            className="w-full bg-[#EBDEC7]/95 backdrop-blur-md border-b border-sand-border shadow-elevated transition-all animate-fadeIn z-50 text-left pointer-events-auto"
             onMouseEnter={handleShopMouseEnter}
             onMouseLeave={handleShopMouseLeave}
           >
@@ -538,10 +542,10 @@ export const Header: React.FC<HeaderProps> = ({
                   </ul>
 
                   <div className="mt-6 pt-4 border-t border-sand-border/60">
-                    <div className="bg-oat/30 p-2.5 rounded-sm border border-sand-border">
-                      <span className="text-[10px] uppercase tracking-wider font-semibold text-terracotta block">Sleep Trial</span>
-                      <p className="text-[11px] text-umber/70 mt-0.5 leading-snug">
-                        100 nights to wash, sleep and live in your bedding.
+                    <div className="bg-[#C8BAAF]/25 p-2.5 rounded-sm border border-[#C8BAAF]">
+                      <span className="text-[10px] uppercase tracking-wider font-semibold text-[#2C1F16] block">Loomhouse Craft</span>
+                      <p className="text-[11px] text-[#2C1F16]/80 mt-0.5 leading-snug">
+                        Pure natural cotton and flax fibres tailored for everyday living.
                       </p>
                     </div>
                   </div>
@@ -578,8 +582,8 @@ export const Header: React.FC<HeaderProps> = ({
                 {/* Column 5: Curated Editorial Showcase Card */}
                 <div className="bg-porcelain border border-sand-border p-4.5 rounded-sm flex flex-col justify-between shadow-xs">
                   <div>
-                    <span className="text-[9px] tracking-[0.2em] uppercase font-bold text-terracotta block">
-                      Atelier Edit
+                    <span className="text-[9px] tracking-[0.2em] uppercase font-bold text-umber block">
+                      Loomhouse Edit
                     </span>
                     <h4 className="font-serif text-lg text-umber mt-1 font-normal leading-tight">
                       Darcy Corduroy in Russet
@@ -649,8 +653,8 @@ export const Header: React.FC<HeaderProps> = ({
               {/* Header inside drawer */}
               <div className="flex items-center justify-between pb-5 border-b border-sand-border">
                 <div>
-                  <span className="font-sans font-bold text-xl tracking-[0.22em] text-umber uppercase block">MORFE</span>
-                  <p className="text-[10px] tracking-wider uppercase text-umber/60 mt-0.5">The Quiet Atelier · Est. 2026</p>
+                  <LoomhouseWordmark className="h-6 w-auto text-[#2C1F16]" />
+                  <p className="text-[10px] tracking-[0.22em] uppercase text-[#2C1F16]/70 mt-1">TEXTILES | HOME | LIVING</p>
                 </div>
                 <button
                   type="button"
@@ -702,7 +706,7 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <div className="flex items-center space-x-2">
                     <span className="font-medium">Bed Studio</span>
-                    <span className="text-[9px] uppercase tracking-wider font-bold text-terracotta bg-terracotta/15 px-1.5 py-0.5 rounded-full">
+                    <span className="text-[9px] uppercase tracking-wider font-bold text-[#EBDEC7] bg-[#2C1F16] px-1.5 py-0.5 rounded-full">
                       New
                     </span>
                   </div>
@@ -793,10 +797,10 @@ export const Header: React.FC<HeaderProps> = ({
                   )}
                 </div>
 
-                {/* Section 4: The Atelier & Information */}
+                {/* Section 4: Loomhouse & Information */}
                 <div className="pt-2 space-y-1 text-sm font-sans">
-                  <p className="text-[10px] uppercase tracking-widest text-umber/50 font-semibold mb-2">
-                    The Atelier
+                  <p className="text-[10px] uppercase tracking-widest text-umber/60 font-semibold mb-2">
+                    Loomhouse
                   </p>
 
                   <button
@@ -834,7 +838,7 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => handleScrollToSection('atelier-journal')}
                     className="w-full min-h-[44px] flex items-center text-left py-2 text-soft-graphite hover:text-olive-ink"
                   >
-                    The Atelier Journal
+                    The Journal
                   </button>
                 </div>
 
@@ -842,9 +846,9 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Mobile Drawer Footer */}
-            <div className="pt-6 border-t border-sand-border text-xs text-umber/60 space-y-1 font-sans">
+            <div className="pt-6 border-t border-sand-border text-xs text-umber/75 space-y-1 font-sans">
               <p className="font-semibold text-umber">PKR (Rs.) · Complimentary express delivery over Rs. 15,000</p>
-              <p>100-Night Sleep Trial on all bedding sets</p>
+              <p>Textiles · Home · Living — Pure Natural Fibres</p>
             </div>
           </div>
         </div>

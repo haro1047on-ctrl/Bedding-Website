@@ -257,9 +257,9 @@ async function run() {
       `);
     }
 
-    // Helper: Return to home view via CDP pointer click on the MORFE logo
+    // Helper: Return to home view via CDP pointer click on the Loomhouse logo
     async function navigateHomeCdp() {
-      const logo = await getElementCenter('header button[aria-label="MORFE Homepage"]');
+      const logo = await getElementCenter('header button[aria-label="Loomhouse Homepage"]');
       if (logo) {
         await cdpClick(logo.x, logo.y);
         await new Promise(r => setTimeout(r, 400));
@@ -277,7 +277,7 @@ async function run() {
           const hero = document.querySelector('section');
           const categorySection = document.querySelector('#category-discovery-section');
           const vignettesSection = document.querySelector('#editorial-vignettes-section');
-          const brandTitle = document.querySelector('header button span')?.textContent?.trim();
+          const brandTitle = document.querySelector('header button[data-testid="header-logo-button"] span')?.textContent?.trim();
           return {
             hasHeader: !!header,
             hasHero: !!hero,
@@ -291,7 +291,7 @@ async function run() {
       assert(hydrationState && hydrationState.hasHeader, 'Storefront header mounted in DOM');
       assert(hydrationState && hydrationState.hasCategorySection, 'Category discovery section mounted in DOM');
       assert(hydrationState && hydrationState.hasVignettesSection, 'Editorial vignettes section mounted in DOM');
-      assert(hydrationState && hydrationState.brandTitle === 'MORFE', 'Brand wordmark "MORFE" rendered in header');
+      assert(hydrationState && hydrationState.brandTitle === 'Loomhouse', 'Brand wordmark "Loomhouse" rendered in header');
 
       // -------------------------------------------------------------
       // 2. Desktop Mega-Menu Hover & Pointer Transit
@@ -440,7 +440,7 @@ async function run() {
             judeOrganic: text.includes('Jude Organic Cotton') && text.includes('Crisp Certified Organic'),
             frankieFlannelette: text.includes('Frankie Flannelette') && text.includes('Brushed Cozy Warmth'),
             leoWashed: text.includes('Leo Washed Cotton') && text.includes('Soft Lived-In Finish'),
-            editorialCard: text.includes('Darcy Corduroy in Russet') && text.includes('Atelier Edit'),
+            editorialCard: text.includes('Darcy Corduroy in Russet') && text.includes('Loomhouse Edit'),
             hasCardImage: !!img && img.complete && img.naturalWidth > 0,
             hasCardButton: text.includes('Explore Darcy Corduroy')
           };

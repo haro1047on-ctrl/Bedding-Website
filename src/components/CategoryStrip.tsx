@@ -21,7 +21,7 @@ export const CategoryStrip: React.FC<CategoryStripProps> = ({
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
-  // The comprehensive categories matching Sheet Society reference
+  // The comprehensive categories for Loomhouse
   const categoryPills: CategoryPill[] = [
     { label: 'All Bedding', value: 'all', count: 167 },
     { label: 'Quilt Covers', value: 'Quilt Covers', count: 15 },

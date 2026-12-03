@@ -24,7 +24,7 @@ export const FabricCareModal: React.FC<FabricCareModalProps> = ({ isOpen, onClos
           <div className="flex items-center justify-between pb-6 border-b border-sand-border">
             <div>
               <span className="text-[10px] uppercase tracking-widest text-olive-ink font-sans font-medium">
-                Atelier Maintenance Protocols
+                Loomhouse Maintenance Protocols
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-umber font-normal mt-0.5">
                 Caring for Natural Linen & Percale
@@ -95,7 +95,7 @@ export const FabricCareModal: React.FC<FabricCareModalProps> = ({ isOpen, onClos
                   04. The Ironing Philosophy: Leave It in the Cupboard
                 </h4>
                 <p>
-                  SEREIN linens are stone-washed specifically to create an organic, lived-in texture. The soft ripples and gentle folds are the defining hallmark of relaxed European luxury. If you prefer a crisp hotel look, iron while still slightly damp using steam.
+                  Loomhouse linens are stone-washed specifically to create an organic, lived-in texture. The soft ripples and gentle folds are the defining hallmark of relaxed European luxury. If you prefer a crisp hotel look, iron while still slightly damp using steam.
                 </p>
               </div>
             </div>

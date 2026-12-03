@@ -40,11 +40,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const handleApplyPromo = (e: React.FormEvent) => {
     e.preventDefault();
     setPromoError('');
-    if (promoCode.trim().toUpperCase() === 'ATELIER10') {
+    const code = promoCode.trim().toUpperCase();
+    if (code === 'LOOMHOUSE10' || code === 'ATELIER10') {
       setPromoDiscount(0.10);
       setPromoApplied(true);
     } else {
-      setPromoError('Please enter a valid code (Try: ATELIER10)');
+      setPromoError('Please enter a valid code (Try: LOOMHOUSE10)');
     }
   };
 
@@ -231,7 +232,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       type="text"
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value)}
-                      placeholder="Privilege code (try ATELIER10)"
+                      placeholder="Privilege code (try LOOMHOUSE10)"
                       className="w-full px-3 py-2 bg-chalk border border-sand-border text-xs text-soft-graphite uppercase placeholder:normal-case focus:outline-none focus:border-umber"
                     />
                   </div>
@@ -244,7 +245,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </form>
               ) : (
                 <div className="flex items-center justify-between text-xs text-olive-ink font-sans bg-olive-ink/10 p-2.5 border border-olive-ink/20">
-                  <span>Privilege Code ATELIER10 Applied (10% Off)</span>
+                  <span>Privilege Code {promoCode.trim().toUpperCase() || 'LOOMHOUSE10'} Applied (10% Off)</span>
                   <button onClick={() => { setPromoApplied(false); setPromoDiscount(0); }} className="text-umber/60 hover:text-umber text-[11px] underline">
                     Remove
                   </button>
@@ -291,9 +292,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
 
-              <div className="text-center text-[11px] text-umber/60 font-sans flex items-center justify-center space-x-2">
+              <div className="text-center text-[11px] text-umber/70 font-sans flex items-center justify-center space-x-2">
                 <ShieldCheck className="w-3.5 h-3.5 text-olive-ink" />
-                <span>100-Night Guarantee · Direct Atelier Fulfillment</span>
+                <span>Direct Loomhouse Fulfillment · 100% Natural Fibres</span>
               </div>
 
             </div>

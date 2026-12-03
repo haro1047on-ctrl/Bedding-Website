@@ -24,7 +24,7 @@ const HERO_SLIDES: SlideData[] = [
     primaryAction: 'shop-bedding',
     secondaryAction: 'explore-collection',
     image: '/assets/sheetsociety-catalog/bed-sheets/corduroy-bedding-russet-01.jpg',
-    alt: 'MORFE Darcy Corduroy and Eve Linen bedding styled in natural light',
+    alt: 'Loomhouse Darcy Corduroy and Eve Linen bedding styled in natural light',
     objectPosition: 'center 36%',
   },
   {
@@ -36,7 +36,7 @@ const HERO_SLIDES: SlideData[] = [
     primaryAction: 'discover-linen',
     secondaryAction: 'explore-details',
     image: '/assets/sheetsociety-catalog/quilt-covers/corduroy-quilt-cover-hunter-green-01.jpg',
-    alt: 'MORFE Darcy Corduroy quilt cover in Hunter Green styled in natural light',
+    alt: 'Loomhouse Darcy Corduroy quilt cover in Hunter Green styled in natural light',
     objectPosition: 'center 38%',
   },
   {
@@ -48,7 +48,7 @@ const HERO_SLIDES: SlideData[] = [
     primaryAction: 'shop-bedroom',
     secondaryAction: 'view-all',
     image: '/assets/sheetsociety-catalog/bed-sheets/linen-bedding-warm-white-01.jpg',
-    alt: 'MORFE French flax linen bedding in Warm White and Cloud',
+    alt: 'Loomhouse French flax linen bedding in Warm White and Cloud',
     objectPosition: 'center 40%',
   },
 ];
@@ -260,7 +260,7 @@ export const Hero: React.FC<HeroProps> = ({
 
   return (
     <section
-      className="relative w-full h-[100svh] min-h-[640px] sm:min-h-[680px] overflow-hidden bg-[#000000] select-none font-grotesque"
+      className="relative w-full h-[100svh] min-h-[640px] sm:min-h-[680px] overflow-hidden bg-[#2C1F16] select-none font-grotesque"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onMouseEnter={() => setIsHovered(true)}
@@ -268,7 +268,7 @@ export const Hero: React.FC<HeroProps> = ({
       onFocusCapture={() => setIsFocused(true)}
       onBlurCapture={() => setIsFocused(false)}
       aria-roledescription="carousel"
-      aria-label="MORFE Bedding Campaign Showcase"
+      aria-label="Loomhouse Bedding Campaign Showcase"
     >
       {/* Smooth Crossfading Slide Images with Subtle Zoom Effect */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
@@ -313,13 +313,13 @@ export const Hero: React.FC<HeroProps> = ({
         >
           {/* Eyebrow Line */}
           <div className="inline-flex items-center space-x-2.5 mb-2 sm:mb-3.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E6EFB4] flex-shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EBDEC7] flex-shrink-0" />
             <span className="font-grotesque text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/90 font-medium">
               {currentSlide.eyebrow}
             </span>
           </div>
 
-          {/* Main Campaign Headline in Awesome Serif */}
+          {/* Main Campaign Headline in Acros */}
           <h1 className="font-awesome text-[1.95rem] sm:text-5xl lg:text-[3.8rem] text-white font-normal leading-[1.08] tracking-tight text-balance mb-4 sm:mb-8 drop-shadow-md">
             {currentSlide.headline}
           </h1>
@@ -330,10 +330,10 @@ export const Hero: React.FC<HeroProps> = ({
             <button
               type="button"
               onClick={() => handlePrimaryClick(currentSlide.primaryAction)}
-              className="px-6 sm:px-8 py-3.5 sm:py-4 bg-white text-[#000000] hover:bg-[#fbf9f6] text-xs font-grotesque uppercase tracking-[0.2em] font-semibold transition-all duration-200 flex items-center justify-center space-x-2 shadow-md group text-center rounded-full"
+              className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#EBDEC7] text-[#2C1F16] hover:bg-white text-xs font-grotesque uppercase tracking-[0.2em] font-semibold transition-all duration-200 flex items-center justify-center space-x-2 shadow-md group text-center rounded-full"
             >
               <span>{currentSlide.primaryCtaText}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#000000] group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#2C1F16] group-hover:translate-x-0.5 transition-transform" />
             </button>
 
             {/* Secondary CTA */}

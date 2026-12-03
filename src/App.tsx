@@ -179,7 +179,7 @@ export function App() {
   };
 
   const handleCheckout = () => {
-    alert('Thank you for exploring SEREIN Atelier! All orders are packaged in reusable linen pouches with complimentary express delivery across Pakistan.');
+    alert('Thank you for exploring Loomhouse! All orders are packaged in reusable natural linen pouches with complimentary express delivery.');
   };
 
   // Navigation handlers
@@ -269,8 +269,8 @@ export function App() {
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-umber text-porcelain px-5 py-3 shadow-elevated border border-umber-dark/50 text-xs font-sans flex items-center space-x-2 animate-fadeIn rounded-sm">
-          <span className="w-2 h-2 rounded-full bg-olive-ink"></span>
+        <div className="fixed bottom-6 right-6 z-50 bg-[#2C1F16] text-[#EBDEC7] px-5 py-3 shadow-elevated border border-[#C8BAAF]/40 text-xs font-sans flex items-center space-x-2 animate-fadeIn rounded-sm">
+          <span className="w-2 h-2 rounded-full bg-[#EBDEC7]"></span>
           <span>{toastMessage}</span>
         </div>
       )}
@@ -311,12 +311,12 @@ export function App() {
               activeCategory={catalogCategory}
             />
 
-            {/* 3. Brand Story / Atelier Manifesto (Deliberate editorial pause) */}
+            {/* 3. Brand Story / Loomhouse Manifesto (Deliberate editorial pause) */}
             <div id="atelier-manifesto">
               <AtelierManifesto onOpenMaterialGuide={() => setCareGuideOpen(true)} />
             </div>
 
-            {/* 4. Atelier Bestsellers Single-Row Horizontal Sliding Rail */}
+            {/* 4. Loomhouse Bestsellers Single-Row Horizontal Sliding Rail */}
             <BestsellersRail
               products={PRODUCTS}
               onSelectProduct={handleSelectProduct}
@@ -348,7 +348,7 @@ export function App() {
             {/* 8. Verified Customer Reviews */}
             <ReviewsSection />
 
-            {/* 9. The Atelier Journal */}
+            {/* 9. The Loomhouse Journal */}
             <div id="atelier-journal">
               <JournalSection onSelectArticle={(article) => setSelectedArticle(article)} />
             </div>

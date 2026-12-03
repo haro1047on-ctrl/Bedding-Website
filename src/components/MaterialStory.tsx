@@ -7,7 +7,7 @@ interface MaterialStoryProps {
 }
 
 export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide }) => {
-  const [activeMaterialId, setActiveMaterialId] = useState<string>('flax-linen');
+  const [activeMaterialId, setActiveMaterialId] = useState<string>(() => MATERIAL_SPECS[0]?.id || 'eve-linen');
 
   const activeMaterial = MATERIAL_SPECS.find(m => m.id === activeMaterialId) || MATERIAL_SPECS[0];
 

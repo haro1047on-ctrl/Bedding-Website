@@ -255,51 +255,51 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   };
 
   return (
-    <div className="w-full bg-[#fbf9f6] min-h-screen pb-24 pt-28 sm:pt-32 font-grotesque text-[#000000]">
+    <div className="w-full bg-[#EBDEC7] min-h-screen pb-24 pt-28 sm:pt-32 font-grotesque text-[#2C1F16]">
       
       {/* Editorial Title Banner */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-4 pb-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center space-x-2 text-xs font-grotesque text-[#000000]/50 mb-3" aria-label="Breadcrumb">
-          <button onClick={onNavigateHome} className="hover:text-[#000000] transition-colors">
+        <nav className="flex items-center space-x-2 text-xs font-grotesque text-[#2C1F16]/65 mb-3" aria-label="Breadcrumb">
+          <button onClick={onNavigateHome} className="hover:text-[#2C1F16] transition-colors">
             Home
           </button>
           <span>/</span>
-          <span className="text-[#000000]/70">Bedding</span>
+          <span className="text-[#2C1F16]/70">Bedding</span>
           {filters.categories.length > 0 && (
             <>
               <span>/</span>
-              <span className="text-[#000000] font-medium">{getCategoryTitle()}</span>
+              <span className="text-[#2C1F16] font-medium">{getCategoryTitle()}</span>
             </>
           )}
         </nav>
 
         {/* Title and Short Narrative */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#e5e5e5]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#C8BAAF]">
           <div>
-            <h1 className="font-awesome text-4xl sm:text-5xl lg:text-6xl text-[#000000] font-normal tracking-tight">
+            <h1 className="font-awesome text-4xl sm:text-5xl lg:text-6xl text-[#2C1F16] font-normal tracking-tight">
               {getCategoryTitle()}
             </h1>
-            <p className="text-xs sm:text-sm text-[#000000]/70 font-grotesque mt-2.5 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#2C1F16]/70 font-grotesque mt-2.5 max-w-2xl leading-relaxed">
               {getCategoryDescription()}
             </p>
           </div>
 
-          <div data-testid="product-count-badge" className="text-xs font-grotesque text-[#000000]/60 whitespace-nowrap self-start md:self-end">
-            Showing <strong className="text-[#000000] font-medium">{filteredProducts.length}</strong> products
+          <div data-testid="product-count-badge" className="text-xs font-grotesque text-[#2C1F16]/75 whitespace-nowrap self-start md:self-end">
+            Showing <strong className="text-[#2C1F16] font-medium">{filteredProducts.length}</strong> products
           </div>
         </div>
 
-        {/* MORFE Horizontal Category Pill Strip */}
-        <div className="py-4 flex items-center space-x-2 overflow-x-auto no-scrollbar border-b border-[#e5e5e5]">
+        {/* Loomhouse Horizontal Category Pill Strip */}
+        <div className="py-4 flex items-center space-x-2 overflow-x-auto no-scrollbar border-b border-[#C8BAAF]">
           <button
             type="button"
             data-testid="pill-category-all"
             onClick={() => updateFilters(prev => ({ ...prev, categories: [] }))}
             className={`px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-all duration-150 ${
               filters.categories.length === 0
-                ? 'bg-[#000000] text-[#fbf9f6] shadow-sm'
-                : 'bg-white border border-[#e5e5e5] text-[#000000] hover:border-[#000000]'
+                ? 'bg-[#2C1F16] text-[#EBDEC7] shadow-sm'
+                : 'bg-white border border-[#C8BAAF] text-[#2C1F16] hover:border-[#2C1F16]'
             }`}
           >
             All Bedding
@@ -315,12 +315,12 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 onClick={() => toggleCategory(cat.value)}
                 className={`px-4 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-all duration-150 flex items-center space-x-1.5 ${
                   isActive
-                    ? 'bg-[#000000] text-[#fbf9f6] shadow-sm'
-                    : 'bg-white border border-[#e5e5e5] text-[#000000] hover:border-[#000000]'
+                    ? 'bg-[#2C1F16] text-[#EBDEC7] shadow-sm'
+                    : 'bg-white border border-[#C8BAAF] text-[#2C1F16] hover:border-[#2C1F16]'
                 }`}
               >
                 <span>{cat.label}</span>
-                <span className={`text-[10px] ${isActive ? 'text-white/70' : 'text-[#000000]/40'}`}>
+                <span className={`text-[10px] ${isActive ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/60'}`}>
                   ({count})
                 </span>
               </button>
@@ -328,8 +328,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           })}
         </div>
 
-        {/* MORFE Horizontal Filter Dropdown Toolbar */}
-        <div ref={dropdownRef} className="relative py-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e5e5]">
+        {/* Loomhouse Horizontal Filter Dropdown Toolbar */}
+        <div ref={dropdownRef} className="relative py-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#C8BAAF]">
           
           {/* Desktop Filter Dropdown Buttons */}
           <div className="hidden lg:flex items-center space-x-3">
@@ -342,10 +342,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 onClick={() => setActiveDropdown(activeDropdown === 'category' ? null : 'category')}
                 className={`px-3.5 py-2 border rounded-full text-xs font-medium flex items-center space-x-2 transition-colors ${
                   filters.categories.length > 0
-                    ? 'border-[#000000] bg-[#000000] text-white'
+                    ? 'border-[#2C1F16] bg-[#2C1F16] text-[#EBDEC7]'
                     : activeDropdown === 'category'
-                    ? 'border-[#000000] bg-white text-[#000000]'
-                    : 'border-[#e5e5e5] bg-white text-[#000000] hover:border-[#000000]'
+                    ? 'border-[#2C1F16] bg-white text-[#2C1F16]'
+                    : 'border-[#C8BAAF] bg-white text-[#2C1F16] hover:border-[#2C1F16]'
                 }`}
               >
                 <span>Category {filters.categories.length > 0 ? `(${filters.categories.length})` : ''}</span>
@@ -353,9 +353,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               </button>
 
               {activeDropdown === 'category' && (
-                <div data-testid="dropdown-menu-category" className="absolute top-full left-0 mt-2 w-72 bg-white border border-[#e5e5e5] shadow-xl p-3.5 z-30 rounded-md max-h-96 overflow-y-auto">
+                <div data-testid="dropdown-menu-category" className="absolute top-full left-0 mt-2 w-72 bg-white border border-[#C8BAAF] shadow-xl p-3.5 z-30 rounded-md max-h-96 overflow-y-auto">
                   <div className="flex items-center justify-between mb-2.5 px-1 border-b border-sand-border/40 pb-2">
-                    <span className="text-[11px] font-semibold text-[#000000]/60 uppercase tracking-wider">
+                    <span className="text-[11px] font-semibold text-[#2C1F16]/75 uppercase tracking-wider">
                       Categories
                     </span>
                     {filters.categories.length > 0 && (
@@ -378,8 +378,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           type="button"
                           data-testid={`option-category-${cat.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                           onClick={() => toggleCategory(cat.value)}
-                          className={`w-full text-left px-2.5 py-1.5 text-xs rounded hover:bg-[#fbf9f6] flex items-center justify-between transition-colors ${
-                            isSelected ? 'font-semibold text-[#000000] bg-[#fbf9f6]' : 'text-[#000000]/80'
+                          className={`w-full text-left px-2.5 py-1.5 text-xs rounded hover:bg-[#EBDEC7]/45 flex items-center justify-between transition-colors ${
+                            isSelected ? 'font-semibold text-[#2C1F16] bg-[#EBDEC7]/65' : 'text-[#2C1F16]/85'
                           }`}
                         >
                           <div className="flex items-center space-x-2">
@@ -405,10 +405,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 onClick={() => setActiveDropdown(activeDropdown === 'material' ? null : 'material')}
                 className={`px-3.5 py-2 border rounded-full text-xs font-medium flex items-center space-x-2 transition-colors ${
                   filters.materials.length > 0
-                    ? 'border-[#000000] bg-[#000000] text-white'
+                    ? 'border-[#2C1F16] bg-[#2C1F16] text-[#EBDEC7]'
                     : activeDropdown === 'material'
-                    ? 'border-[#000000] bg-white text-[#000000]'
-                    : 'border-[#e5e5e5] bg-white text-[#000000] hover:border-[#000000]'
+                    ? 'border-[#2C1F16] bg-white text-[#2C1F16]'
+                    : 'border-[#C8BAAF] bg-white text-[#2C1F16] hover:border-[#2C1F16]'
                 }`}
               >
                 <span>Fabric {filters.materials.length > 0 ? `(${filters.materials.length})` : ''}</span>
@@ -416,9 +416,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               </button>
 
               {activeDropdown === 'material' && (
-                <div data-testid="dropdown-menu-material" className="absolute top-full left-0 mt-2 w-72 bg-white border border-[#e5e5e5] shadow-xl p-3.5 z-30 rounded-md max-h-96 overflow-y-auto">
+                <div data-testid="dropdown-menu-material" className="absolute top-full left-0 mt-2 w-72 bg-white border border-[#C8BAAF] shadow-xl p-3.5 z-30 rounded-md max-h-96 overflow-y-auto">
                   <div className="flex items-center justify-between mb-2.5 px-1 border-b border-sand-border/40 pb-2">
-                    <span className="text-[11px] font-semibold text-[#000000]/60 uppercase tracking-wider">
+                    <span className="text-[11px] font-semibold text-[#2C1F16]/75 uppercase tracking-wider">
                       Select Fabric
                     </span>
                     {filters.materials.length > 0 && (
@@ -441,8 +441,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           type="button"
                           data-testid={`option-material-${mat.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                           onClick={() => toggleMaterial(mat.value)}
-                          className={`w-full text-left px-2.5 py-1.5 text-xs rounded hover:bg-[#fbf9f6] flex items-center justify-between transition-colors ${
-                            isSelected ? 'font-semibold text-[#000000] bg-[#fbf9f6]' : 'text-[#000000]/80'
+                          className={`w-full text-left px-2.5 py-1.5 text-xs rounded hover:bg-[#EBDEC7]/45 flex items-center justify-between transition-colors ${
+                            isSelected ? 'font-semibold text-[#2C1F16] bg-[#EBDEC7]/65' : 'text-[#2C1F16]/85'
                           }`}
                         >
                           <div className="flex items-center space-x-2">
@@ -468,10 +468,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 onClick={() => setActiveDropdown(activeDropdown === 'color' ? null : 'color')}
                 className={`px-3.5 py-2 border rounded-full text-xs font-medium flex items-center space-x-2 transition-colors ${
                   filters.colors.length > 0
-                    ? 'border-[#000000] bg-[#000000] text-white'
+                    ? 'border-[#2C1F16] bg-[#2C1F16] text-[#EBDEC7]'
                     : activeDropdown === 'color'
-                    ? 'border-[#000000] bg-white text-[#000000]'
-                    : 'border-[#e5e5e5] bg-white text-[#000000] hover:border-[#000000]'
+                    ? 'border-[#2C1F16] bg-white text-[#2C1F16]'
+                    : 'border-[#C8BAAF] bg-white text-[#2C1F16] hover:border-[#2C1F16]'
                 }`}
               >
                 <span>Colour {filters.colors.length > 0 ? `(${filters.colors.length})` : ''}</span>
@@ -479,9 +479,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               </button>
 
               {activeDropdown === 'color' && (
-                <div data-testid="dropdown-menu-color" className="absolute top-full left-0 mt-2 w-80 bg-white border border-[#e5e5e5] shadow-xl p-3.5 z-30 rounded-md max-h-96 overflow-y-auto">
+                <div data-testid="dropdown-menu-color" className="absolute top-full left-0 mt-2 w-80 bg-white border border-[#C8BAAF] shadow-xl p-3.5 z-30 rounded-md max-h-96 overflow-y-auto">
                   <div className="flex items-center justify-between mb-2.5 px-1 border-b border-sand-border/40 pb-2">
-                    <span className="text-[11px] font-semibold text-[#000000]/60 uppercase tracking-wider">
+                    <span className="text-[11px] font-semibold text-[#2C1F16]/75 uppercase tracking-wider">
                       Palette Swatches
                     </span>
                     {filters.colors.length > 0 && (
@@ -504,13 +504,13 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           type="button"
                           data-testid={`option-color-${c.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                           onClick={() => toggleColor(c.label)}
-                          className={`text-left px-2 py-1.5 text-xs rounded hover:bg-[#fbf9f6] flex items-center justify-between transition-colors ${
-                            isSelected ? 'font-semibold bg-[#fbf9f6] text-[#000000]' : 'text-[#000000]/80'
+                          className={`text-left px-2 py-1.5 text-xs rounded hover:bg-[#EBDEC7]/45 flex items-center justify-between transition-colors ${
+                            isSelected ? 'font-semibold bg-[#EBDEC7] text-[#2C1F16]' : 'text-[#2C1F16]/80'
                           }`}
                         >
                           <div className="flex items-center space-x-2 truncate">
                             <span
-                              className="w-3.5 h-3.5 rounded-full border border-black/15 flex-shrink-0 relative flex items-center justify-center shadow-xs"
+                              className="w-3.5 h-3.5 rounded-full border border-[#2C1F16]/20 flex-shrink-0 relative flex items-center justify-center shadow-xs"
                               style={{ backgroundColor: c.hex }}
                             >
                               {isSelected && <Check className="w-2.5 h-2.5 text-white drop-shadow stroke-[3]" />}
@@ -534,10 +534,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 onClick={() => setActiveDropdown(activeDropdown === 'size' ? null : 'size')}
                 className={`px-3.5 py-2 border rounded-full text-xs font-medium flex items-center space-x-2 transition-colors ${
                   filters.sizes.length > 0
-                    ? 'border-[#000000] bg-[#000000] text-white'
+                    ? 'border-[#2C1F16] bg-[#2C1F16] text-[#EBDEC7]'
                     : activeDropdown === 'size'
-                    ? 'border-[#000000] bg-white text-[#000000]'
-                    : 'border-[#e5e5e5] bg-white text-[#000000] hover:border-[#000000]'
+                    ? 'border-[#2C1F16] bg-white text-[#2C1F16]'
+                    : 'border-[#C8BAAF] bg-white text-[#2C1F16] hover:border-[#2C1F16]'
                 }`}
               >
                 <span>Size {filters.sizes.length > 0 ? `(${filters.sizes.length})` : ''}</span>
@@ -545,9 +545,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               </button>
 
               {activeDropdown === 'size' && (
-                <div data-testid="dropdown-menu-size" className="absolute top-full left-0 mt-2 w-64 bg-white border border-[#e5e5e5] shadow-xl p-3.5 z-30 rounded-md">
+                <div data-testid="dropdown-menu-size" className="absolute top-full left-0 mt-2 w-64 bg-white border border-[#C8BAAF] shadow-xl p-3.5 z-30 rounded-md">
                   <div className="flex items-center justify-between mb-2.5 px-1 border-b border-sand-border/40 pb-2">
-                    <span className="text-[11px] font-semibold text-[#000000]/60 uppercase tracking-wider">
+                    <span className="text-[11px] font-semibold text-[#2C1F16]/75 uppercase tracking-wider">
                       Available Sizes
                     </span>
                     {filters.sizes.length > 0 && (
@@ -570,8 +570,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           type="button"
                           data-testid={`option-size-${s.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                           onClick={() => toggleSize(s.value)}
-                          className={`w-full text-left px-2.5 py-1.5 text-xs rounded hover:bg-[#fbf9f6] flex items-center justify-between transition-colors ${
-                            isSelected ? 'font-semibold text-[#000000] bg-[#fbf9f6]' : 'text-[#000000]/80'
+                          className={`w-full text-left px-2.5 py-1.5 text-xs rounded hover:bg-[#EBDEC7]/45 flex items-center justify-between transition-colors ${
+                            isSelected ? 'font-semibold text-[#2C1F16] bg-[#EBDEC7]/65' : 'text-[#2C1F16]/85'
                           }`}
                         >
                           <div className="flex items-center space-x-2">
@@ -595,7 +595,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 type="button"
                 data-testid="clear-filters-toolbar"
                 onClick={clearAllFilters}
-                className="text-xs text-[#000000]/60 underline hover:text-[#000000] flex items-center space-x-1 pl-2 transition-colors cursor-pointer"
+                className="text-xs text-[#2C1F16]/75 underline hover:text-[#2C1F16] flex items-center space-x-1 pl-2 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Clear ({activeFiltersCount})</span>
@@ -609,7 +609,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             type="button"
             data-testid="mobile-filter-open"
             onClick={() => setMobileFiltersOpen(true)}
-            className="lg:hidden px-4 py-2 bg-white border border-[#e5e5e5] text-xs font-medium text-[#000000] flex items-center space-x-2 rounded-full cursor-pointer hover:border-[#000000] transition-colors"
+            className="lg:hidden px-4 py-2 bg-white border border-[#C8BAAF] text-xs font-medium text-[#2C1F16] flex items-center space-x-2 rounded-full cursor-pointer hover:border-[#2C1F16] transition-colors"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>Filters {activeFiltersCount > 0 ? `(${activeFiltersCount})` : ''}</span>
@@ -617,12 +617,12 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
           {/* Sort By Dropdown (Right Side) */}
           <div className="flex items-center space-x-2 text-xs font-grotesque">
-            <span className="text-[#000000]/60">Sort:</span>
+            <span className="text-[#2C1F16]/75">Sort:</span>
             <select
               data-testid="sort-select"
               value={filters.sortBy}
               onChange={(e) => handleSortChange(e.target.value as any)}
-              className="bg-white border border-[#e5e5e5] text-xs text-[#000000] py-2 px-3 rounded-full focus:outline-none focus:border-[#000000] cursor-pointer"
+              className="bg-white border border-[#C8BAAF] text-xs text-[#2C1F16] py-2 px-3 rounded-full focus:outline-none focus:border-[#2C1F16] cursor-pointer"
             >
               <option value="featured">Featured</option>
               <option value="price-low">Price: Low to High (PKR)</option>
@@ -635,8 +635,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
         {/* DELIVERABLE: Active Filter Chips Row */}
         {activeFiltersCount > 0 && (
-          <div data-testid="active-filter-chips" className="py-3 flex flex-wrap items-center gap-2 border-b border-[#e5e5e5] animate-fadeIn">
-            <span className="text-[11px] uppercase tracking-wider text-[#000000]/60 font-semibold mr-1">
+          <div data-testid="active-filter-chips" className="py-3 flex flex-wrap items-center gap-2 border-b border-[#C8BAAF] animate-fadeIn">
+            <span className="text-[11px] uppercase tracking-wider text-[#2C1F16]/75 font-semibold mr-1">
               Active:
             </span>
             {filters.categories.map(cat => (
@@ -648,7 +648,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-full text-umber hover:border-umber hover:bg-oat/20 transition-all cursor-pointer shadow-2xs"
               >
                 <span>{cat}</span>
-                <X className="w-3 h-3 text-[#000000]/50 hover:text-[#000000]" />
+                <X className="w-3 h-3 text-[#2C1F16]/65 hover:text-[#2C1F16]" />
               </button>
             ))}
             {filters.materials.map(mat => (
@@ -660,7 +660,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-full text-umber hover:border-umber hover:bg-oat/20 transition-all cursor-pointer shadow-2xs"
               >
                 <span>Fabric: {mat}</span>
-                <X className="w-3 h-3 text-[#000000]/50 hover:text-[#000000]" />
+                <X className="w-3 h-3 text-[#2C1F16]/65 hover:text-[#2C1F16]" />
               </button>
             ))}
             {filters.colors.map(col => (
@@ -672,7 +672,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-full text-umber hover:border-umber hover:bg-oat/20 transition-all cursor-pointer shadow-2xs"
               >
                 <span>Colour: {col}</span>
-                <X className="w-3 h-3 text-[#000000]/50 hover:text-[#000000]" />
+                <X className="w-3 h-3 text-[#2C1F16]/65 hover:text-[#2C1F16]" />
               </button>
             ))}
             {filters.sizes.map(sz => (
@@ -684,14 +684,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-full text-umber hover:border-umber hover:bg-oat/20 transition-all cursor-pointer shadow-2xs"
               >
                 <span>Size: {sz}</span>
-                <X className="w-3 h-3 text-[#000000]/50 hover:text-[#000000]" />
+                <X className="w-3 h-3 text-[#2C1F16]/65 hover:text-[#2C1F16]" />
               </button>
             ))}
             <button
               type="button"
               data-testid="clear-all-filters"
               onClick={clearAllFilters}
-              className="text-xs text-[#000000]/60 hover:text-[#000000] underline ml-2 py-1 cursor-pointer transition-colors"
+              className="text-xs text-[#2C1F16]/75 hover:text-[#2C1F16] underline ml-2 py-1 cursor-pointer transition-colors"
             >
               Clear All
             </button>
@@ -703,18 +703,18 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       {/* Main Full-Width 4-Column Responsive Grid */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-6">
         {filteredProducts.length === 0 ? (
-          <div className="text-center py-24 bg-white border border-[#e5e5e5] p-8 space-y-3 rounded-md shadow-xs">
-            <h3 className="font-awesome text-3xl text-[#000000] font-normal">
+          <div className="text-center py-24 bg-white border border-[#C8BAAF] p-8 space-y-3 rounded-md shadow-xs">
+            <h3 className="font-awesome text-3xl text-[#2C1F16] font-normal">
               No products found
             </h3>
-            <p className="text-xs text-[#000000]/70 font-grotesque max-w-sm mx-auto leading-relaxed">
+            <p className="text-xs text-[#2C1F16]/70 font-grotesque max-w-sm mx-auto leading-relaxed">
               We couldn't find any bedding items matching your current filters. Try removing some filters or resetting to view all products.
             </p>
             <button
               type="button"
               data-testid="empty-reset-filters"
               onClick={clearAllFilters}
-              className="mt-3 px-6 py-2.5 bg-[#000000] text-white text-xs font-grotesque uppercase tracking-widest hover:bg-[#333333] rounded-full transition-colors cursor-pointer"
+              className="mt-3 px-6 py-2.5 bg-[#2C1F16] text-[#EBDEC7] text-xs font-grotesque uppercase tracking-widest hover:bg-[#2C1F16]/90 rounded-full transition-colors cursor-pointer"
             >
               Reset Filters
             </button>
@@ -737,18 +737,18 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       {mobileFiltersOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div 
-            className="fixed inset-0 bg-[#000000]/50 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-[#2C1F16]/50 backdrop-blur-sm transition-opacity"
             onClick={() => setMobileFiltersOpen(false)}
           />
-          <div data-testid="mobile-filter-drawer" className="fixed inset-y-0 right-0 w-full max-w-xs bg-[#fbf9f6] p-6 shadow-2xl flex flex-col justify-between overflow-y-auto z-10 animate-slideInRight">
+          <div data-testid="mobile-filter-drawer" className="fixed inset-y-0 right-0 w-full max-w-xs bg-[#EBDEC7] p-6 shadow-2xl flex flex-col justify-between overflow-y-auto z-10 animate-slideInRight">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#e5e5e5]">
-                <span className="font-awesome text-2xl text-[#000000] font-normal">Filters</span>
+              <div className="flex items-center justify-between pb-4 border-b border-[#C8BAAF]">
+                <span className="font-awesome text-2xl text-[#2C1F16] font-normal">Filters</span>
                 <button 
                   type="button"
                   data-testid="mobile-filter-close"
                   onClick={() => setMobileFiltersOpen(false)} 
-                  className="p-1 text-[#000000] hover:opacity-70 transition-opacity"
+                  className="p-1 text-[#2C1F16] hover:opacity-70 transition-opacity"
                   aria-label="Close filters"
                 >
                   <X className="w-5 h-5" />
@@ -761,7 +761,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 {/* Categories */}
                 <div>
                   <div className="flex items-center justify-between mb-2.5">
-                    <span className="font-semibold text-[#000000] uppercase tracking-wider block">
+                    <span className="font-semibold text-[#2C1F16] uppercase tracking-wider block">
                       Category
                     </span>
                     {filters.categories.length > 0 && (
@@ -785,11 +785,11 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           data-testid={`mobile-option-category-${c.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                           onClick={() => toggleCategory(c.value)}
                           className={`w-full text-left py-2 px-2.5 rounded flex items-center justify-between transition-colors ${
-                            isSelected ? 'bg-[#000000] text-white font-medium' : 'text-[#000000]/80 hover:bg-white'
+                            isSelected ? 'bg-[#2C1F16] text-[#EBDEC7] font-medium' : 'text-[#2C1F16]/80 hover:bg-white'
                           }`}
                         >
                           <span>{c.label}</span>
-                          <span className={`text-[10px] font-mono ${isSelected ? 'text-white/70' : 'text-[#000000]/40'}`}>
+                          <span className={`text-[10px] font-mono ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/60'}`}>
                             ({count})
                           </span>
                         </button>
@@ -801,7 +801,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 {/* Fabric & Material */}
                 <div>
                   <div className="flex items-center justify-between mb-2.5">
-                    <span className="font-semibold text-[#000000] uppercase tracking-wider block">
+                    <span className="font-semibold text-[#2C1F16] uppercase tracking-wider block">
                       Fabric &amp; Material
                     </span>
                     {filters.materials.length > 0 && (
@@ -824,11 +824,11 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           type="button"
                           onClick={() => toggleMaterial(m.value)}
                           className={`w-full text-left py-2 px-2.5 rounded flex items-center justify-between transition-colors ${
-                            isSelected ? 'bg-[#000000] text-white font-medium' : 'text-[#000000]/80 hover:bg-white'
+                            isSelected ? 'bg-[#2C1F16] text-[#EBDEC7] font-medium' : 'text-[#2C1F16]/80 hover:bg-white'
                           }`}
                         >
                           <span className="truncate">{m.label}</span>
-                          <span className={`text-[10px] font-mono ${isSelected ? 'text-white/70' : 'text-[#000000]/40'}`}>
+                          <span className={`text-[10px] font-mono ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/60'}`}>
                             ({count})
                           </span>
                         </button>
@@ -840,7 +840,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 {/* Colour */}
                 <div>
                   <div className="flex items-center justify-between mb-2.5">
-                    <span className="font-semibold text-[#000000] uppercase tracking-wider block">
+                    <span className="font-semibold text-[#2C1F16] uppercase tracking-wider block">
                       Colour Palette
                     </span>
                     {filters.colors.length > 0 && (
@@ -864,18 +864,18 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           onClick={() => toggleColor(c.label)}
                           className={`text-left py-1.5 px-2 rounded border flex items-center justify-between transition-colors ${
                             isSelected
-                              ? 'bg-[#000000] border-[#000000] text-white'
-                              : 'bg-white border-[#e5e5e5] text-[#000000]/80'
+                              ? 'bg-[#2C1F16] border-[#2C1F16] text-[#EBDEC7]'
+                              : 'bg-white border-[#C8BAAF] text-[#2C1F16]/80'
                           }`}
                         >
                           <div className="flex items-center space-x-1.5 truncate">
                             <span
-                              className="w-3 h-3 rounded-full border border-black/15 flex-shrink-0 shadow-2xs"
+                              className="w-3 h-3 rounded-full border border-[#2C1F16]/20 flex-shrink-0 shadow-2xs"
                               style={{ backgroundColor: c.hex }}
                             />
                             <span className="truncate text-[11px]">{c.label}</span>
                           </div>
-                          <span className={`text-[9px] font-mono ${isSelected ? 'text-white/70' : 'text-[#000000]/40'}`}>
+                          <span className={`text-[9px] font-mono ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/60'}`}>
                             ({count})
                           </span>
                         </button>
@@ -887,7 +887,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 {/* Bed Size */}
                 <div>
                   <div className="flex items-center justify-between mb-2.5">
-                    <span className="font-semibold text-[#000000] uppercase tracking-wider block">
+                    <span className="font-semibold text-[#2C1F16] uppercase tracking-wider block">
                       Size
                     </span>
                     {filters.sizes.length > 0 && (
@@ -911,12 +911,12 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           onClick={() => toggleSize(s.value)}
                           className={`py-2 px-2.5 border text-center rounded text-xs flex items-center justify-between transition-colors ${
                             isSelected
-                              ? 'bg-[#000000] text-white font-medium border-[#000000]'
-                              : 'bg-white border-[#e5e5e5] text-[#000000] hover:border-[#000000]'
+                              ? 'bg-[#2C1F16] text-[#EBDEC7] font-medium border-[#2C1F16]'
+                              : 'bg-white border-[#C8BAAF] text-[#2C1F16] hover:border-[#2C1F16]'
                           }`}
                         >
                           <span>{s.label}</span>
-                          <span className={`text-[10px] font-mono ${isSelected ? 'text-white/70' : 'text-[#000000]/40'}`}>
+                          <span className={`text-[10px] font-mono ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/60'}`}>
                             ({count})
                           </span>
                         </button>
@@ -928,12 +928,12 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               </div>
             </div>
 
-            <div className="pt-6 border-t border-[#e5e5e5] flex space-x-2 mt-6">
+            <div className="pt-6 border-t border-[#C8BAAF] flex space-x-2 mt-6">
               <button
                 type="button"
                 data-testid="mobile-filter-reset"
                 onClick={clearAllFilters}
-                className="flex-1 py-3 border border-[#e5e5e5] text-xs text-[#000000] font-grotesque uppercase tracking-wider rounded hover:bg-white transition-colors cursor-pointer"
+                className="flex-1 py-3 border border-[#C8BAAF] text-xs text-[#2C1F16] font-grotesque uppercase tracking-wider rounded hover:bg-white transition-colors cursor-pointer"
               >
                 Reset
               </button>
@@ -941,7 +941,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 type="button"
                 data-testid="mobile-filter-apply"
                 onClick={() => setMobileFiltersOpen(false)}
-                className="flex-1 py-3 bg-[#000000] text-white text-xs font-grotesque uppercase tracking-wider font-semibold rounded hover:bg-[#333333] transition-colors cursor-pointer"
+                className="flex-1 py-3 bg-[#2C1F16] text-[#EBDEC7] text-xs font-grotesque uppercase tracking-wider font-semibold rounded hover:bg-[#2C1F16]/90 transition-colors cursor-pointer"
               >
                 View ({filteredProducts.length})
               </button>

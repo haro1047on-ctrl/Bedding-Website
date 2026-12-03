@@ -140,8 +140,8 @@ export const BestsellersRail: React.FC<BestsellersRailProps> = ({
                     onClick={() => setActiveTab(tab.id)}
                     className={`px-3.5 py-1.5 text-xs font-grotesque whitespace-nowrap transition-colors rounded-full ${
                       isActive
-                        ? 'bg-[#000000] text-white font-medium'
-                        : 'text-[#000000]/70 hover:text-[#000000] hover:bg-black/5'
+                        ? 'bg-[#2C1F16] text-[#EBDEC7] font-medium'
+                        : 'text-[#2C1F16]/75 hover:text-[#2C1F16] hover:bg-[#2C1F16]/5'
                     }`}
                   >
                     {tab.label}
@@ -234,7 +234,7 @@ export const BestsellersRail: React.FC<BestsellersRailProps> = ({
             onClick={onViewAll}
             className="inline-flex items-center space-x-2 px-7 py-3 border border-umber text-umber hover:bg-umber hover:text-porcelain uppercase tracking-widest font-medium transition-all duration-200 group"
           >
-            <span>View All ({products.length} Atelier Designs)</span>
+            <span>View All ({products.length} Loomhouse Designs)</span>
             <ArrowRight className="w-3.5 h-3.5 text-olive-ink group-hover:text-porcelain group-hover:translate-x-1 transition-transform" />
           </button>
         </div>

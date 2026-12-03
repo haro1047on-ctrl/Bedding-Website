@@ -38,18 +38,18 @@ export const AtelierManifesto: React.FC<AtelierManifestoProps> = ({ onOpenMateri
   ];
 
   return (
-    <section className="w-full bg-[#fbf9f6] py-16 sm:py-24 border-b border-[#e5e5e5] font-grotesque">
+    <section className="w-full bg-[#EBDEC7] py-16 sm:py-24 border-b border-[#C8BAAF] font-grotesque">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#000000]/60 block mb-2">
+          <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#2C1F16]/75 block mb-2">
             It's All In The Details
           </span>
-          <h2 className="font-awesome text-3xl sm:text-4xl lg:text-5xl text-[#000000] font-normal tracking-tight">
+          <h2 className="font-awesome text-3xl sm:text-4xl lg:text-5xl text-[#2C1F16] font-normal tracking-tight">
             We've made your bed, better.
           </h2>
-          <p className="text-xs sm:text-sm text-[#000000]/70 font-grotesque mt-3 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#2C1F16]/75 font-grotesque mt-3 leading-relaxed">
             Every feature on our bedding has been engineered to solve the most frustrating parts of making your bed.
           </p>
         </div>
@@ -59,17 +59,17 @@ export const AtelierManifesto: React.FC<AtelierManifestoProps> = ({ onOpenMateri
           {details.map((detail, idx) => (
             <div 
               key={idx}
-              className="bg-white border border-[#e5e5e5] overflow-hidden rounded-lg flex flex-col group hover:shadow-md transition-shadow duration-300"
+              className="bg-white border border-[#C8BAAF] overflow-hidden rounded-lg flex flex-col group hover:shadow-md transition-shadow duration-300"
             >
               {/* Image Frame */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#e5e5e5]/40">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#C8BAAF]/30">
                 <img
                   src={detail.image}
                   alt={detail.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                   loading="lazy"
                 />
-                <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 text-[10px] font-grotesque font-medium tracking-wide uppercase text-[#000000] rounded">
+                <span className="absolute top-3 left-3 bg-[#EBDEC7]/95 backdrop-blur-sm px-2.5 py-1 text-[10px] font-grotesque font-medium tracking-wide uppercase text-[#2C1F16] rounded">
                   {detail.badge}
                 </span>
               </div>
@@ -77,13 +77,13 @@ export const AtelierManifesto: React.FC<AtelierManifestoProps> = ({ onOpenMateri
               {/* Text Info */}
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-awesome text-xl text-[#000000] font-normal leading-snug">
+                  <h3 className="font-awesome text-xl text-[#2C1F16] font-normal leading-snug">
                     {detail.title}
                   </h3>
-                  <p className="text-[11px] font-medium text-[#000000]/50 uppercase tracking-wider mt-1 mb-2">
+                  <p className="text-[11px] font-medium text-[#2C1F16]/65 uppercase tracking-wider mt-1 mb-2">
                     {detail.subtitle}
                   </p>
-                  <p className="text-xs text-[#000000]/70 leading-relaxed">
+                  <p className="text-xs text-[#2C1F16]/75 leading-relaxed">
                     {detail.description}
                   </p>
                 </div>
@@ -93,19 +93,19 @@ export const AtelierManifesto: React.FC<AtelierManifestoProps> = ({ onOpenMateri
         </div>
 
         {/* Bottom CTA Banner */}
-        <div className="mt-14 p-8 bg-[#E6EFB4] rounded-lg flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#c9d689]">
+        <div className="mt-14 p-8 bg-[#2C1F16] rounded-lg flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#C8BAAF]/30">
           <div className="space-y-1 text-center sm:text-left">
-            <h3 className="font-awesome text-2xl text-[#4B262B] font-normal">
+            <h3 className="font-awesome text-2xl text-[#EBDEC7] font-normal">
               100% Natural Fibres. OEKO-TEX Standard 100.
             </h3>
-            <p className="text-xs text-[#4B262B]/85 font-grotesque">
+            <p className="text-xs text-[#C8BAAF] font-grotesque">
               All our bedding is woven from pure French flax linen, organic cotton, and soft corduroy. Pre-washed for immediate comfort.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenMaterialGuide}
-            className="px-6 py-3 bg-[#4B262B] text-white text-xs font-grotesque uppercase tracking-widest font-semibold hover:bg-[#34181c] transition-colors rounded-full flex items-center space-x-2 whitespace-nowrap shadow-sm"
+            className="px-6 py-3 bg-[#EBDEC7] text-[#2C1F16] text-xs font-grotesque uppercase tracking-widest font-semibold hover:bg-white transition-colors rounded-full flex items-center space-x-2 whitespace-nowrap shadow-sm"
           >
             <span>Explore Fabrics</span>
             <ArrowRight className="w-3.5 h-3.5" />

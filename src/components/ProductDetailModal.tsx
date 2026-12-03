@@ -230,7 +230,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto font-grotesque">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-[#000000]/50 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-[#2C1F16]/55 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
 
@@ -239,13 +239,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label={product.name}
-        className="relative w-full max-w-5xl bg-[#fbf9f6] border border-[#e5e5e5] shadow-2xl my-auto z-10 max-h-[92vh] overflow-y-auto rounded-lg"
+        className="relative w-full max-w-5xl bg-[#EBDEC7] border border-[#C8BAAF] shadow-2xl my-auto z-10 max-h-[92vh] overflow-y-auto rounded-lg"
       >
         
         {/* Sticky Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 p-2 bg-white/90 backdrop-blur-sm border border-[#e5e5e5] text-[#000000] hover:bg-[#000000] hover:text-white transition-colors rounded-full shadow-sm"
+          className="absolute top-4 right-4 z-20 p-2 bg-white/90 backdrop-blur-sm border border-[#C8BAAF] text-[#2C1F16] hover:bg-[#2C1F16] hover:text-[#EBDEC7] transition-colors rounded-full shadow-sm"
           aria-label="Close product modal"
         >
           <X className="w-5 h-5 stroke-[1.5]" />
@@ -259,31 +259,31 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             {/* Main Stage Image / Missing Photography Placeholder */}
             {displayImages.length === 0 ? (
               <div 
-                className="relative aspect-[4/3] sm:aspect-[1/1] w-full overflow-hidden bg-[#f4f2ec] border border-[#e5e5e5] rounded-md flex flex-col items-center justify-center p-6 text-center select-none"
+                className="relative aspect-[4/3] sm:aspect-[1/1] w-full overflow-hidden bg-white/85 border border-[#C8BAAF] rounded-md flex flex-col items-center justify-center p-6 text-center select-none"
                 role="status"
                 aria-label={`Photography unavailable for ${selectedColor?.name || 'this colourway'}`}
               >
-                <div className="w-14 h-14 rounded-full bg-black/5 border border-black/10 flex items-center justify-center text-[#000000]/40 mb-3">
+                <div className="w-14 h-14 rounded-full bg-[#C8BAAF]/25 border border-[#C8BAAF] flex items-center justify-center text-[#2C1F16]/60 mb-3">
                   <ImageOff className="w-6 h-6 stroke-[1.5]" />
                 </div>
-                <span className="text-[11px] uppercase tracking-widest font-semibold text-[#000000]/60 mb-1">
+                <span className="text-[11px] uppercase tracking-widest font-semibold text-[#2C1F16]/75 mb-1">
                   Photography Unavailable
                 </span>
-                <h4 className="text-sm font-medium text-[#000000] mb-1.5">
+                <h4 className="text-sm font-medium text-[#2C1F16] mb-1.5">
                   {selectedColor?.name ? `${selectedColor.name} Colourway` : 'Selected Colourway'}
                 </h4>
-                <p className="text-xs text-[#000000]/50 max-w-xs leading-relaxed">
+                <p className="text-xs text-[#2C1F16]/65 max-w-xs leading-relaxed">
                   Studio photography is currently in preparation for this shade. Crafted to order in 100% authentic {product.material.toLowerCase()}.
                 </p>
 
                 {/* Vignette badge for missing photography */}
-                <div className="absolute bottom-3 left-3 z-20 bg-white/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-grotesque text-[#000000] border border-[#e5e5e5] rounded">
+                <div className="absolute bottom-3 left-3 z-20 bg-white/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-grotesque text-[#2C1F16] border border-[#C8BAAF] rounded">
                   {product.material} · {selectedColor.name} (Photography pending)
                 </div>
               </div>
             ) : (
               <div 
-                className="relative aspect-[4/3] sm:aspect-[1/1] w-full overflow-hidden bg-[#e5e5e5]/30 border border-[#e5e5e5] rounded-md select-none"
+                className="relative aspect-[4/3] sm:aspect-[1/1] w-full overflow-hidden bg-[#C8BAAF]/30 border border-[#C8BAAF] rounded-md select-none"
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
               >
@@ -328,7 +328,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       type="button"
                       onClick={handlePrevImage}
                       disabled={isTransitioning}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-[#e5e5e5] text-[#000000] hover:bg-white hover:scale-105 active:scale-95 transition-all flex items-center justify-center shadow-md disabled:opacity-50"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-[#C8BAAF] text-[#2C1F16] hover:bg-white hover:scale-105 active:scale-95 transition-all flex items-center justify-center shadow-md disabled:opacity-50"
                       aria-label="Previous product image"
                     >
                       <ArrowLeft className="w-4 h-4 stroke-[1.5]" />
@@ -338,7 +338,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       type="button"
                       onClick={handleNextImage}
                       disabled={isTransitioning}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-[#e5e5e5] text-[#000000] hover:bg-white hover:scale-105 active:scale-95 transition-all flex items-center justify-center shadow-md disabled:opacity-50"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-[#C8BAAF] text-[#2C1F16] hover:bg-white hover:scale-105 active:scale-95 transition-all flex items-center justify-center shadow-md disabled:opacity-50"
                       aria-label="Next product image"
                     >
                       <ArrowRight className="w-4 h-4 stroke-[1.5]" />
@@ -347,7 +347,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 )}
 
                 {/* Vignette badge */}
-                <div className="absolute bottom-3 left-3 z-20 bg-white/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-grotesque text-[#000000] border border-[#e5e5e5] rounded">
+                <div className="absolute bottom-3 left-3 z-20 bg-white/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-grotesque text-[#2C1F16] border border-[#C8BAAF] rounded">
                   {product.material} · {selectedColor.name} ({safeImageIndex + 1}/{displayImages.length})
                 </div>
               </div>
@@ -362,7 +362,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     type="button"
                     onClick={() => changeImage(idx)}
                     className={`relative w-20 h-20 flex-shrink-0 border overflow-hidden transition-all rounded ${
-                      safeImageIndex === idx ? 'border-[#000000] ring-2 ring-[#000000]' : 'border-[#e5e5e5] opacity-75 hover:opacity-100'
+                      safeImageIndex === idx ? 'border-[#2C1F16] ring-2 ring-[#2C1F16]' : 'border-[#C8BAAF] opacity-75 hover:opacity-100'
                     }`}
                     aria-label={`Show image ${idx + 1}`}
                   >
@@ -372,9 +372,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
             )}
 
-            {/* MORFE Feature Highlight Box */}
-            <div className="p-4 bg-white border border-[#e5e5e5] rounded text-xs text-[#000000]/80 leading-relaxed space-y-1.5">
-              <p className="font-semibold text-[#000000]">
+            {/* Loomhouse Feature Highlight Box */}
+            <div className="p-4 bg-white border border-[#C8BAAF] rounded text-xs text-[#2C1F16]/80 leading-relaxed space-y-1.5">
+              <p className="font-semibold text-[#2C1F16]">
                 Why You'll Love It:
               </p>
               <p>
@@ -393,40 +393,40 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             
             <div>
               {/* Category & Rating */}
-              <div className="flex items-center justify-between text-xs font-grotesque text-[#000000]/60 mb-1">
-                <span className="uppercase tracking-widest font-semibold text-[#000000]">
+              <div className="flex items-center justify-between text-xs font-grotesque text-[#2C1F16]/75 mb-1">
+                <span className="uppercase tracking-widest font-semibold text-[#2C1F16]">
                   {product.category}
                 </span>
-                <div className="flex items-center space-x-1 text-[#000000]">
-                  <Star className="w-3.5 h-3.5 fill-[#000000] text-[#000000]" />
+                <div className="flex items-center space-x-1 text-[#2C1F16]">
+                  <Star className="w-3.5 h-3.5 fill-[#2C1F16] text-[#2C1F16]" />
                   <span className="font-medium">{product.rating}</span>
-                  <span className="text-[#000000]/50">({product.reviewsCount} reviews)</span>
+                  <span className="text-[#2C1F16]/65">({product.reviewsCount} reviews)</span>
                 </div>
               </div>
 
               {/* Title & Dynamic Price */}
-              <h2 className="font-awesome text-2xl sm:text-3xl text-[#000000] font-normal leading-snug">
+              <h2 className="font-awesome text-2xl sm:text-3xl text-[#2C1F16] font-normal leading-snug">
                 {product.name}
               </h2>
 
               <div className="flex items-baseline space-x-3 mt-2.5">
-                <span className="text-2xl text-[#000000] font-semibold tracking-tight font-grotesque">
+                <span className="text-2xl text-[#2C1F16] font-semibold tracking-tight font-grotesque">
                   {formatPKR(currentUnitPrice)}
                 </span>
-                <span className="text-xs text-[#000000]/60 font-medium">
+                <span className="text-xs text-[#2C1F16]/75 font-medium">
                   {selectedSize} size
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#000000]/80 mt-3 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#2C1F16]/80 mt-3 leading-relaxed">
                 {product.description}
               </p>
 
               {/* Color Swatch Picker */}
-              <div className="mt-6 pt-5 border-t border-[#e5e5e5]">
+              <div className="mt-6 pt-5 border-t border-[#C8BAAF]">
                 <div className="flex items-center justify-between text-xs mb-2.5">
-                  <span className="text-[#000000]/70 uppercase tracking-wider font-semibold">
-                    Colour: <strong className="text-[#000000]">{selectedColor.name}</strong>
+                  <span className="text-[#2C1F16]/70 uppercase tracking-wider font-semibold">
+                    Colour: <strong className="text-[#2C1F16]">{selectedColor.name}</strong>
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2.5">
@@ -438,12 +438,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         type="button"
                         onClick={() => handleSelectColor(color)}
                         className={`group relative p-1 transition-all rounded-full ${
-                          isSelected ? 'ring-2 ring-[#000000] ring-offset-2 ring-offset-[#fbf9f6]' : 'hover:scale-105'
+                          isSelected ? 'ring-2 ring-[#2C1F16] ring-offset-2 ring-offset-[#EBDEC7]' : 'hover:scale-105'
                         }`}
                         title={color.name}
                       >
                         <span 
-                          className="block w-6 h-6 rounded-full border border-black/15"
+                          className="block w-6 h-6 rounded-full border border-[#2C1F16]/20"
                           style={{ backgroundColor: color.hex }}
                         />
                       </button>
@@ -455,14 +455,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               {/* Size Selector with Dynamic Price Sync */}
               <div className="mt-6">
                 <div className="flex items-center justify-between text-xs mb-2.5">
-                  <span className="text-[#000000]/70 uppercase tracking-wider font-semibold">
-                    Size: <strong className="text-[#000000]">{selectedSize}</strong>
+                  <span className="text-[#2C1F16]/70 uppercase tracking-wider font-semibold">
+                    Size: <strong className="text-[#2C1F16]">{selectedSize}</strong>
                   </span>
                   {product.sizes.length > 1 && (
                     <button
                       type="button"
                       onClick={onOpenSizeGuide}
-                      className="text-[#000000] underline hover:text-[#000000]/70 text-xs"
+                      className="text-[#2C1F16] underline hover:text-[#2C1F16]/70 text-xs"
                     >
                       Size Guide
                     </button>
@@ -471,19 +471,19 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                 {/* Cross-Colourway Fallback Notice */}
                 {sizeNotice && (
-                  <div className="mb-3 p-2.5 bg-[#f4f2ec] border border-[#e5e5e5] rounded text-xs text-[#000000]/80 flex items-center space-x-2 animate-fadeIn">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#A39264] flex-shrink-0" />
+                  <div className="mb-3 p-2.5 bg-white/85 border border-[#C8BAAF] rounded text-xs text-[#2C1F16]/80 flex items-center space-x-2 animate-fadeIn">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2C1F16] flex-shrink-0" />
                     <span>{sizeNotice}</span>
                   </div>
                 )}
 
                 {product.sizes.length === 1 ? (
                   <div className="flex items-center space-x-2 py-1">
-                    <span data-single-size="true" className="px-3.5 py-1.5 bg-[#f4f2ec] border border-[#e5e5e5] rounded text-xs font-medium text-[#000000]">
+                    <span data-single-size="true" className="px-3.5 py-1.5 bg-white/85 border border-[#C8BAAF] rounded text-xs font-medium text-[#2C1F16]">
                       {product.sizes[0]}
                     </span>
                     {product.dimensions[product.sizes[0]] && (
-                      <span className="text-xs text-[#000000]/60">
+                      <span className="text-xs text-[#2C1F16]/75">
                         ({product.dimensions[product.sizes[0]]})
                       </span>
                     )}
@@ -506,10 +506,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           data-available={!isUnavailable}
                           className={`relative py-2.5 px-2 text-center rounded border text-xs transition-all overflow-hidden ${
                             isUnavailable
-                              ? 'bg-[#f4f4f4] border-[#e0e0e0] text-[#000000]/30 cursor-not-allowed opacity-50'
+                              ? 'bg-[#C8BAAF]/25 border-[#C8BAAF] text-[#2C1F16]/45 cursor-not-allowed opacity-50'
                               : isSelected
-                              ? 'bg-[#000000] text-white border-[#000000] font-medium shadow-sm'
-                              : 'bg-white border-[#e5e5e5] text-[#000000] hover:border-[#000000]'
+                              ? 'bg-[#2C1F16] text-[#EBDEC7] border-[#2C1F16] font-medium shadow-sm'
+                              : 'bg-white border-[#C8BAAF] text-[#2C1F16] hover:border-[#2C1F16]'
                           }`}
                           aria-label={`${size}${isUnavailable ? ' - Sold out' : ''}`}
                         >
@@ -518,12 +518,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                               <span className="w-full border-t border-neutral-400 transform -rotate-12" />
                             </span>
                           )}
-                          <span className={`block font-medium ${isUnavailable ? 'line-through text-neutral-400' : ''}`}>
+                          <span className={`block font-medium ${isUnavailable ? 'line-through text-[#2C1F16]/50' : ''}`}>
                             {size}
                           </span>
                           {sizePrice && (
                             <span className={`block text-[10px] mt-0.5 ${
-                              isUnavailable ? 'text-neutral-400/70' : isSelected ? 'text-white/80' : 'text-[#000000]/50'
+                              isUnavailable ? 'text-[#2C1F16]/45' : isSelected ? 'text-[#EBDEC7]/85' : 'text-[#2C1F16]/65'
                             }`}>
                               {isUnavailable ? 'Sold Out' : formatPKR(sizePrice)}
                             </span>
@@ -534,31 +534,31 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   </div>
                 )}
                 {product.dimensions[selectedSize] && (
-                  <p className="text-[11px] text-[#000000]/50 mt-2">
+                  <p className="text-[11px] text-[#2C1F16]/65 mt-2">
                     Dimensions: {product.dimensions[selectedSize]}
                   </p>
                 )}
               </div>
 
               {/* Quantity and Add to Cart Row */}
-              <div className="mt-6 pt-5 border-t border-[#e5e5e5] flex items-center space-x-3">
+              <div className="mt-6 pt-5 border-t border-[#C8BAAF] flex items-center space-x-3">
                 {/* Quantity */}
-                <div className="flex items-center border border-[#e5e5e5] bg-white rounded-full">
+                <div className="flex items-center border border-[#C8BAAF] bg-white rounded-full">
                   <button
                     type="button"
                     onClick={() => setQuantity(prev => Math.max(1, prev - 1))}
-                    className="p-2.5 text-[#000000] hover:text-[#000000]/60"
+                    className="p-2.5 text-[#2C1F16] hover:text-[#2C1F16]/75"
                     aria-label="Decrease quantity"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
-                  <span className="px-3 text-xs font-semibold text-[#000000]">
+                  <span className="px-3 text-xs font-semibold text-[#2C1F16]">
                     {quantity}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuantity(prev => prev + 1)}
-                    className="p-2.5 text-[#000000] hover:text-[#000000]/60"
+                    className="p-2.5 text-[#2C1F16] hover:text-[#2C1F16]/75"
                     aria-label="Increase quantity"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -572,10 +572,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   disabled={isAddedFeedback || isSelectedSizeUnavailable}
                   className={`flex-1 py-3.5 px-4 text-xs font-grotesque uppercase tracking-widest font-semibold transition-all duration-200 flex items-center justify-center space-x-2 rounded-full shadow-sm ${
                     isSelectedSizeUnavailable
-                      ? 'bg-neutral-200 text-neutral-500 cursor-not-allowed border border-neutral-300'
+                      ? 'bg-[#C8BAAF]/35 text-[#2C1F16]/55 cursor-not-allowed border border-[#C8BAAF]'
                       : isAddedFeedback 
-                      ? 'bg-[#2E5E3A] text-white' 
-                      : 'bg-[#000000] text-white hover:bg-[#333333]'
+                      ? 'bg-[#C8BAAF] text-[#2C1F16]' 
+                      : 'bg-[#2C1F16] text-[#EBDEC7] hover:bg-[#2C1F16]/90'
                   }`}
                 >
                   {isSelectedSizeUnavailable ? (
@@ -592,13 +592,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
 
               {/* Trust Badges */}
-              <div className="mt-5 grid grid-cols-2 gap-3 text-[11px] text-[#000000]/70">
+              <div className="mt-5 grid grid-cols-2 gap-3 text-[11px] text-[#2C1F16]/70">
                 <div className="flex items-center space-x-1.5">
-                  <span className="font-bold text-[#000000]">✓</span>
+                  <span className="font-bold text-[#2C1F16]">✓</span>
                   <span>100% Satisfaction Guarantee</span>
                 </div>
                 <div className="flex items-center space-x-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#000000]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#2C1F16]" />
                   <span>OEKO-TEX® Certified</span>
                 </div>
               </div>
@@ -606,19 +606,19 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             </div>
 
             {/* Informative Accordions */}
-            <div className="border-t border-[#e5e5e5] divide-y divide-[#e5e5e5] mt-6 text-xs">
+            <div className="border-t border-[#C8BAAF] divide-y divide-[#C8BAAF] mt-6 text-xs">
               
               {/* Accordion: Fabric & Construction */}
               <div>
                 <button
                   onClick={() => toggleAccordion('fabric')}
-                  className="w-full py-3 flex items-center justify-between text-left text-[#000000] font-semibold"
+                  className="w-full py-3 flex items-center justify-between text-left text-[#2C1F16] font-semibold"
                 >
                   <span>Fabric & Weave Construction</span>
                   <ChevronDown className={`w-4 h-4 transition-transform ${openAccordion === 'fabric' ? 'rotate-180' : ''}`} />
                 </button>
                 {openAccordion === 'fabric' && (
-                  <div className="pb-3 text-[#000000]/80 space-y-2 leading-relaxed">
+                  <div className="pb-3 text-[#2C1F16]/80 space-y-2 leading-relaxed">
                     <p>{product.weaveDetails}</p>
                     <p><strong>Fabric Weight:</strong> {product.threadCountOrWeight}</p>
                     <p><strong>Certification:</strong> {product.certification}</p>
@@ -630,16 +630,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <div>
                 <button
                   onClick={() => toggleAccordion('includes')}
-                  className="w-full py-3 flex items-center justify-between text-left text-[#000000] font-semibold"
+                  className="w-full py-3 flex items-center justify-between text-left text-[#2C1F16] font-semibold"
                 >
                   <span>What's Included</span>
                   <ChevronDown className={`w-4 h-4 transition-transform ${openAccordion === 'includes' ? 'rotate-180' : ''}`} />
                 </button>
                 {openAccordion === 'includes' && (
-                  <div className="pb-3 text-[#000000]/80 space-y-1.5">
+                  <div className="pb-3 text-[#2C1F16]/80 space-y-1.5">
                     {product.includes.map((item, idx) => (
                       <div key={idx} className="flex items-start space-x-2">
-                        <span className="text-[#000000]">•</span>
+                        <span className="text-[#2C1F16]">•</span>
                         <span>{item}</span>
                       </div>
                     ))}
@@ -651,16 +651,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <div>
                 <button
                   onClick={() => toggleAccordion('care')}
-                  className="w-full py-3 flex items-center justify-between text-left text-[#000000] font-semibold"
+                  className="w-full py-3 flex items-center justify-between text-left text-[#2C1F16] font-semibold"
                 >
                   <span>Care Instructions</span>
                   <ChevronDown className={`w-4 h-4 transition-transform ${openAccordion === 'care' ? 'rotate-180' : ''}`} />
                 </button>
                 {openAccordion === 'care' && (
-                  <div className="pb-3 text-[#000000]/80 space-y-1.5">
+                  <div className="pb-3 text-[#2C1F16]/80 space-y-1.5">
                     {product.care.map((tip, idx) => (
                       <div key={idx} className="flex items-start space-x-2">
-                        <span className="text-[#000000]">•</span>
+                        <span className="text-[#2C1F16]">•</span>
                         <span>{tip}</span>
                       </div>
                     ))}

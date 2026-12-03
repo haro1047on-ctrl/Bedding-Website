@@ -23,7 +23,7 @@ export const BedPresetStrip: React.FC<BedPresetStripProps> = ({
           </h3>
         </div>
         <p className="text-[11px] font-sans text-soft-graphite/80">
-          Editorial combinations curated by MORFE Atelier stylists
+          Editorial combinations curated by Loomhouse stylists
         </p>
       </div>
 

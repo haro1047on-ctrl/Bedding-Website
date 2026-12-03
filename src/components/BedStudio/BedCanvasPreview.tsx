@@ -104,7 +104,7 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
         <div className="relative p-6 sm:p-10 bg-gradient-to-b from-porcelain/40 to-porcelain flex flex-col items-center justify-center min-h-[380px] sm:min-h-[460px]">
           
           {/* Subtle room architectural background grid / floorline */}
-          <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#3D342F_1px,transparent_1px)] [background-size:16px_16px]" />
+          <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#2C1F16_1px,transparent_1px)] [background-size:16px_16px]" />
 
           {/* Bed Canvas Illustration Container */}
           <div className="relative w-full max-w-[520px] aspect-[5/4] select-none">
@@ -117,10 +117,10 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
               <defs>
                 {/* Subtle soft shadow filter for layers */}
                 <filter id="softShadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
-                  <feDropShadow dx="0" dy="2" stdDeviation="3" floodOpacity="0.12" floodColor="#3D342F" />
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" floodOpacity="0.12" floodColor="#2C1F16" />
                 </filter>
                 <filter id="creaseShadow" x="-5%" y="-5%" width="110%" height="110%" filterUnits="userSpaceOnUse">
-                  <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodOpacity="0.18" floodColor="#1e1814" />
+                  <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodOpacity="0.18" floodColor="#2C1F16" />
                 </filter>
               </defs>
 
@@ -131,11 +131,11 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                 width="400"
                 height="150"
                 rx="6"
-                fill="#ece7df"
-                stroke="#d3cbbe"
+                fill="#EBDEC7"
+                stroke="#C8BAAF"
                 strokeWidth="1.5"
               />
-              <line x1="50" y1="70" x2="450" y2="70" stroke="#ded6c8" strokeWidth="1" strokeDasharray="4 2" />
+              <line x1="50" y1="70" x2="450" y2="70" stroke="#C8BAAF" strokeWidth="1" strokeDasharray="4 2" />
 
               {/* 2. Mattress Core & Fitted Sheet Side Wall */}
               <g
@@ -152,14 +152,14 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                   height="220"
                   rx="10"
                   fill="#ffffff"
-                  stroke="#cfc7b9"
+                  stroke="#C8BAAF"
                   strokeWidth="1.5"
                 />
                 {/* Visible Fitted Sheet Wall (55cm deep elastic wall) */}
                 <path
                   d="M 70 160 L 70 340 Q 70 350 80 350 L 420 350 Q 430 350 430 340 L 430 160 Z"
                   fill={fittedSheet.color.hex}
-                  stroke="#3D342F"
+                  stroke="#2C1F16"
                   strokeWidth="0.8"
                   strokeOpacity="0.25"
                   style={{ transition: 'fill 300ms ease, opacity 300ms ease' }}
@@ -191,7 +191,7 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                   rx="6"
                   fill={pillowcases.color.hex}
                   fillOpacity="0.9"
-                  stroke="#3D342F"
+                  stroke="#2C1F16"
                   strokeWidth="0.8"
                   strokeOpacity="0.2"
                   style={{ transition: 'fill 300ms ease' }}
@@ -204,7 +204,7 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                   rx="6"
                   fill={pillowcases.color.hex}
                   fillOpacity="0.9"
-                  stroke="#3D342F"
+                  stroke="#2C1F16"
                   strokeWidth="0.8"
                   strokeOpacity="0.2"
                   style={{ transition: 'fill 300ms ease' }}
@@ -219,7 +219,7 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                   height="78"
                   rx="8"
                   fill={pillowcases.color.hex}
-                  stroke="#3D342F"
+                  stroke="#2C1F16"
                   strokeWidth="0.9"
                   strokeOpacity="0.25"
                   style={{ transition: 'fill 300ms ease' }}
@@ -245,7 +245,7 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                   height="78"
                   rx="8"
                   fill={pillowcases.color.hex}
-                  stroke="#3D342F"
+                  stroke="#2C1F16"
                   strokeWidth="0.9"
                   strokeOpacity="0.25"
                   style={{ transition: 'fill 300ms ease' }}
@@ -275,7 +275,7 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                 <path
                   d="M 75 160 Q 250 150 425 160 L 435 345 Q 250 355 65 345 Z"
                   fill={quiltCover.color.hex}
-                  stroke="#3D342F"
+                  stroke="#2C1F16"
                   strokeWidth="0.8"
                   strokeOpacity="0.25"
                   style={{ transition: 'fill 300ms ease' }}
@@ -283,21 +283,21 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                 {/* Gentle drape creases */}
                 <path
                   d="M 120 180 Q 140 250 145 340"
-                  stroke="#000000"
+                  stroke="#2C1F16"
                   strokeWidth="0.8"
                   strokeOpacity="0.08"
                   fill="none"
                 />
                 <path
                   d="M 380 180 Q 360 250 355 340"
-                  stroke="#000000"
+                  stroke="#2C1F16"
                   strokeWidth="0.8"
                   strokeOpacity="0.08"
                   fill="none"
                 />
                 <path
                   d="M 250 170 Q 250 250 250 345"
-                  stroke="#000000"
+                  stroke="#2C1F16"
                   strokeWidth="0.6"
                   strokeOpacity="0.06"
                   fill="none"
@@ -317,7 +317,7 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                   <path
                     d="M 78 152 Q 250 142 422 152 L 425 192 Q 250 182 75 192 Z"
                     fill={flatSheet.color.hex}
-                    stroke="#3D342F"
+                    stroke="#2C1F16"
                     strokeWidth="0.8"
                     strokeOpacity="0.25"
                     style={{ transition: 'fill 300ms ease, opacity 300ms ease' }}
@@ -347,7 +347,7 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                   <path
                     d="M 68 280 Q 250 274 432 280 L 436 348 Q 250 356 64 348 Z"
                     fill={blanket.color.hex}
-                    stroke="#3D342F"
+                    stroke="#2C1F16"
                     strokeWidth="0.8"
                     strokeOpacity="0.25"
                     style={{ transition: 'fill 300ms ease, opacity 300ms ease' }}

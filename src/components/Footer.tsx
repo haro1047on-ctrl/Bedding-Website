@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BeddingCategory } from '../types';
 import { ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { LoomhouseLockup, LoomhouseMonogram } from './LoomhouseLogo';
 
 interface FooterProps {
   onSelectCategory: (category: BeddingCategory | 'all') => void;
@@ -46,32 +47,30 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="w-full bg-[#1b1b1b] text-[#fbf9f6] pt-12 sm:pt-16 pb-12 font-grotesque">
+    <footer className="w-full bg-[#2C1F16] text-[#EBDEC7] pt-12 sm:pt-16 pb-12 font-grotesque">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         
         {/* Top Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-10 sm:pb-14 border-b border-white/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-10 sm:pb-14 border-b border-[#C8BAAF]/20">
           
           {/* Brand Col & Newsletter (5 cols) */}
           <div className="lg:col-span-5 space-y-5">
             <button 
               onClick={onNavigateHome}
               className="text-left focus:outline-none group inline-block"
-              aria-label="MORFE Home"
+              aria-label="Loomhouse Home"
             >
-              <span className="font-sans font-bold text-2xl sm:text-3xl tracking-[0.24em] text-white uppercase block group-hover:text-white/80 transition-colors">
-                MORFE
-              </span>
+              <LoomhouseLockup className="h-11 w-auto text-[#EBDEC7] group-hover:text-white transition-colors" />
             </button>
 
-            <p className="text-xs text-white/75 leading-relaxed max-w-sm">
-              A refined bedding and home-living brand focused on comfort, considered design and everyday living. 100% natural fibres, deep pockets, invisible zippers, and cohesive earth-toned palettes.
+            <p className="text-xs text-[#EBDEC7]/80 leading-relaxed max-w-sm">
+              Loomhouse — Textiles, Home, Living. Crafted bedding focused on everyday comfort, 100% natural fibres, deep pockets, invisible zippers, and cohesive earthy tones.
             </p>
 
             {/* Newsletter Subscription */}
             <div className="pt-1 max-w-md w-full">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-white/90 block mb-2">
-                Join the MORFE community for 10% off your first order
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-[#EBDEC7] block mb-2">
+                Join the Loomhouse community for 10% off your first order
               </span>
               <form onSubmit={handleSubscribe} className="flex w-full">
                 <input
@@ -79,30 +78,30 @@ export const Footer: React.FC<FooterProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="bg-white/10 border border-white/20 text-white text-xs px-3.5 py-2.5 rounded-l-md flex-1 min-w-0 placeholder:text-white/40 focus:outline-none focus:border-white transition-colors"
+                  className="bg-[#EBDEC7]/10 border border-[#C8BAAF]/35 text-[#EBDEC7] text-xs px-3.5 py-2.5 rounded-l-md flex-1 min-w-0 placeholder:text-[#C8BAAF]/70 focus:outline-none focus:border-[#EBDEC7] transition-colors"
                   required
                 />
                 <button
                   type="submit"
-                  className="bg-white text-[#000000] px-4 py-2.5 text-xs font-semibold rounded-r-md hover:bg-white/90 transition-colors flex items-center justify-center flex-shrink-0"
-                  aria-label="Subscribe to MORFE newsletter"
+                  className="bg-[#EBDEC7] text-[#2C1F16] px-4 py-2.5 text-xs font-semibold rounded-r-md hover:bg-white transition-colors flex items-center justify-center flex-shrink-0"
+                  aria-label="Subscribe to Loomhouse newsletter"
                 >
-                  {subscribed ? <Check className="w-4 h-4 text-emerald-700" /> : <ArrowRight className="w-4 h-4" />}
+                  {subscribed ? <Check className="w-4 h-4 text-[#2C1F16]" /> : <ArrowRight className="w-4 h-4" />}
                 </button>
               </form>
               {subscribed && (
-                <p className="text-[11px] text-[#E6EFB4] mt-1.5 font-medium animate-fadeIn">
-                  Welcome to MORFE. Check your inbox for your 10% welcome code.
+                <p className="text-[11px] text-[#EBDEC7] mt-1.5 font-medium animate-fadeIn">
+                  Welcome to Loomhouse. Check your inbox for your 10% welcome code.
                 </p>
               )}
             </div>
 
-            <div className="pt-2 text-xs text-white/50 space-x-3 sm:space-x-4">
+            <div className="pt-2 text-xs text-[#C8BAAF] space-x-3 sm:space-x-4">
               <span>All prices in PKR (Rs.)</span>
               <span>•</span>
               <span>Complimentary shipping over Rs. 15,000</span>
               <span>•</span>
-              <span>Certified B Corp</span>
+              <span>100% Natural Fibres</span>
             </div>
           </div>
 
@@ -151,7 +150,7 @@ export const Footer: React.FC<FooterProps> = ({
                   </button>
                 </li>
                 <li>
-                  <button onClick={onOpenBuildBed} className="hover:text-white transition-colors font-medium text-[#E6EFB4]">
+                  <button onClick={onOpenBuildBed} className="hover:text-white transition-colors font-medium text-[#EBDEC7]">
                     Interactive Bedroom Looks
                   </button>
                 </li>
@@ -210,12 +209,12 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
                 <li>
                   <a href="#returns" className="hover:text-white transition-colors">
-                    30-Day Hassle-Free Returns
+                    Returns &amp; Exchanges
                   </a>
                 </li>
                 <li>
                   <a href="#warranty" className="hover:text-white transition-colors">
-                    3-Year Quality Guarantee
+                    Care &amp; Longevity
                   </a>
                 </li>
                 <li>
@@ -224,8 +223,8 @@ export const Footer: React.FC<FooterProps> = ({
                   </a>
                 </li>
                 <li>
-                  <span className="text-white/60 block pt-1 font-medium">
-                    Concierge: concierge@morfe.com
+                  <span className="text-[#C8BAAF] block pt-1 font-medium">
+                    Concierge: concierge@loomhouse.com
                   </span>
                 </li>
               </ul>
@@ -289,7 +288,7 @@ export const Footer: React.FC<FooterProps> = ({
                     </button>
                   </li>
                   <li>
-                    <button onClick={onOpenBuildBed} className="hover:text-white transition-colors py-1 font-medium text-[#E6EFB4]">
+                    <button onClick={onOpenBuildBed} className="hover:text-white transition-colors py-1 font-medium text-[#EBDEC7]">
                       Interactive Bedroom Looks
                     </button>
                   </li>
@@ -372,12 +371,12 @@ export const Footer: React.FC<FooterProps> = ({
                   </li>
                   <li>
                     <a href="#returns" className="hover:text-white transition-colors py-1 block">
-                      30-Day Hassle-Free Returns
+                      Returns &amp; Exchanges
                     </a>
                   </li>
                   <li>
                     <a href="#warranty" className="hover:text-white transition-colors py-1 block">
-                      3-Year Quality Guarantee
+                      Care &amp; Longevity
                     </a>
                   </li>
                   <li>
@@ -386,8 +385,8 @@ export const Footer: React.FC<FooterProps> = ({
                     </a>
                   </li>
                   <li>
-                    <span className="text-white/60 block pt-1 font-medium">
-                      Concierge: concierge@morfe.com
+                    <span className="text-[#C8BAAF] block pt-1 font-medium">
+                      Concierge: concierge@loomhouse.com
                     </span>
                   </li>
                 </ul>
@@ -399,8 +398,11 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom Bar: Copyright & Terms */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 space-y-3 sm:space-y-0">
-          <p>© {new Date().getFullYear()} MORFE. All rights reserved.</p>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#C8BAAF] space-y-3 sm:space-y-0">
+          <div className="flex items-center space-x-3">
+            <LoomhouseMonogram className="h-4 w-auto text-[#EBDEC7]" />
+            <p>© {new Date().getFullYear()} Loomhouse. All rights reserved.</p>
+          </div>
           <div className="flex space-x-6">
             <a href="#privacy" className="hover:text-white transition-colors">Privacy Policy</a>
             <a href="#terms" className="hover:text-white transition-colors">Terms of Service</a>

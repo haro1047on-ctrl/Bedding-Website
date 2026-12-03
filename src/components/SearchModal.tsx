@@ -98,8 +98,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           {/* Quick Search Chips */}
           {query.trim() === '' && (
             <div className="py-6 space-y-3">
-              <span className="text-[11px] uppercase tracking-widest text-umber/50 font-sans block">
-                Popular Atelier Searches
+              <span className="text-[11px] uppercase tracking-widest text-umber/65 font-sans block">
+                Popular Loomhouse Searches
               </span>
               <div className="flex flex-wrap gap-2">
                 {quickSearches.map((chip) => (
@@ -180,7 +180,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                         <span className="font-sans text-sm font-semibold text-umber">
                           {formatPKR(product.price)}
                         </span>
-                        <ArrowRight className="w-4 h-4 text-oat group-hover:text-olive-ink group-hover:translate-x-1 transition-all" />
+                        <ArrowRight className="w-4 h-4 text-[#2C1F16]/50 group-hover:text-[#2C1F16] group-hover:translate-x-1 transition-all" />
                       </div>
                     </div>
                   ))}

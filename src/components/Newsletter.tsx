@@ -19,7 +19,7 @@ export const Newsletter: React.FC = () => {
         
         <div className="inline-flex items-center space-x-2 text-[11px] uppercase tracking-widest text-olive-ink font-sans font-medium">
           <Mail className="w-3.5 h-3.5" />
-          <span>The Atelier Circle</span>
+          <span>The Loomhouse Circle</span>
         </div>
 
         <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-umber font-normal text-balance">

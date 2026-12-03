@@ -17,7 +17,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ onSelectArticle 
           <div>
             <div className="inline-flex items-center space-x-2 text-[11px] uppercase tracking-widest text-olive-ink font-sans font-medium mb-1.5">
               <BookOpen className="w-3.5 h-3.5" />
-              <span>The Atelier Journal</span>
+              <span>The Loomhouse Journal</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl text-umber font-normal">
               Essays on sleep rituals & textiles

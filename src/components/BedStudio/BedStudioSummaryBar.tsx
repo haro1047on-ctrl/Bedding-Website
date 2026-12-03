@@ -20,7 +20,7 @@ export const BedStudioSummaryBar: React.FC<BedStudioSummaryBarProps> = ({
   const totalLayersCount = layerKeys.length;
 
   return (
-    <div className="sticky bottom-0 left-0 w-full z-30 bg-porcelain/98 backdrop-blur-md border-t border-sand-border shadow-elevated py-3.5 px-4 sm:px-8">
+    <div className="sticky bottom-0 left-0 w-full z-30 bg-[#EBDEC7] border-t border-[#C8BAAF] shadow-elevated py-3.5 px-4 sm:px-8">
       <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
         
         {/* Left: Master Bed Size Selector & Active Layer Palette */}
@@ -103,7 +103,7 @@ export const BedStudioSummaryBar: React.FC<BedStudioSummaryBarProps> = ({
 
             {/* Hover Tooltip explaining Phase 6.1 boundary */}
             <div className="absolute bottom-full right-0 mb-2 w-64 bg-umber text-chalk text-[11px] font-sans p-2.5 rounded-sm shadow-elevated opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 text-left">
-              <div className="flex items-center space-x-1 text-terracotta font-semibold text-[10px] uppercase tracking-wider mb-1">
+              <div className="flex items-center space-x-1 text-[#EBDEC7] font-semibold text-[10px] uppercase tracking-wider mb-1">
                 <Sparkles className="w-3 h-3" />
                 <span>Phase 6.1 Foundation</span>
               </div>

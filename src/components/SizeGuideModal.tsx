@@ -7,9 +7,9 @@ interface SizeGuideModalProps {
 }
 
 export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({ isOpen, onClose }) => {
-  if (!isOpen) return null;
-
   const [activeUnit, setActiveUnit] = useState<'inches' | 'cm'>('inches');
+
+  if (!isOpen) return null;
 
   const sizingData = [
     {
@@ -64,7 +64,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({ isOpen, onClose 
           <div className="flex items-center justify-between pb-6 border-b border-sand-border">
             <div>
               <span className="text-[10px] uppercase tracking-widest text-olive-ink font-sans font-medium">
-                Atelier Dimensions Matrix
+                Loomhouse Dimensions Matrix
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-umber font-normal mt-0.5">
                 Bedding & Mattress Sizing Guide
@@ -134,7 +134,7 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({ isOpen, onClose 
                 Will our fitted sheet fit your mattress?
               </h4>
               <p>
-                Yes. All SEREIN fitted sheets are tailored with an generous 17-inch deep pocket and continuous, encased 360-degree elastic. They comfortably accommodate standard 10-inch mattresses as well as luxury pillow-tops up to 16.5 inches deep without slipping off the corners.
+                Yes. All Loomhouse fitted sheets are tailored with an generous 17-inch deep pocket and continuous, encased 360-degree elastic. They comfortably accommodate standard 10-inch mattresses as well as luxury pillow-tops up to 16.5 inches deep without slipping off the corners.
               </p>
             </div>
 

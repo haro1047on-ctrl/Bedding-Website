@@ -76,10 +76,10 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
             ))}
           </div>
 
-          {/* Atelier Sign-off */}
+          {/* Loomhouse Sign-off */}
           <div className="mt-10 pt-8 border-t border-sand-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <span className="font-serif text-base text-umber block">SEREIN Atelier Editorial</span>
+              <span className="font-serif text-base text-umber block">Loomhouse Editorial</span>
               <span className="text-xs text-soft-graphite/60 font-sans">Curated for slow living & restful spaces.</span>
             </div>
 

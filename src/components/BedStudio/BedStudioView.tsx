@@ -320,7 +320,7 @@ export const BedStudioView: React.FC<BedStudioViewProps> = ({
           <div>
             <div className="inline-flex items-center space-x-1.5 text-[10px] font-grotesque uppercase tracking-[0.22em] text-terracotta font-bold mb-1">
               <Sparkles className="w-3 h-3" />
-              <span>MORFE Atelier · Interactive Bed Builder</span>
+              <span>Loomhouse · Interactive Bed Studio</span>
             </div>
             <h1 className="font-serif text-2xl sm:text-4xl text-umber font-normal tracking-tight">
               Build Your Bed Suite

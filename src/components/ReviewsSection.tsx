@@ -25,7 +25,7 @@ export const ReviewsSection: React.FC = () => {
               ))}
             </div>
             <span className="font-medium text-umber">4.9 / 5.0 Rating</span>
-            <span className="text-umber/40">· 500+ Verified Atelier Sleepers</span>
+            <span className="text-umber/65">· 500+ Verified Loomhouse Sleepers</span>
           </div>
         </div>
 
