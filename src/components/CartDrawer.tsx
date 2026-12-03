@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { CartItem } from '../types';
-import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight, ShieldCheck, Sparkles, ImageOff } from 'lucide-react';
+import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight, ShieldCheck, Check, ImageOff } from 'lucide-react';
 import { formatPKR, FREE_SHIPPING_THRESHOLD_PKR } from '../utils/format';
+import { useAnimatedMount } from '../hooks/useMotion';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -26,8 +27,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [promoDiscount, setPromoDiscount] = useState(0);
   const [promoApplied, setPromoApplied] = useState(false);
   const [promoError, setPromoError] = useState('');
+  const { rendered, visible } = useAnimatedMount(isOpen, 180);
 
-  if (!isOpen) return null;
+  if (!rendered) return null;
 
   // Subtotal calculation using explicit unitPrice
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
@@ -57,13 +59,19 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     <div className="fixed inset-0 z-50 overflow-hidden">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-umber/50 backdrop-blur-sm transition-opacity"
+        className={`fixed inset-0 bg-umber/50 backdrop-blur-sm transition-opacity duration-200 ease-loom-out ${
+          visible ? 'opacity-100' : 'opacity-0'
+        }`}
         onClick={onClose}
       />
 
       {/* Slide-over Panel */}
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-chalk border-l border-sand-border shadow-drawer flex flex-col justify-between">
+        <div
+          className={`w-screen max-w-md bg-chalk border-l border-sand-border shadow-drawer flex flex-col justify-between transition-transform duration-[220ms] ease-loom-drawer ${
+            visible ? 'translate-x-0' : 'translate-x-full'
+          }`}
+        >
           
           {/* Header */}
           <div className="p-5 sm:p-6 border-b border-sand-border">
@@ -73,39 +81,39 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <h3 className="font-serif text-xl sm:text-2xl text-umber font-normal">
                   Your Bedding Bag
                 </h3>
-                <span className="text-xs font-sans text-umber/50">
+                <span className="text-xs font-sans text-umber/65 tabular-nums">
                   ({items.reduce((acc, i) => acc + i.quantity, 0)})
                 </span>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 text-umber/70 hover:text-umber transition-colors"
+                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-2 text-umber/75 hover:text-umber hover:bg-porcelain rounded-xs press-scale"
                 aria-label="Close cart drawer"
               >
                 <X className="w-5 h-5 stroke-[1.5]" />
               </button>
             </div>
 
-            {/* Free Shipping Progress Meter */}
-            <div className="mt-4 p-3.5 bg-porcelain border border-sand-border text-xs font-sans space-y-2">
+            {/* Free Shipping Progress Meter (transform scaleX) */}
+            <div className="mt-4 p-3.5 bg-porcelain border border-sand-border rounded-xs text-xs font-sans space-y-2">
               <div className="flex justify-between items-center text-umber">
                 {isFreeShipping ? (
-                  <span className="font-medium text-olive-ink flex items-center space-x-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-terracotta" />
-                    <span>Complimentary Express Delivery Unlocked!</span>
+                  <span className="font-medium text-umber flex items-center space-x-1.5">
+                    <Check className="w-3.5 h-3.5 text-umber" />
+                    <span>Complimentary Express Delivery Unlocked</span>
                   </span>
                 ) : (
                   <span>
                     Add <strong className="text-umber font-semibold">{formatPKR(amountToFreeShipping)}</strong> more for free delivery
                   </span>
                 )}
-                <span className="text-[11px] text-umber/50 font-medium">{shippingProgress}%</span>
+                <span className="text-[11px] text-umber/65 font-medium tabular-nums">{shippingProgress}%</span>
               </div>
-              <div className="w-full bg-sand-border h-1.5 rounded-full overflow-hidden">
+              <div className="w-full bg-sand-border h-1.5 rounded-xs overflow-hidden">
                 <div 
-                  className="bg-olive-ink h-full transition-all duration-500 rounded-full"
-                  style={{ width: `${shippingProgress}%` }}
+                  className="bg-umber h-full w-full origin-left transition-transform duration-500 ease-loom-out"
+                  style={{ transform: `scaleX(${shippingProgress / 100})` }}
                 />
               </div>
             </div>
@@ -164,14 +172,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         <button
                           type="button"
                           onClick={() => onRemoveItem(item.id)}
-                          className="text-umber/40 hover:text-clay-rose p-1 transition-colors"
+                          className="text-umber/55 hover:text-umber p-2 -mr-1.5 press-scale rounded-xs"
                           aria-label="Remove item"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
 
-                      <p className="text-xs text-soft-graphite/60 font-sans mt-0.5">
+                      <p className="text-xs text-soft-graphite/70 font-sans mt-0.5">
                         Hue: {item.selectedColor.name} · Size: {item.selectedSize}
                       </p>
                       <span className="text-[11px] text-olive-ink font-sans">
@@ -181,21 +189,23 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                     {/* Quantity Controls & Price in PKR */}
                     <div className="flex items-center justify-between pt-2">
-                      <div className="flex items-center border border-sand-border bg-porcelain">
+                      <div className="flex items-center border border-sand-border bg-porcelain rounded-xs">
                         <button
                           type="button"
                           onClick={() => onUpdateQuantity(item.id, Math.max(1, item.quantity - 1))}
-                          className="p-1 text-umber hover:text-olive-ink"
+                          className="min-w-[32px] min-h-[32px] inline-flex items-center justify-center p-1.5 text-umber hover:bg-white/60 press-scale"
+                          aria-label="Decrease item quantity"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="px-2.5 text-xs font-sans font-medium text-umber">
+                        <span className="px-2.5 text-xs font-sans font-medium text-umber tabular-nums">
                           {item.quantity}
                         </span>
                         <button
                           type="button"
                           onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
-                          className="p-1 text-umber hover:text-olive-ink"
+                          className="min-w-[32px] min-h-[32px] inline-flex items-center justify-center p-1.5 text-umber hover:bg-white/60 press-scale"
+                          aria-label="Increase item quantity"
                         >
                           <Plus className="w-3 h-3" />
                         </button>

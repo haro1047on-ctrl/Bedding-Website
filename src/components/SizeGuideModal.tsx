@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { X, Check } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X } from 'lucide-react';
+import { useAnimatedMount } from '../hooks/useMotion';
 
 interface SizeGuideModalProps {
   isOpen: boolean;
@@ -7,113 +8,124 @@ interface SizeGuideModalProps {
 }
 
 export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({ isOpen, onClose }) => {
-  const [activeUnit, setActiveUnit] = useState<'inches' | 'cm'>('inches');
+  const [activeUnit, setActiveUnit] = useState<'inches' | 'cm'>('cm');
+  const { rendered, visible } = useAnimatedMount(isOpen, 180);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [isOpen, onClose]);
+
+  if (!rendered) return null;
 
   const sizingData = [
     {
-      size: 'Twin',
-      fitted: activeUnit === 'inches' ? '39" x 75" x 17"' : '99 x 190 x 43 cm',
-      flat: activeUnit === 'inches' ? '66" x 96"' : '168 x 244 cm',
-      duvet: activeUnit === 'inches' ? '68" x 86"' : '173 x 218 cm',
-      pillowcase: activeUnit === 'inches' ? '20" x 30" (Standard)' : '51 x 76 cm'
+      size: 'Single',
+      fitted: activeUnit === 'cm' ? '92 × 190 × 55 cm' : '36" × 75" × 21.6"',
+      flat: activeUnit === 'cm' ? '180 × 260 cm' : '71" × 102"',
+      duvet: activeUnit === 'cm' ? '140 × 210 cm' : '55" × 83"',
+      pillowcase: activeUnit === 'cm' ? '51 × 76 cm (Standard)' : '20" × 30"'
     },
     {
-      size: 'Full',
-      fitted: activeUnit === 'inches' ? '54" x 75" x 17"' : '137 x 190 x 43 cm',
-      flat: activeUnit === 'inches' ? '81" x 96"' : '206 x 244 cm',
-      duvet: activeUnit === 'inches' ? '86" x 86"' : '218 x 218 cm',
-      pillowcase: activeUnit === 'inches' ? '20" x 30" (Standard)' : '51 x 76 cm'
+      size: 'Double',
+      fitted: activeUnit === 'cm' ? '137 × 190 × 55 cm' : '54" × 75" × 21.6"',
+      flat: activeUnit === 'cm' ? '230 × 260 cm' : '91" × 102"',
+      duvet: activeUnit === 'cm' ? '180 × 210 cm' : '71" × 83"',
+      pillowcase: activeUnit === 'cm' ? '51 × 76 cm (Standard)' : '20" × 30"'
     },
     {
       size: 'Queen',
-      fitted: activeUnit === 'inches' ? '60" x 80" x 17"' : '152 x 203 x 43 cm',
-      flat: activeUnit === 'inches' ? '92" x 104"' : '234 x 264 cm',
-      duvet: activeUnit === 'inches' ? '90" x 92"' : '229 x 234 cm',
-      pillowcase: activeUnit === 'inches' ? '20" x 30" (Standard)' : '51 x 76 cm'
+      fitted: activeUnit === 'cm' ? '152 × 203 × 55 cm' : '60" × 80" × 21.6"',
+      flat: activeUnit === 'cm' ? '250 × 275 cm' : '98" × 108"',
+      duvet: activeUnit === 'cm' ? '210 × 210 cm' : '83" × 83"',
+      pillowcase: activeUnit === 'cm' ? '51 × 76 cm (Standard)' : '20" × 30"'
     },
     {
       size: 'King',
-      fitted: activeUnit === 'inches' ? '76" x 80" x 17"' : '193 x 203 x 43 cm',
-      flat: activeUnit === 'inches' ? '108" x 104"' : '274 x 264 cm',
-      duvet: activeUnit === 'inches' ? '106" x 92"' : '269 x 234 cm',
-      pillowcase: activeUnit === 'inches' ? '20" x 38" (King)' : '51 x 96 cm'
+      fitted: activeUnit === 'cm' ? '183 × 203 × 55 cm' : '72" × 80" × 21.6"',
+      flat: activeUnit === 'cm' ? '280 × 275 cm' : '110" × 108"',
+      duvet: activeUnit === 'cm' ? '245 × 210 cm' : '96" × 83"',
+      pillowcase: activeUnit === 'cm' ? '51 × 92 cm (King)' : '20" × 36"'
     },
     {
-      size: 'Cal King',
-      fitted: activeUnit === 'inches' ? '72" x 84" x 17"' : '183 x 213 x 43 cm',
-      flat: activeUnit === 'inches' ? '108" x 108"' : '274 x 274 cm',
-      duvet: activeUnit === 'inches' ? '104" x 96"' : '264 x 244 cm',
-      pillowcase: activeUnit === 'inches' ? '20" x 38" (King)' : '51 x 96 cm'
+      size: 'Super King',
+      fitted: activeUnit === 'cm' ? '203 × 203 × 55 cm' : '80" × 80" × 21.6"',
+      flat: activeUnit === 'cm' ? '305 × 290 cm' : '120" × 114"',
+      duvet: activeUnit === 'cm' ? '270 × 240 cm' : '106" × 94"',
+      pillowcase: activeUnit === 'cm' ? '51 × 92 cm (King)' : '20" × 36"'
     }
   ];
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
-      {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-umber/50 backdrop-blur-sm transition-opacity"
+      <div
+        className={`fixed inset-0 bg-umber/55 backdrop-blur-sm transition-opacity duration-200 ease-loom-out ${
+          visible ? 'opacity-100' : 'opacity-0'
+        }`}
         onClick={onClose}
       />
 
       <div className="relative min-h-screen flex items-center justify-center p-4 sm:p-6">
-        <div className="relative w-full max-w-4xl bg-chalk border border-sand-border shadow-elevated p-6 sm:p-10 z-10 max-h-[90vh] overflow-y-auto">
-          
-          {/* Header */}
+        <div
+          className={`relative w-full max-w-4xl bg-chalk border border-sand-border rounded-xs shadow-elevated p-6 sm:p-10 z-10 max-h-[90vh] overflow-y-auto transition-[opacity,transform] duration-200 ease-loom-out ${
+            visible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-[0.97] translate-y-2'
+          }`}
+        >
           <div className="flex items-center justify-between pb-6 border-b border-sand-border">
             <div>
-              <span className="text-[10px] uppercase tracking-widest text-olive-ink font-sans font-medium">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-umber/70 font-grotesque font-semibold">
                 Loomhouse Dimensions Matrix
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-umber font-normal mt-0.5">
-                Bedding & Mattress Sizing Guide
+                Bedding &amp; Mattress Sizing Guide
               </h3>
             </div>
 
             <div className="flex items-center space-x-3">
-              {/* Unit Toggle */}
-              <div className="flex border border-sand-border bg-porcelain p-0.5 text-xs font-sans">
-                <button
-                  type="button"
-                  onClick={() => setActiveUnit('inches')}
-                  className={`px-2.5 py-1 transition-colors ${activeUnit === 'inches' ? 'bg-umber text-porcelain font-medium' : 'text-umber/70'}`}
-                >
-                  Inches (")
-                </button>
+              <div className="flex border border-sand-border bg-porcelain text-xs font-sans rounded-xs overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setActiveUnit('cm')}
                   className={`px-2.5 py-1 transition-colors ${activeUnit === 'cm' ? 'bg-umber text-porcelain font-medium' : 'text-umber/70'}`}
                 >
-                  Metric (cm)
+                  CM
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveUnit('inches')}
+                  className={`px-2.5 py-1 transition-colors ${activeUnit === 'inches' ? 'bg-umber text-porcelain font-medium' : 'text-umber/70'}`}
+                >
+                  Inches
                 </button>
               </div>
 
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 text-umber/70 hover:text-umber transition-colors"
-                aria-label="Close size guide"
+                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-2 text-umber/75 hover:text-umber hover:bg-porcelain rounded-xs press-scale"
+                aria-label="Close sizing guide"
               >
                 <X className="w-5 h-5 stroke-[1.5]" />
               </button>
             </div>
           </div>
 
-          {/* Matrix Table */}
           <div className="mt-6 overflow-x-auto">
             <table className="w-full text-left text-xs font-sans border-collapse">
               <thead>
                 <tr className="border-b border-umber/20 text-umber uppercase tracking-wider text-[11px] bg-porcelain">
                   <th className="py-3 px-4 font-semibold">Bed Size</th>
-                  <th className="py-3 px-4 font-semibold">Fitted Sheet (17" Deep)</th>
+                  <th className="py-3 px-4 font-semibold">Fitted Sheet (55cm Deep)</th>
                   <th className="py-3 px-4 font-semibold">Flat Sheet</th>
-                  <th className="py-3 px-4 font-semibold">Duvet / Quilt Cover</th>
+                  <th className="py-3 px-4 font-semibold">Quilt Cover</th>
                   <th className="py-3 px-4 font-semibold">Pillowcase Pair</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-sand-border text-soft-graphite">
+              <tbody className="divide-y divide-sand-border text-soft-graphite tabular-nums">
                 {sizingData.map((row) => (
                   <tr key={row.size} className="hover:bg-porcelain/50 transition-colors">
                     <td className="py-3.5 px-4 font-medium text-umber font-serif text-base">{row.size}</td>
@@ -127,27 +139,25 @@ export const SizeGuideModal: React.FC<SizeGuideModalProps> = ({ isOpen, onClose 
             </table>
           </div>
 
-          {/* Deep Pocket Mattress Advice */}
-          <div className="mt-8 p-5 bg-porcelain border border-sand-border grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-sans text-soft-graphite/80 leading-relaxed">
+          <div className="mt-8 p-5 bg-porcelain border border-sand-border rounded-xs grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-sans text-soft-graphite/80 leading-relaxed">
             <div>
               <h4 className="font-serif text-base text-umber font-normal mb-1">
                 Will our fitted sheet fit your mattress?
               </h4>
               <p>
-                Yes. All Loomhouse fitted sheets are tailored with an generous 17-inch deep pocket and continuous, encased 360-degree elastic. They comfortably accommodate standard 10-inch mattresses as well as luxury pillow-tops up to 16.5 inches deep without slipping off the corners.
+                Yes. All Loomhouse fitted sheets are tailored with an extra-deep 55cm wall and continuous 3cm ribbed elastic around the perimeter, anchoring firmly on both standard mattresses and pillow-top beds with toppers.
               </p>
             </div>
 
             <div>
               <h4 className="font-serif text-base text-umber font-normal mb-1">
-                The "Upsizing" Styling Ritual
+                Styling with a Larger Quilt Cover
               </h4>
               <p>
-                For that luxurious, floor-grazing drape favored in European interior editorials, many customers choose a King size duvet cover for a Queen bed. This provides an extra 8 inches of generous fabric pooling on both sides.
+                For fuller drape down the sides of your frame, select one size up (for example, a King quilt cover on a Queen bed) so edges rest evenly without exposing mattress corners.
               </p>
             </div>
           </div>
-
         </div>
       </div>
     </div>

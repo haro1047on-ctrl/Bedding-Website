@@ -13,7 +13,7 @@ import { BedCanvasPreview } from './BedCanvasPreview';
 import { BedLayerAccordion } from './BedLayerAccordion';
 import { BedPresetStrip } from './BedPresetStrip';
 import { BedStudioSummaryBar } from './BedStudioSummaryBar';
-import { Sparkles, ArrowLeft, Sliders, Layers, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Sliders, Layers, RotateCcw } from 'lucide-react';
 
 interface BedStudioViewProps {
   products: Product[];
@@ -318,15 +318,14 @@ export const BedStudioView: React.FC<BedStudioViewProps> = ({
         {/* Title & Atelier Tagline */}
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-sand-border pb-5 gap-4">
           <div>
-            <div className="inline-flex items-center space-x-1.5 text-[10px] font-grotesque uppercase tracking-[0.22em] text-terracotta font-bold mb-1">
-              <Sparkles className="w-3 h-3" />
-              <span>Loomhouse · Interactive Bed Studio</span>
+            <div className="text-[10px] font-grotesque uppercase tracking-[0.22em] text-umber/75 font-bold mb-1">
+              <span>Loomhouse · Bed Studio</span>
             </div>
-            <h1 className="font-serif text-2xl sm:text-4xl text-umber font-normal tracking-tight">
+            <h1 className="font-serif text-2xl sm:text-4xl text-umber font-normal tracking-normal">
               Build Your Bed Suite
             </h1>
             <p className="text-xs sm:text-sm font-sans text-soft-graphite/80 mt-1.5 max-w-2xl leading-relaxed">
-              Tailor each layer to your bedroom. Mix textured corduroy, breathable French flax linen, and crisp organic percale on your master foundation.
+              Layer cotton corduroy, French flax linen, and organic cotton percale around your bed size.
             </p>
           </div>
 
@@ -334,7 +333,7 @@ export const BedStudioView: React.FC<BedStudioViewProps> = ({
           <button
             type="button"
             onClick={() => setStudioState(initializeStudioState())}
-            className="inline-flex items-center space-x-1.5 text-xs font-grotesque uppercase tracking-wider text-umber/70 hover:text-umber border border-sand-border hover:border-umber/40 bg-chalk px-3 py-1.5 rounded-sm transition-colors self-start md:self-end"
+            className="inline-flex items-center space-x-1.5 text-xs font-grotesque uppercase tracking-wider text-umber/75 hover:text-umber border border-sand-border hover:border-umber bg-chalk px-3.5 py-2 rounded-xs press-scale self-start md:self-end"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset Suite</span>
@@ -374,8 +373,8 @@ export const BedStudioView: React.FC<BedStudioViewProps> = ({
                   Configure Bedding Layers
                 </h2>
               </div>
-              <span className="text-[11px] font-sans text-soft-graphite/70">
-                Independent sizing active
+              <span className="text-[11px] font-sans text-soft-graphite/75">
+                Per-layer sizing &amp; weaves
               </span>
             </div>
 

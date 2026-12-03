@@ -1,11 +1,13 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { useRevealOnce } from '../hooks/useMotion';
 
 interface AtelierManifestoProps {
   onOpenMaterialGuide: () => void;
 }
 
 export const AtelierManifesto: React.FC<AtelierManifestoProps> = ({ onOpenMaterialGuide }) => {
+  const { ref, revealed } = useRevealOnce<HTMLElement>(0.1);
   const details = [
     {
       title: 'A Fitted Sheet That Fits',
@@ -38,46 +40,53 @@ export const AtelierManifesto: React.FC<AtelierManifestoProps> = ({ onOpenMateri
   ];
 
   return (
-    <section className="w-full bg-[#EBDEC7] py-16 sm:py-24 border-b border-[#C8BAAF] font-grotesque">
+    <section
+      ref={ref}
+      className="w-full bg-[#EBDEC7] py-16 sm:py-24 border-b border-[#C8BAAF] font-grotesque"
+    >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#2C1F16]/75 block mb-2">
-            It's All In The Details
+            Construction &amp; Fit
           </span>
-          <h2 className="font-awesome text-3xl sm:text-4xl lg:text-5xl text-[#2C1F16] font-normal tracking-tight">
-            We've made your bed, better.
+          <h2 className="font-awesome text-3xl sm:text-4xl lg:text-5xl text-[#2C1F16] font-normal tracking-normal">
+            Tailored Details in Every Seam
           </h2>
           <p className="text-xs sm:text-sm text-[#2C1F16]/75 font-grotesque mt-3 leading-relaxed">
-            Every feature on our bedding has been engineered to solve the most frustrating parts of making your bed.
+            Built around how beds are actually made — deep pocket anchoring, concealed zip closures, and clean double-folded hems.
           </p>
         </div>
 
         {/* 4 Feature Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          data-reveal={revealed ? 'visible' : ''}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
           {details.map((detail, idx) => (
             <div 
               key={idx}
-              className="bg-white border border-[#C8BAAF] overflow-hidden rounded-lg flex flex-col group hover:shadow-md transition-shadow duration-300"
+              style={{ transitionDelay: `${idx * 45}ms` }}
+              className="bg-white border border-[#C8BAAF] overflow-hidden rounded-xs flex flex-col group hover:border-[#2C1F16]/60 transition-colors duration-200 ease-loom-out"
             >
-              {/* Image Frame */}
+              {/* Clean Image Frame (no floating pill badge over photo) */}
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#C8BAAF]/30">
                 <img
                   src={detail.image}
                   alt={detail.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  className="w-full h-full object-cover image-reveal"
                   loading="lazy"
                 />
-                <span className="absolute top-3 left-3 bg-[#EBDEC7]/95 backdrop-blur-sm px-2.5 py-1 text-[10px] font-grotesque font-medium tracking-wide uppercase text-[#2C1F16] rounded">
-                  {detail.badge}
-                </span>
               </div>
 
               {/* Text Info */}
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-awesome text-xl text-[#2C1F16] font-normal leading-snug">
+                  <span className="text-[10px] font-grotesque uppercase tracking-[0.18em] text-[#2C1F16]/65 font-semibold block mb-1">
+                    {detail.badge}
+                  </span>
+                  <h3 className="font-awesome text-xl text-[#2C1F16] font-normal leading-snug tracking-normal">
                     {detail.title}
                   </h3>
                   <p className="text-[11px] font-medium text-[#2C1F16]/65 uppercase tracking-wider mt-1 mb-2">
@@ -93,19 +102,19 @@ export const AtelierManifesto: React.FC<AtelierManifestoProps> = ({ onOpenMateri
         </div>
 
         {/* Bottom CTA Banner */}
-        <div className="mt-14 p-8 bg-[#2C1F16] rounded-lg flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#C8BAAF]/30">
+        <div className="mt-14 p-8 bg-[#2C1F16] rounded-xs flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#C8BAAF]/30">
           <div className="space-y-1 text-center sm:text-left">
-            <h3 className="font-awesome text-2xl text-[#EBDEC7] font-normal">
+            <h3 className="font-awesome text-2xl text-[#EBDEC7] font-normal tracking-normal">
               100% Natural Fibres. OEKO-TEX Standard 100.
             </h3>
             <p className="text-xs text-[#C8BAAF] font-grotesque">
-              All our bedding is woven from pure French flax linen, organic cotton, and soft corduroy. Pre-washed for immediate comfort.
+              Woven from French flax linen, organic cotton percale, and cotton corduroy — pre-washed for soft drape.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenMaterialGuide}
-            className="px-6 py-3 bg-[#EBDEC7] text-[#2C1F16] text-xs font-grotesque uppercase tracking-widest font-semibold hover:bg-white transition-colors rounded-full flex items-center space-x-2 whitespace-nowrap shadow-sm"
+            className="px-6 py-3 bg-[#EBDEC7] text-[#2C1F16] text-xs font-grotesque uppercase tracking-widest font-semibold hover:bg-white press-scale rounded-xs flex items-center space-x-2 whitespace-nowrap shadow-sm"
           >
             <span>Explore Fabrics</span>
             <ArrowRight className="w-3.5 h-3.5" />

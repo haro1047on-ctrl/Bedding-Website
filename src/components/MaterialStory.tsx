@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MATERIAL_SPECS } from '../data/mockData';
-import { Check, ArrowRight, ShieldCheck, Wind, Thermometer, Sparkles } from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { useRevealOnce } from '../hooks/useMotion';
 
 interface MaterialStoryProps {
   onOpenCareGuide: () => void;
@@ -8,23 +9,24 @@ interface MaterialStoryProps {
 
 export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide }) => {
   const [activeMaterialId, setActiveMaterialId] = useState<string>(() => MATERIAL_SPECS[0]?.id || 'eve-linen');
+  const { ref, revealed } = useRevealOnce<HTMLElement>(0.1);
 
   const activeMaterial = MATERIAL_SPECS.find(m => m.id === activeMaterialId) || MATERIAL_SPECS[0];
 
   return (
-    <section className="w-full bg-chalk py-16 sm:py-24 border-b border-sand-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section ref={ref} className="w-full bg-chalk py-16 sm:py-24 border-b border-sand-border scroll-mt-32">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         
         {/* Header */}
         <div className="max-w-2xl mb-12">
-          <div className="inline-flex items-center space-x-2 text-[11px] uppercase tracking-widest text-olive-ink font-sans font-medium mb-1.5">
-            <span>Textile Science & Tactility</span>
+          <div className="inline-flex items-center text-[11px] uppercase tracking-[0.2em] text-umber/70 font-grotesque font-semibold mb-1.5">
+            <span>Weaves &amp; Raw Fibres</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-umber font-normal">
             Feel the difference in every layer.
           </h2>
-          <p className="text-xs sm:text-sm text-soft-graphite/70 font-sans mt-3 leading-relaxed">
-            We reject synthetic fibers and cheap chemical softening treatments. Every thread in our collection is selected for natural thermoregulation, skin comfort, and endurance.
+          <p className="text-xs sm:text-sm text-soft-graphite/75 font-sans mt-3 leading-relaxed">
+            Pure flax linen and long-staple cotton woven without synthetic coatings, selected for airflow, weight, and long-term softness.
           </p>
         </div>
 
@@ -57,16 +59,20 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
         </div>
 
         {/* Selected Material Deep Dive Card */}
-        <div className="bg-porcelain border border-sand-border p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-subtle">
+        <div
+          key={activeMaterial.id}
+          data-reveal={revealed ? 'visible' : ''}
+          className="bg-porcelain border border-sand-border rounded-xs p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-subtle animate-fadeIn"
+        >
           
           {/* Left: Macro Fabric Image (5 cols) */}
-          <div className="lg:col-span-5 relative aspect-[4/3] sm:aspect-square overflow-hidden bg-oat/20 border border-sand-border">
+          <div className="lg:col-span-5 relative aspect-[4/3] sm:aspect-square overflow-hidden bg-oat/20 border border-sand-border rounded-xs group">
             <img
               src={activeMaterial.image}
               alt={`${activeMaterial.name} texture closeup`}
-              className="w-full h-full object-cover transition-all duration-700 hover:scale-105"
+              className="w-full h-full object-cover image-reveal"
             />
-            <div className="absolute bottom-3 left-3 bg-chalk/90 backdrop-blur-sm px-3 py-1 text-[11px] font-sans text-umber border border-sand-border">
+            <div className="absolute bottom-3 left-3 bg-chalk/95 backdrop-blur-sm px-3 py-1 text-[11px] font-sans text-umber border border-sand-border rounded-xs">
               Origin: {activeMaterial.provenance}
             </div>
           </div>
@@ -75,8 +81,7 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
           <div className="lg:col-span-7 space-y-6">
             
             <div>
-              <div className="flex items-center space-x-2 text-xs text-olive-ink font-sans uppercase tracking-wider font-medium">
-                <Sparkles className="w-3.5 h-3.5" />
+              <div className="text-[11px] text-umber/75 font-grotesque uppercase tracking-[0.18em] font-semibold">
                 <span>{activeMaterial.provenance} · {activeMaterial.weave}</span>
               </div>
               <h3 className="font-serif text-2xl sm:text-3xl text-umber font-normal mt-1">
@@ -133,9 +138,9 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
               <button
                 type="button"
                 onClick={onOpenCareGuide}
-                className="inline-flex items-center space-x-1.5 text-xs font-sans uppercase tracking-widest text-olive-ink hover:text-umber font-semibold transition-colors group"
+                className="inline-flex items-center space-x-1.5 text-xs font-sans uppercase tracking-widest text-umber hover:opacity-75 font-semibold press-scale group"
               >
-                <span>View Laundering & Softening Rituals</span>
+                <span>Care &amp; Washing Guide</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>

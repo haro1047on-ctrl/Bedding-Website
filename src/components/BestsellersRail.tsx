@@ -138,7 +138,7 @@ export const BestsellersRail: React.FC<BestsellersRailProps> = ({
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-3.5 py-1.5 text-xs font-grotesque whitespace-nowrap transition-colors rounded-full ${
+                    className={`px-3.5 py-1.5 text-xs font-grotesque whitespace-nowrap press-scale rounded-xs ${
                       isActive
                         ? 'bg-[#2C1F16] text-[#EBDEC7] font-medium'
                         : 'text-[#2C1F16]/75 hover:text-[#2C1F16] hover:bg-[#2C1F16]/5'
@@ -152,15 +152,15 @@ export const BestsellersRail: React.FC<BestsellersRailProps> = ({
 
             {/* Directional Slide Controls */}
             <div className="flex items-center space-x-3 self-end sm:self-auto">
-              {/* Progress Indicator */}
+              {/* Progress Indicator (transform scaleX) */}
               <div className="hidden sm:flex items-center space-x-2">
-                <span className="text-[11px] font-sans text-umber/50 tabular-nums">
+                <span className="text-[11px] font-sans text-umber/65 tabular-nums">
                   0{scrollIndex + 1} / 0{maxIndex + 1}
                 </span>
-                <div className="w-16 h-0.5 bg-sand-border rounded-full overflow-hidden">
+                <div className="w-16 h-0.5 bg-sand-border rounded-xs overflow-hidden">
                   <div
-                    className="h-full bg-umber transition-all duration-300"
-                    style={{ width: `${Math.max(15, progressPercent)}%` }}
+                    className="h-full w-full bg-umber origin-left transition-transform duration-300 ease-loom-out"
+                    style={{ transform: `scaleX(${Math.max(15, progressPercent) / 100})` }}
                   />
                 </div>
               </div>

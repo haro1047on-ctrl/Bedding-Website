@@ -133,14 +133,14 @@ export const CategoryStrip: React.FC<CategoryStripProps> = ({
                     key={pill.label}
                     type="button"
                     onClick={() => onSelectCategory(pill.value)}
-                    className={`flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-grotesque tracking-wider uppercase whitespace-nowrap transition-all duration-200 focus-visible:ring-2 focus-visible:ring-umber focus-visible:outline-none flex-shrink-0 ${
+                    className={`flex items-center space-x-1.5 px-4 py-2 rounded-xs text-xs font-grotesque tracking-wider uppercase whitespace-nowrap press-scale focus-visible:ring-2 focus-visible:ring-umber focus-visible:outline-none flex-shrink-0 ${
                       isActive
-                        ? 'bg-umber text-porcelain border border-umber font-semibold shadow-sm'
-                        : 'bg-chalk text-umber/80 border border-sand-border hover:border-umber/50 hover:bg-porcelain hover:text-umber shadow-xs'
+                        ? 'bg-umber text-porcelain border border-umber font-semibold shadow-2xs'
+                        : 'bg-chalk text-umber/85 border border-sand-border hover:border-umber hover:bg-porcelain hover:text-umber'
                     }`}
                   >
                     <span>{pill.label}</span>
-                    <span className={`text-[10px] font-mono ${isActive ? 'text-porcelain/70' : 'text-umber/40'}`}>
+                    <span className={`text-[10px] tabular-nums ${isActive ? 'text-porcelain/75' : 'text-umber/60'}`}>
                       {pill.count}
                     </span>
                   </button>
@@ -157,7 +157,7 @@ export const CategoryStrip: React.FC<CategoryStripProps> = ({
         {/* Editorial Section Heading */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-6 border-b border-sand-border">
           <div>
-            <span className="text-[11px] uppercase tracking-widest text-olive-ink font-sans font-medium">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-umber/70 font-grotesque font-semibold">
               Curated Discovery
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] text-umber font-normal mt-1 leading-tight">

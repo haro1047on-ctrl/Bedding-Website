@@ -269,8 +269,8 @@ export function App() {
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#2C1F16] text-[#EBDEC7] px-5 py-3 shadow-elevated border border-[#C8BAAF]/40 text-xs font-sans flex items-center space-x-2 animate-fadeIn rounded-sm">
-          <span className="w-2 h-2 rounded-full bg-[#EBDEC7]"></span>
+        <div className="fixed bottom-6 right-6 z-50 bg-[#2C1F16] text-[#EBDEC7] px-5 py-3 shadow-elevated border border-[#C8BAAF]/40 text-xs font-sans flex items-center space-x-2 animate-fadeIn rounded-xs">
+          <span className="w-1.5 h-1.5 rounded-[1px] bg-[#EBDEC7]"></span>
           <span>{toastMessage}</span>
         </div>
       )}
@@ -311,8 +311,8 @@ export function App() {
               activeCategory={catalogCategory}
             />
 
-            {/* 3. Brand Story / Loomhouse Manifesto (Deliberate editorial pause) */}
-            <div id="atelier-manifesto">
+            {/* 3. Brand Story / Loomhouse Manifesto */}
+            <div id="atelier-manifesto" className="scroll-mt-32">
               <AtelierManifesto onOpenMaterialGuide={() => setCareGuideOpen(true)} />
             </div>
 
@@ -331,11 +331,11 @@ export function App() {
             />
 
             {/* 5. Material Story & Fabric Science */}
-            <div id="material-story-section">
+            <div id="material-story-section" className="scroll-mt-32">
               <MaterialStory onOpenCareGuide={() => setCareGuideOpen(true)} />
             </div>
 
-            {/* 6. Bedroom Inspiration Slider (Directional horizontal slide transitions with hotspots) */}
+            {/* 6. Bedroom Inspiration Slider */}
             <ShopTheLook
               products={PRODUCTS}
               onSelectProduct={handleSelectProduct}
@@ -345,16 +345,16 @@ export function App() {
             {/* 7. Quality and Trust Pillars */}
             <QualityTrust />
 
-            {/* 8. Verified Customer Reviews */}
+            {/* 8. Sleeper Notes */}
             <ReviewsSection />
 
             {/* 9. The Loomhouse Journal */}
-            <div id="atelier-journal">
+            <div id="atelier-journal" className="scroll-mt-32">
               <JournalSection onSelectArticle={(article) => setSelectedArticle(article)} />
             </div>
 
-            {/* 10. Newsletter Invitation */}
-            <Newsletter />
+            {/* 10. Bed Studio Editorial Invitation */}
+            <Newsletter onOpenBuildBed={handleOpenBuildBed} />
           </>
         ) : (
           <CatalogView

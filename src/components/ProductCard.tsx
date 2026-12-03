@@ -57,12 +57,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         onMouseLeave={() => setIsHovered(false)}
       >
         {currentImage ? (
-          <img
-            src={isHovered && !hoverColor && secondaryImage ? secondaryImage : currentImage}
-            alt={`${product.name} in ${activeColor.name}`}
-            className="w-full h-full object-cover object-center transition-all duration-500 ease-out text-transparent group-hover:scale-[1.02]"
-            loading="lazy"
-          />
+          <>
+            <img
+              src={currentImage}
+              alt={`${product.name} in ${activeColor.name}`}
+              className="w-full h-full object-cover object-center transition-transform duration-500 ease-loom-out text-transparent group-hover-lift"
+              loading="lazy"
+            />
+            {isHovered && !hoverColor && secondaryImage && secondaryImage !== currentImage && (
+              <img
+                src={secondaryImage}
+                alt={`${product.name} alternate view`}
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ease-loom-out animate-fadeIn pointer-events-none"
+                loading="lazy"
+              />
+            )}
+          </>
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#EBDEC7]/45">
             <ImageOff className="w-6 h-6 text-[#2C1F16]/40 mb-2" />
@@ -75,15 +86,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         )}
 
-        {/* Badges */}
-        <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex flex-col space-y-1 pointer-events-none z-10">
+        {/* Badges: single woven-label style hierarchy */}
+        <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex flex-col items-start gap-1 pointer-events-none z-10">
           {product.isBestseller && (
-            <span className="px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9px] uppercase tracking-wider font-grotesque font-bold bg-[#2C1F16] text-[#EBDEC7] shadow-sm">
+            <span className="px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] font-grotesque font-semibold bg-[#2C1F16] text-[#EBDEC7] rounded-xs">
               Bestseller
             </span>
           )}
-          {product.isNew && (
-            <span className="px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9px] uppercase tracking-wider font-grotesque font-bold bg-[#C8BAAF] text-[#2C1F16] shadow-sm">
+          {!product.isBestseller && product.isNew && (
+            <span className="px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] font-grotesque font-semibold bg-[#EBDEC7] text-[#2C1F16] border border-[#C8BAAF] rounded-xs">
               New
             </span>
           )}
@@ -96,20 +107,20 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             e.stopPropagation();
             onQuickView(product, activeColor);
           }}
-          className="sm:hidden absolute bottom-2 right-2 p-2 bg-white/95 backdrop-blur-sm text-[#2C1F16] hover:bg-[#2C1F16] hover:text-[#EBDEC7] rounded-full shadow-md border border-[#C8BAAF] active:scale-95 transition-all z-10 flex items-center justify-center"
+          className="sm:hidden absolute bottom-2 right-2 p-2.5 bg-white/95 backdrop-blur-sm text-[#2C1F16] hover:bg-[#2C1F16] hover:text-[#EBDEC7] rounded-xs shadow-sm border border-[#C8BAAF] press-scale z-10 flex items-center justify-center"
           aria-label={`Quick view ${product.name}`}
         >
           <Eye className="w-3.5 h-3.5" />
         </button>
 
-        {/* Desktop Quick View Floating Action (reveals on hover) */}
+        {/* Desktop Quick View Floating Action (reveals cleanly on hover) */}
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
             onQuickView(product, activeColor);
           }}
-          className="hidden sm:flex absolute bottom-3 left-3 right-3 py-2.5 px-3 bg-white/95 backdrop-blur-md text-[#2C1F16] hover:bg-[#2C1F16] hover:text-[#EBDEC7] text-xs font-grotesque uppercase tracking-widest font-semibold transition-all duration-200 border border-[#C8BAAF] items-center justify-center space-x-1.5 opacity-0 group-hover:opacity-100 transform translate-y-1 group-hover:translate-y-0 shadow-sm rounded-full z-10"
+          className="hidden sm:flex absolute bottom-3 left-3 right-3 py-2.5 px-3 bg-white/95 backdrop-blur-md text-[#2C1F16] hover:bg-[#2C1F16] hover:text-[#EBDEC7] text-xs font-grotesque uppercase tracking-[0.18em] font-semibold border border-[#C8BAAF] items-center justify-center space-x-1.5 opacity-0 group-hover:opacity-100 transform translate-y-1 group-hover:translate-y-0 shadow-sm rounded-xs z-10 press-scale transition-[opacity,transform,background-color,color] duration-200 ease-loom-out"
           aria-label={`Quick view ${product.name}`}
         >
           <Eye className="w-3.5 h-3.5" />
@@ -117,39 +128,39 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </button>
       </div>
 
-      {/* Product Details with Dedicated Swatches Row & Clear Hierarchy */}
-      <div className="p-3 sm:p-4 flex flex-col flex-1 justify-between font-grotesque space-y-2">
+      {/* Product Details with Framed Swatch Wells & Editorial Typography */}
+      <div className="p-3 sm:p-4 flex flex-col flex-1 justify-between font-grotesque space-y-2.5">
         
         <div className="space-y-1">
           {/* Material Tag & Rating */}
           <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-[#2C1F16]/70">
-            <span className="uppercase tracking-wider font-medium text-[#2C1F16]/75 truncate max-w-[65%]">
+            <span className="uppercase tracking-[0.14em] font-medium text-[#2C1F16]/75 truncate max-w-[65%]">
               {product.material}
             </span>
             <div className="flex items-center space-x-0.5 sm:space-x-1 text-[#2C1F16]/90 flex-shrink-0">
               <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#2C1F16] text-[#2C1F16]" />
-              <span className="font-semibold text-[11px] sm:text-xs">{product.rating}</span>
-              <span className="text-[#2C1F16]/60 text-[9px] sm:text-[10px]">({product.reviewsCount})</span>
+              <span className="font-semibold text-[11px] sm:text-xs tabular-nums">{product.rating}</span>
+              <span className="text-[#2C1F16]/60 text-[9px] sm:text-[10px] tabular-nums">({product.reviewsCount})</span>
             </div>
           </div>
 
-          {/* Product Title (Clean 2-line wrap on mobile, 1-line on desktop) */}
+          {/* Product Title in Editorial Serif */}
           <h3 
             onClick={() => onSelectProduct(product, activeColor)}
-            className="text-xs sm:text-base text-[#2C1F16] hover:text-[#2C1F16]/75 transition-colors font-semibold cursor-pointer leading-snug line-clamp-2 min-h-[2rem] sm:min-h-0"
+            className="font-serif text-sm sm:text-[17px] text-[#2C1F16] hover:text-[#2C1F16]/75 transition-colors font-normal cursor-pointer leading-snug line-clamp-2 min-h-[2.25rem] sm:min-h-0"
           >
             {product.name}
           </h3>
 
-          {/* Colorway / Fabric detail */}
+          {/* Concise Shade & Weight Spec */}
           <p className="text-[11px] sm:text-xs text-[#2C1F16]/65 line-clamp-1 truncate">
             {activeColor.name} · {product.threadCountOrWeight}
           </p>
         </div>
 
-        <div>
-          {/* Dedicated Swatches Row: Placed on its own line to prevent collision with pricing */}
-          <div className="flex items-center space-x-1.5 py-1.5 overflow-x-auto scrollbar-none" aria-label="Color options">
+        <div className="space-y-2.5">
+          {/* Framed Swatch Wells Row (zero clipping, clear outer border box) */}
+          <div className="flex flex-wrap items-center gap-1.5" aria-label="Color options">
             {product.colors.slice(0, 5).map((color) => {
               const isSelected = activeColor.name === color.name;
               return (
@@ -164,38 +175,41 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   onMouseEnter={() => setHoverColor(color)}
                   onMouseOver={() => setHoverColor(color)}
                   onPointerEnter={() => setHoverColor(color)}
-                  className={`relative w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full transition-all focus:outline-none border border-[#2C1F16]/20 flex-shrink-0 ${
-                    isSelected ? 'ring-2 ring-offset-1 ring-[#2C1F16] scale-110' : 'hover:scale-110'
+                  className={`relative w-6 h-6 p-[3px] rounded-xs border press-scale flex-shrink-0 focus:outline-none ${
+                    isSelected
+                      ? 'border-[#2C1F16] bg-white shadow-2xs'
+                      : 'border-[#C8BAAF] bg-white hover:border-[#2C1F16]/65'
                   }`}
-                  style={{ backgroundColor: color.hex }}
                   title={color.name}
                   aria-label={`Select ${color.name}`}
-                />
+                  aria-pressed={isSelected}
+                >
+                  <span
+                    className="block w-full h-full rounded-[1px] border border-[#2C1F16]/15"
+                    style={{ backgroundColor: color.hex }}
+                  />
+                </button>
               );
             })}
             {product.colors.length > 5 && (
-              <span className="text-[9px] sm:text-[10px] text-[#2C1F16]/65 pl-0.5 font-medium flex-shrink-0">
+              <span className="text-[10px] text-[#2C1F16]/65 pl-1 font-medium tabular-nums flex-shrink-0">
                 +{product.colors.length - 5}
               </span>
             )}
           </div>
 
-          {/* Pricing Row: Clear, Unobstructed and Bold */}
-          <div className="pt-2 border-t border-[#C8BAAF] flex items-baseline justify-between">
-            <div className="flex items-baseline space-x-1.5">
-              <span className="text-xs sm:text-base text-[#2C1F16] font-bold tracking-tight whitespace-nowrap">
+          {/* Pricing Row: Clean Editorial Alignment without Redundant Currency Prefix */}
+          <div className="pt-2 border-t border-[#C8BAAF]/70 flex items-baseline justify-between">
+            <div className="flex items-baseline space-x-2">
+              <span className="text-sm sm:text-base text-[#2C1F16] font-semibold tracking-tight whitespace-nowrap tabular-nums">
                 {hasPriceRange ? `From ${formatPKR(product.minPrice!)}` : formatPKR(product.price)}
               </span>
               {product.salePrice && (
-                <span className="text-[10px] sm:text-xs text-[#2C1F16]/55 line-through">
+                <span className="text-[10px] sm:text-xs text-[#2C1F16]/55 line-through tabular-nums">
                   {formatPKR(product.salePrice)}
                 </span>
               )}
             </div>
-
-            <span className="text-[10px] uppercase tracking-wider text-[#2C1F16]/60 font-medium hidden xs:inline">
-              PKR
-            </span>
           </div>
         </div>
 

@@ -50,6 +50,11 @@
     --color-dusk-blue: #C8BAAF;
     --color-charcoal: #2C1F16;
     --color-soft-graphite: #2C1F16;
+
+    /* Loomhouse Motion System */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   html {
@@ -59,6 +64,7 @@
     font-family: 'Helvetica Neue', GrotesqueRegular, Helvetica, Arial, sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   /* Custom tactile scrollbar */
@@ -98,13 +104,64 @@
     text-wrap: pretty;
   }
 
-  /* Editorial image reveals */
+  .no-scrollbar,
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar,
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Pointer-gated editorial hover scale (prevents touch sticky hover) */
   .image-reveal {
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease-out;
+    transition: transform 0.65s var(--ease-out), opacity 0.25s var(--ease-out);
   }
-  .image-reveal:hover {
-    transform: scale(1.03);
+  @media (hover: hover) and (pointer: fine) {
+    .image-reveal:hover {
+      transform: scale(1.025);
+    }
+    .group:hover .group-hover-lift {
+      transform: scale(1.025);
+    }
   }
+
+  .press-scale {
+    transition: transform 140ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .press-scale:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+/* Smooth CSS Grid Accordion */
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease-out);
+}
+.accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion-inner {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 180ms var(--ease-out);
+}
+.accordion-grid[data-open="true"] > .accordion-inner {
+  opacity: 1;
+}
+
+/* One-shot editorial scroll reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+}
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @keyframes heroProgress {
@@ -133,17 +190,68 @@
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 240ms var(--ease-out) forwards;
 }
 
-/* Reduced motion preference */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slideInRight {
+  animation: slideInRight 280ms var(--ease-drawer) forwards;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 280ms var(--ease-drawer) forwards;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modalEnter {
+  animation: modalEnter 220ms var(--ease-out) forwards;
+}
+
+/* Reduced motion preference: keep gentle short opacity clarity, remove motion/scale */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   *,
   ::before,
   ::after {
-    animation-duration: 0.01ms !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 140ms !important;
+    animation-duration: 140ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    transform: none !important;
   }
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { REVIEWS } from '../data/mockData';
-import { Star, CheckCircle, Quote } from 'lucide-react';
+import { Star } from 'lucide-react';
 
 export const ReviewsSection: React.FC = () => {
   return (
@@ -10,22 +10,22 @@ export const ReviewsSection: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 pb-6 border-b border-sand-border">
           <div>
-            <div className="inline-flex items-center space-x-2 text-[11px] uppercase tracking-widest text-olive-ink font-sans font-medium mb-1.5">
-              <span>Customer Reflections</span>
+            <div className="inline-flex items-center space-x-2 text-[11px] uppercase tracking-widest text-umber/70 font-sans font-semibold mb-1.5">
+              <span>Sleeper Notes</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl text-umber font-normal">
-              Stories from real bedrooms.
+              Notes from real homes.
             </h2>
           </div>
 
           <div className="flex items-center space-x-3 mt-4 sm:mt-0 text-xs font-sans text-umber/80">
-            <div className="flex items-center space-x-1 text-olive-ink">
+            <div className="flex items-center space-x-1 text-umber">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-olive-ink text-olive-ink" />
+                <Star key={i} className="w-4 h-4 fill-umber text-umber" />
               ))}
             </div>
-            <span className="font-medium text-umber">4.9 / 5.0 Rating</span>
-            <span className="text-umber/65">· 500+ Verified Loomhouse Sleepers</span>
+            <span className="font-medium text-umber tabular-nums">4.9 / 5.0 Rating</span>
+            <span className="text-umber/65 tabular-nums">· 500+ Verified Loomhouse Sleepers</span>
           </div>
         </div>
 
@@ -34,20 +34,19 @@ export const ReviewsSection: React.FC = () => {
           {REVIEWS.map((rev) => (
             <div 
               key={rev.id}
-              className="bg-porcelain p-6 sm:p-8 border border-sand-border flex flex-col justify-between space-y-6 shadow-subtle"
+              className="bg-porcelain p-6 sm:p-8 border border-sand-border rounded-xs flex flex-col justify-between space-y-6"
             >
               <div className="space-y-4">
-                {/* Star rating & verified badge */}
+                {/* Star rating & quiet metadata */}
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-1 text-olive-ink">
+                  <div className="flex items-center space-x-1 text-umber">
                     {[...Array(rev.rating)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-olive-ink text-olive-ink" />
+                      <Star key={i} className="w-3.5 h-3.5 fill-umber text-umber" />
                     ))}
                   </div>
-                  <div className="flex items-center space-x-1 text-[11px] text-olive-ink font-sans">
-                    <CheckCircle className="w-3 h-3 text-olive-ink" />
-                    <span>Verified Sleeper</span>
-                  </div>
+                  <span className="text-[11px] text-umber/65 font-sans">
+                    Verified Buyer
+                  </span>
                 </div>
 
                 {/* Review Title */}
@@ -65,15 +64,15 @@ export const ReviewsSection: React.FC = () => {
               <div className="pt-4 border-t border-sand-border/80 flex items-center justify-between text-xs font-sans">
                 <div>
                   <span className="font-medium text-umber block">{rev.author}</span>
-                  <span className="text-[11px] text-umber/60">{rev.location}</span>
+                  <span className="text-[11px] text-umber/65">{rev.location}</span>
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[11px] text-umber/50 block truncate max-w-[130px]">
+                  <span className="text-[11px] text-umber/70 block truncate max-w-[140px]">
                     {rev.productName}
                   </span>
-                  <span className="text-[10px] text-olive-ink">
-                    Hues: {rev.colorPurchased}
+                  <span className="text-[10px] text-umber/65">
+                    {rev.colorPurchased}
                   </span>
                 </div>
               </div>

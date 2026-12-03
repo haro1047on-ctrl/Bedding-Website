@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ShoppingBag, Search, Menu, X, ArrowRight, ChevronDown, ChevronRight, Sparkles } from 'lucide-react';
+import { ShoppingBag, Search, Menu, X, ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { BeddingCategory } from '../types';
-import { LoomhouseLockup, LoomhouseWordmark } from './LoomhouseLogo';
+import { LoomhouseWordmark } from './LoomhouseLogo';
+import { useAnimatedMount } from '../hooks/useMotion';
 
 interface HeaderProps {
   cartCount: number;
@@ -36,6 +37,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { rendered: mobileDrawerRendered, visible: mobileDrawerVisible } = useAnimatedMount(mobileMenuOpen, 180);
   const [mobileSectionOpen, setMobileSectionOpen] = useState<string | null>('bedding-essentials');
   const [shopMenuOpen, setShopMenuOpen] = useState(false);
   const [infoMenuOpen, setInfoMenuOpen] = useState(false);
@@ -168,10 +170,10 @@ export const Header: React.FC<HeaderProps> = ({
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center justify-between text-[10px] sm:text-xs">
           <span className="hidden md:inline font-semibold tracking-[0.2em] uppercase text-[#C8BAAF]">
-            Loomhouse
+            Textiles | Home | Living
           </span>
           <div className="mx-auto flex items-center space-x-2 truncate font-medium">
-            <span className="truncate">Textiles · Home · Living — Thoughtfully crafted for everyday comfort</span>
+            <span className="truncate">Pure French flax linen &amp; organic cotton bedding</span>
             <span>·</span>
             <button 
               type="button" 
@@ -218,9 +220,9 @@ export const Header: React.FC<HeaderProps> = ({
                 <Menu className="w-5 h-5 stroke-[1.5]" />
               </button>
               <span className={`hidden lg:inline text-[11px] font-grotesque tracking-[0.2em] uppercase transition-colors ${
-                isTransparent ? 'text-chalk/80' : 'text-umber/70'
+                isTransparent ? 'text-chalk/90 drop-shadow-sm' : 'text-umber/75'
               }`}>
-                Textiles · Home · Living
+                Natural Fibre Bedding
               </span>
             </div>
 
@@ -230,11 +232,11 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 data-testid="header-logo-button"
                 onClick={onNavigateHome}
-                className="group inline-flex flex-col items-center focus:outline-none py-1 focus-visible:ring-1 focus-visible:ring-umber"
+                className="group inline-flex flex-col items-center focus:outline-none py-1.5 press-scale focus-visible:ring-1 focus-visible:ring-umber"
                 aria-label="Loomhouse Homepage"
               >
-                <LoomhouseLockup
-                  className={`h-8 sm:h-10 w-auto transition-colors ${
+                <LoomhouseWordmark
+                  className={`h-6 sm:h-7 w-auto transition-colors ${
                     isTransparent ? 'text-[#EBDEC7] drop-shadow-sm group-hover:text-white' : 'text-[#2C1F16] group-hover:text-[#2C1F16]/80'
                   }`}
                 />
@@ -327,11 +329,6 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <span>Bed Studio</span>
-              <span className={`text-[9px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded-xs ${
-                isTransparent ? 'bg-[#EBDEC7] text-[#2C1F16]' : 'bg-[#2C1F16] text-[#EBDEC7]'
-              }`}>
-                New
-              </span>
             </button>
 
             {/* FABRICS */}
@@ -377,7 +374,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               {infoMenuOpen && (
                 <div 
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-52 bg-chalk border border-sand-border shadow-elevated p-3 space-y-2 animate-fadeIn z-50 text-left"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-52 bg-chalk border border-sand-border rounded-xs shadow-elevated p-3 space-y-2 origin-top animate-fadeIn z-50 text-left"
                   onMouseEnter={() => setInfoMenuOpen(true)}
                   onMouseLeave={() => setInfoMenuOpen(false)}
                 >
@@ -476,7 +473,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className="text-xs font-sans text-soft-graphite hover:text-umber flex items-baseline justify-between w-full group py-0.5 text-left transition-colors"
                         >
                           <span className="group-hover:translate-x-0.5 transition-transform">{item.label}</span>
-                          <span className="text-[10px] text-umber/40 font-mono group-hover:text-olive-ink transition-colors">{item.count}</span>
+                          <span className="text-[10px] text-umber/55 tabular-nums group-hover:text-olive-ink transition-colors">{item.count}</span>
                         </button>
                       </li>
                     ))}
@@ -500,7 +497,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className="text-xs font-sans text-soft-graphite hover:text-umber flex items-baseline justify-between w-full group py-0.5 text-left transition-colors"
                         >
                           <span className="group-hover:translate-x-0.5 transition-transform">{item.label}</span>
-                          <span className="text-[10px] text-umber/40 font-mono group-hover:text-olive-ink transition-colors">{item.count}</span>
+                          <span className="text-[10px] text-umber/55 tabular-nums group-hover:text-olive-ink transition-colors">{item.count}</span>
                         </button>
                       </li>
                     ))}
@@ -535,7 +532,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className="text-xs font-sans text-soft-graphite hover:text-umber flex items-baseline justify-between w-full group py-0.5 text-left transition-colors"
                         >
                           <span className="group-hover:translate-x-0.5 transition-transform">{item.label}</span>
-                          <span className="text-[10px] text-umber/40 font-mono group-hover:text-olive-ink transition-colors">{item.count}</span>
+                          <span className="text-[10px] text-umber/55 tabular-nums group-hover:text-olive-ink transition-colors">{item.count}</span>
                         </button>
                       </li>
                     ))}
@@ -618,11 +615,10 @@ export const Header: React.FC<HeaderProps> = ({
                         setShopMenuOpen(false);
                         onOpenBuildBed?.();
                       }}
-                      className="w-full py-1.5 bg-porcelain text-umber border border-sand-border text-[11px] font-grotesque uppercase tracking-wider font-medium hover:border-umber/50 transition-colors flex items-center justify-center space-x-1.5"
-                    >
-                      <Sparkles className="w-3 h-3 text-terracotta" />
-                      <span>Custom Bed Studio</span>
-                    </button>
+                  className="w-full py-2 bg-porcelain text-umber border border-sand-border rounded-xs text-[11px] font-grotesque uppercase tracking-wider font-medium hover:border-umber press-scale flex items-center justify-center"
+                >
+                  <span>Open Bed Studio</span>
+                </button>
                   </div>
                 </div>
 
@@ -638,17 +634,23 @@ export const Header: React.FC<HeaderProps> = ({
         Responsive Mobile Navigation Drawer
         Fully hierarchical, touch-friendly, zero horizontal overflow
       */}
-      {mobileMenuOpen && (
+      {mobileDrawerRendered && (
         <div className="fixed inset-0 z-50 lg:hidden pointer-events-auto">
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-umber/50 backdrop-blur-sm transition-opacity"
+            className={`fixed inset-0 bg-umber/50 backdrop-blur-sm transition-opacity duration-200 ease-loom-out ${
+              mobileDrawerVisible ? 'opacity-100' : 'opacity-0'
+            }`}
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
 
           {/* Drawer content */}
-          <div className="fixed inset-y-0 left-0 w-full max-w-sm bg-porcelain p-6 shadow-2xl flex flex-col justify-between overflow-y-auto">
+          <div
+            className={`fixed inset-y-0 left-0 w-full max-w-sm bg-porcelain p-6 shadow-2xl flex flex-col justify-between overflow-y-auto transition-transform duration-[220ms] ease-loom-drawer ${
+              mobileDrawerVisible ? 'translate-x-0' : '-translate-x-full'
+            }`}
+          >
             <div>
               {/* Header inside drawer */}
               <div className="flex items-center justify-between pb-5 border-b border-sand-border">
@@ -706,9 +708,6 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <div className="flex items-center space-x-2">
                     <span className="font-medium">Bed Studio</span>
-                    <span className="text-[9px] uppercase tracking-wider font-bold text-[#EBDEC7] bg-[#2C1F16] px-1.5 py-0.5 rounded-full">
-                      New
-                    </span>
                   </div>
                   <ArrowRight className="w-4 h-4 text-olive-ink" />
                 </button>

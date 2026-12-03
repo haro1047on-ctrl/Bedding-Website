@@ -1,8 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { BEDROOM_LOOKS } from '../data/mockData';
 import { Product, ColorVariant } from '../types';
-import { Sparkles, ArrowLeft, ArrowRight, Eye, X, ImageOff } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, X, ImageOff } from 'lucide-react';
 import { formatPKR } from '../utils/format';
+import { useRevealOnce } from '../hooks/useMotion';
 
 interface ShopTheLookProps {
   products: Product[];
@@ -79,19 +80,18 @@ export const ShopTheLook: React.FC<ShopTheLookProps> = ({
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-sand-border">
           <div>
-            <div className="inline-flex items-center space-x-2 text-[11px] uppercase tracking-widest text-terracotta font-sans font-medium mb-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Interior Styling Inspiration</span>
+            <div className="text-[11px] uppercase tracking-[0.2em] text-umber/70 font-grotesque font-semibold mb-1.5">
+              <span>Styled Bedrooms</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] text-umber font-normal leading-tight">
               Curated Bedroom Suites
             </h2>
-            <p className="text-xs sm:text-sm text-soft-graphite/70 font-sans mt-1 max-w-lg leading-relaxed">
-              Explore art-directed bedroom palettes. Tap any hotspot pin to inspect the coordinated elements that compose the room.
+            <p className="text-xs sm:text-sm text-soft-graphite/75 font-sans mt-1 max-w-lg leading-relaxed">
+              Explore complete colourways paired in natural light. Select any marker to inspect individual pieces.
             </p>
           </div>
 
-          {/* Look Switcher Pills & Carousel Controls */}
+          {/* Look Switcher Tabs & Carousel Controls */}
           <div className="mt-6 md:mt-0 flex items-center space-x-4">
             <div className="flex items-center space-x-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
               {BEDROOM_LOOKS.map((look, idx) => (
@@ -99,10 +99,10 @@ export const ShopTheLook: React.FC<ShopTheLookProps> = ({
                   key={look.id}
                   type="button"
                   onClick={() => changeLook(idx)}
-                  className={`px-3 py-1.5 text-xs font-sans whitespace-nowrap transition-all rounded-sm ${
+                  className={`px-3 py-1.5 text-xs font-sans whitespace-nowrap press-scale rounded-xs ${
                     selectedLookIndex === idx
                       ? 'bg-umber text-porcelain font-medium'
-                      : 'bg-chalk border border-sand-border text-umber/80 hover:bg-oat/30'
+                      : 'bg-chalk border border-sand-border text-umber/85 hover:border-umber'
                   }`}
                 >
                   {look.title}
@@ -192,16 +192,15 @@ export const ShopTheLook: React.FC<ShopTheLookProps> = ({
                         <button
                           type="button"
                           onClick={() => setActiveHotspotId(isHotspotActive ? null : hotspot.productId)}
-                          className={`relative w-8 h-8 rounded-full flex items-center justify-center transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-umber ${
+                          className={`relative w-7 h-7 rounded-full border-[1.5px] flex items-center justify-center press-scale focus:outline-none focus-visible:ring-2 focus-visible:ring-umber transition-[transform,background-color,border-color] duration-150 ease-loom-out ${
                             isHotspotActive 
-                              ? 'bg-umber text-porcelain scale-110 shadow-lg' 
-                              : 'bg-chalk/90 backdrop-blur-md text-umber shadow-md hover:scale-110'
+                              ? 'bg-umber border-chalk text-porcelain shadow-lg' 
+                              : 'bg-chalk/95 border-umber backdrop-blur-md text-umber shadow-md hover:scale-105'
                           }`}
                           aria-expanded={isHotspotActive}
                           aria-label={`Inspect ${hotspot.label}`}
                         >
-                          <span className="w-2.5 h-2.5 rounded-full bg-terracotta animate-ping absolute opacity-50" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-umber" />
+                          <span className={`w-2 h-2 rounded-full transition-colors ${isHotspotActive ? 'bg-chalk' : 'bg-umber'}`} />
                         </button>
 
                         {/* Desktop Tooltip on active (hidden on mobile) */}

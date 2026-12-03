@@ -129,6 +129,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   const isSelectedSizeUnavailable = currentUnavailableSizes.includes(selectedSize);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   // Early return ONLY after ALL React hooks have executed unconditionally in consistent order
   if (!isOpen || !product) return null;
 
@@ -230,7 +239,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto font-grotesque">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-[#2C1F16]/55 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-[#2C1F16]/55 backdrop-blur-sm animate-fadeIn"
         onClick={onClose}
       />
 
@@ -239,13 +248,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label={product.name}
-        className="relative w-full max-w-5xl bg-[#EBDEC7] border border-[#C8BAAF] shadow-2xl my-auto z-10 max-h-[92vh] overflow-y-auto rounded-lg"
+        className="relative w-full max-w-5xl bg-[#EBDEC7] border border-[#C8BAAF] shadow-2xl my-auto z-10 max-h-[92vh] overflow-y-auto rounded-xs animate-modalEnter"
       >
         
         {/* Sticky Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 p-2 bg-white/90 backdrop-blur-sm border border-[#C8BAAF] text-[#2C1F16] hover:bg-[#2C1F16] hover:text-[#EBDEC7] transition-colors rounded-full shadow-sm"
+          className="absolute top-4 right-4 z-20 p-2.5 bg-white/95 backdrop-blur-sm border border-[#C8BAAF] text-[#2C1F16] hover:bg-[#2C1F16] hover:text-[#EBDEC7] press-scale rounded-xs shadow-sm"
           aria-label="Close product modal"
         >
           <X className="w-5 h-5 stroke-[1.5]" />
@@ -429,7 +438,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     Colour: <strong className="text-[#2C1F16]">{selectedColor.name}</strong>
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {product.colors.map((color) => {
                     const isSelected = selectedColor.name === color.name;
                     return (
@@ -437,13 +446,17 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         key={color.name}
                         type="button"
                         onClick={() => handleSelectColor(color)}
-                        className={`group relative p-1 transition-all rounded-full ${
-                          isSelected ? 'ring-2 ring-[#2C1F16] ring-offset-2 ring-offset-[#EBDEC7]' : 'hover:scale-105'
+                        aria-label={`Select ${color.name}`}
+                        aria-pressed={isSelected}
+                        className={`group relative w-9 h-9 p-[3px] rounded-xs border press-scale focus:outline-none ${
+                          isSelected
+                            ? 'border-[#2C1F16] bg-white shadow-2xs'
+                            : 'border-[#C8BAAF] bg-white/75 hover:border-[#2C1F16]/70'
                         }`}
                         title={color.name}
                       >
                         <span 
-                          className="block w-6 h-6 rounded-full border border-[#2C1F16]/20"
+                          className="block w-full h-full rounded-[1px] border border-[#2C1F16]/15"
                           style={{ backgroundColor: color.hex }}
                         />
                       </button>
@@ -504,21 +517,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           }}
                           data-size={size}
                           data-available={!isUnavailable}
-                          className={`relative py-2.5 px-2 text-center rounded border text-xs transition-all overflow-hidden ${
+                          className={`relative py-2.5 px-2 text-center rounded-xs border text-xs press-scale overflow-hidden ${
                             isUnavailable
-                              ? 'bg-[#C8BAAF]/25 border-[#C8BAAF] text-[#2C1F16]/45 cursor-not-allowed opacity-50'
+                              ? 'bg-[#C8BAAF]/25 border-[#C8BAAF] text-[#2C1F16]/45 cursor-not-allowed opacity-60'
                               : isSelected
-                              ? 'bg-[#2C1F16] text-[#EBDEC7] border-[#2C1F16] font-medium shadow-sm'
+                              ? 'bg-[#2C1F16] text-[#EBDEC7] border-[#2C1F16] font-medium shadow-2xs'
                               : 'bg-white border-[#C8BAAF] text-[#2C1F16] hover:border-[#2C1F16]'
                           }`}
                           aria-label={`${size}${isUnavailable ? ' - Sold out' : ''}`}
                         >
-                          {isUnavailable && (
-                            <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                              <span className="w-full border-t border-neutral-400 transform -rotate-12" />
-                            </span>
-                          )}
-                          <span className={`block font-medium ${isUnavailable ? 'line-through text-[#2C1F16]/50' : ''}`}>
+                          <span className={`block font-medium ${isUnavailable ? 'line-through text-[#2C1F16]/55' : ''}`}>
                             {size}
                           </span>
                           {sizePrice && (
@@ -592,13 +600,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
 
               {/* Trust Badges */}
-              <div className="mt-5 grid grid-cols-2 gap-3 text-[11px] text-[#2C1F16]/70">
+              <div className="mt-5 grid grid-cols-2 gap-3 text-[11px] text-[#2C1F16]/75">
                 <div className="flex items-center space-x-1.5">
-                  <span className="font-bold text-[#2C1F16]">✓</span>
-                  <span>100% Satisfaction Guarantee</span>
+                  <Check className="w-3.5 h-3.5 text-[#2C1F16] flex-shrink-0" />
+                  <span>Pre-Washed Natural Fibres</span>
                 </div>
                 <div className="flex items-center space-x-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#2C1F16]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#2C1F16] flex-shrink-0" />
                   <span>OEKO-TEX® Certified</span>
                 </div>
               </div>
@@ -612,60 +620,69 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <div>
                 <button
                   onClick={() => toggleAccordion('fabric')}
+                  aria-expanded={openAccordion === 'fabric'}
                   className="w-full py-3 flex items-center justify-between text-left text-[#2C1F16] font-semibold"
                 >
                   <span>Fabric & Weave Construction</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${openAccordion === 'fabric' ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ease-loom-out ${openAccordion === 'fabric' ? 'rotate-180' : ''}`} />
                 </button>
-                {openAccordion === 'fabric' && (
-                  <div className="pb-3 text-[#2C1F16]/80 space-y-2 leading-relaxed">
-                    <p>{product.weaveDetails}</p>
-                    <p><strong>Fabric Weight:</strong> {product.threadCountOrWeight}</p>
-                    <p><strong>Certification:</strong> {product.certification}</p>
+                <div className="accordion-grid" data-open={openAccordion === 'fabric'}>
+                  <div className="accordion-inner">
+                    <div className="pb-3 text-[#2C1F16]/80 space-y-2 leading-relaxed">
+                      <p>{product.weaveDetails}</p>
+                      <p><strong>Fabric Weight:</strong> {product.threadCountOrWeight}</p>
+                      <p><strong>Certification:</strong> {product.certification}</p>
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
 
               {/* Accordion: What's Included */}
               <div>
                 <button
                   onClick={() => toggleAccordion('includes')}
+                  aria-expanded={openAccordion === 'includes'}
                   className="w-full py-3 flex items-center justify-between text-left text-[#2C1F16] font-semibold"
                 >
                   <span>What's Included</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${openAccordion === 'includes' ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ease-loom-out ${openAccordion === 'includes' ? 'rotate-180' : ''}`} />
                 </button>
-                {openAccordion === 'includes' && (
-                  <div className="pb-3 text-[#2C1F16]/80 space-y-1.5">
-                    {product.includes.map((item, idx) => (
-                      <div key={idx} className="flex items-start space-x-2">
-                        <span className="text-[#2C1F16]">•</span>
-                        <span>{item}</span>
-                      </div>
-                    ))}
+                <div className="accordion-grid" data-open={openAccordion === 'includes'}>
+                  <div className="accordion-inner">
+                    <div className="pb-3 text-[#2C1F16]/80 space-y-1.5">
+                      {product.includes.map((item, idx) => (
+                        <div key={idx} className="flex items-start space-x-2">
+                          <span className="text-[#2C1F16]">•</span>
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
 
               {/* Accordion: Laundering & Care */}
               <div>
                 <button
                   onClick={() => toggleAccordion('care')}
+                  aria-expanded={openAccordion === 'care'}
                   className="w-full py-3 flex items-center justify-between text-left text-[#2C1F16] font-semibold"
                 >
                   <span>Care Instructions</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform ${openAccordion === 'care' ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ease-loom-out ${openAccordion === 'care' ? 'rotate-180' : ''}`} />
                 </button>
-                {openAccordion === 'care' && (
-                  <div className="pb-3 text-[#2C1F16]/80 space-y-1.5">
-                    {product.care.map((tip, idx) => (
-                      <div key={idx} className="flex items-start space-x-2">
-                        <span className="text-[#2C1F16]">•</span>
-                        <span>{tip}</span>
-                      </div>
-                    ))}
+                <div className="accordion-grid" data-open={openAccordion === 'care'}>
+                  <div className="accordion-inner">
+                    <div className="pb-3 text-[#2C1F16]/80 space-y-1.5">
+                      {product.care.map((tip, idx) => (
+                        <div key={idx} className="flex items-start space-x-2">
+                          <span className="text-[#2C1F16]">•</span>
+                          <span>{tip}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
 
             </div>

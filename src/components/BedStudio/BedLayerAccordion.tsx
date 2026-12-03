@@ -69,17 +69,17 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
   return (
     <div
       data-layer-accordion={layer.layerKey}
-      className={`border rounded-sm transition-all overflow-hidden ${
+      className={`border rounded-xs transition-colors duration-200 ease-loom-out overflow-hidden ${
         isExpanded
-          ? 'bg-chalk border-umber ring-1 ring-umber/20 shadow-xs'
-          : 'bg-porcelain/60 border-sand-border hover:border-umber/40'
+          ? 'bg-chalk border-umber shadow-2xs'
+          : 'bg-porcelain/60 border-sand-border hover:border-umber/45'
       } ${!enabled ? 'opacity-70 bg-porcelain/30' : ''}`}
     >
       {/* Accordion Header */}
       <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center space-x-3.5 flex-1 cursor-pointer" onClick={onToggleExpand}>
           {/* Layer Step Badge */}
-          <span className="w-6 h-6 rounded-full bg-porcelain border border-sand-border flex items-center justify-center text-[10px] font-mono font-bold text-umber flex-shrink-0">
+          <span className="w-6 h-6 rounded-xs bg-porcelain border border-sand-border flex items-center justify-center text-[10px] font-grotesque tabular-nums font-bold text-umber flex-shrink-0">
             0{layerIndex}
           </span>
 
@@ -89,7 +89,7 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
                 {layerLabel}
               </h3>
               {!isRequired && (
-                <span className="text-[10px] font-grotesque uppercase tracking-wider text-soft-graphite/60 bg-sand-subtle/50 px-1.5 py-0.5 rounded-xs">
+                <span className="text-[10px] font-grotesque uppercase tracking-wider text-soft-graphite/70 bg-sand-subtle/40 px-1.5 py-0.5 rounded-xs">
                   Optional
                 </span>
               )}
@@ -101,17 +101,17 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
               <span>·</span>
               <span className="flex items-center space-x-1">
                 <span
-                  className="w-2.5 h-2.5 rounded-full border border-sand-border inline-block"
+                  className="w-2.5 h-2.5 rounded-[1px] border border-umber/25 inline-block"
                   style={{ backgroundColor: color.hex }}
                 />
                 <span>{color.name}</span>
               </span>
               <span>·</span>
-              <span data-testid="layer-size-badge" className="font-mono text-umber/90">{size}</span>
+              <span data-testid="layer-size-badge" className="font-grotesque tabular-nums text-umber/90">{size}</span>
               {enabled && (
                 <>
                   <span>·</span>
-                  <span className="font-mono font-medium text-umber">{formatPKR(unitPrice)}</span>
+                  <span className="font-grotesque tabular-nums font-medium text-umber">{formatPKR(unitPrice)}</span>
                 </>
               )}
             </p>
@@ -162,9 +162,11 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
         </div>
       </div>
 
-      {/* Accordion Expanded Body */}
-      {isExpanded && enabled && (
-        <div className="px-4 sm:px-6 pb-6 pt-2 border-t border-sand-border/70 space-y-5 animate-fadeIn">
+      {/* Accordion Expanded Body (CSS Grid smooth transition) */}
+      <div className="accordion-grid" data-open={isExpanded && enabled} aria-hidden={!(isExpanded && enabled)}>
+        <div className={`accordion-inner ${isExpanded && enabled ? '' : 'pointer-events-none invisible'}`}>
+          {enabled && (
+            <div className="px-4 sm:px-6 pb-6 pt-3 border-t border-sand-border/70 space-y-5">
           
           {/* 1. Fabric Selection */}
           <div>
@@ -208,9 +210,15 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2" role="radiogroup" aria-label={`Colourways for ${product.name}`}>
+            <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label={`Colourways for ${product.name}`}>
               {product.colors.map((c) => {
                 const isSelected = c.name === color.name;
+                const cleanHex = c.hex.replace('#', '');
+                const rgb = cleanHex.length === 6
+                  ? [parseInt(cleanHex.slice(0, 2), 16), parseInt(cleanHex.slice(2, 4), 16), parseInt(cleanHex.slice(4, 6), 16)]
+                  : [44, 31, 22];
+                const luminance = (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1000;
+                const checkColorClass = luminance > 165 ? 'text-[#2C1F16]' : 'text-white';
                 return (
                   <button
                     key={c.name}
@@ -219,26 +227,22 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
                     aria-checked={isSelected}
                     aria-label={`Select ${c.name} colourway`}
                     onClick={() => handleColorChange(c)}
-                    className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-1 group focus:outline-none"
+                    className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-1 group focus:outline-none press-scale"
                     title={c.name}
                   >
                     <span
-                      className={`w-7 h-7 rounded-full border transition-all flex items-center justify-center ${
+                      className={`w-8 h-8 p-[3px] rounded-xs border flex items-center justify-center transition-colors ${
                         isSelected
-                          ? 'border-umber ring-2 ring-umber ring-offset-2 scale-105'
-                          : 'border-sand-border group-hover:scale-105'
+                          ? 'border-[#2C1F16] bg-white shadow-2xs'
+                          : 'border-[#C8BAAF] bg-white/75 group-hover:border-[#2C1F16]/65'
                       }`}
-                      style={{ backgroundColor: c.hex }}
                     >
-                      {isSelected && (
-                        <Check
-                          className={`w-3.5 h-3.5 stroke-[2.5] ${
-                            c.hex.toLowerCase() === '#ffffff' || c.hex.toLowerCase() === '#fbf9f5' || c.hex.toLowerCase() === '#f2ebdf'
-                              ? 'text-umber'
-                              : 'text-white'
-                          }`}
-                        />
-                      )}
+                      <span
+                        className="w-full h-full rounded-[1px] border border-[#2C1F16]/15 flex items-center justify-center"
+                        style={{ backgroundColor: c.hex }}
+                      >
+                        {isSelected && <Check className={`w-3.5 h-3.5 stroke-[2.5] ${checkColorClass}`} />}
+                      </span>
                     </span>
                   </button>
                 );
@@ -269,12 +273,12 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
                     type="button"
                     disabled={!available}
                     onClick={() => available && onUpdateSize(s)}
-                    className={`min-h-[44px] p-2.5 rounded-sm text-left border transition-all flex flex-col justify-between ${
+                    className={`min-h-[44px] p-2.5 rounded-xs text-left border press-scale flex flex-col justify-between ${
                       isSelected && available
-                        ? 'bg-umber text-porcelain border-umber shadow-xs'
+                        ? 'bg-umber text-porcelain border-umber shadow-2xs'
                         : available
-                        ? 'bg-porcelain border-sand-border hover:border-umber/50 text-umber'
-                        : 'bg-porcelain/30 border-sand-border/50 text-soft-graphite/40 cursor-not-allowed opacity-60'
+                        ? 'bg-porcelain border-sand-border hover:border-umber/55 text-umber'
+                        : 'bg-porcelain/30 border-sand-border/50 text-soft-graphite/45 cursor-not-allowed opacity-60'
                     }`}
                     aria-disabled={!available}
                     aria-label={`${s} size: ${available ? formatPKR(sizePrice) : 'Sold Out'}`}
@@ -284,12 +288,12 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
                         {s}
                       </span>
                       {!available && (
-                        <span className="text-[9px] uppercase font-bold tracking-wider text-terracotta">
+                        <span className="text-[9px] uppercase font-bold tracking-wider text-umber/65">
                           Sold Out
                         </span>
                       )}
                     </div>
-                    <span className={`text-[10px] font-mono mt-1 ${isSelected && available ? 'text-porcelain/80' : 'text-soft-graphite/70'}`}>
+                    <span className={`text-[10px] font-grotesque tabular-nums mt-1 ${isSelected && available ? 'text-porcelain/80' : 'text-soft-graphite/70'}`}>
                       {available ? formatPKR(sizePrice) : 'Unavailable'}
                     </span>
                   </button>
@@ -321,15 +325,17 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
           {/* Layer Detail Note */}
           <div className="pt-3 border-t border-sand-border/50 flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs text-soft-graphite/80 gap-2">
             <span className="line-clamp-1">
-              {product.subtitle || product.weaveDetails || `${product.material} crafted for everyday luxury.`}
+              {product.subtitle || product.weaveDetails || `${product.material} crafted for everyday comfort.`}
             </span>
-            <span className="font-mono text-umber font-medium flex-shrink-0">
+            <span className="font-grotesque tabular-nums text-umber font-medium flex-shrink-0">
               Layer Price: {formatPKR(unitPrice)}
             </span>
           </div>
 
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 };

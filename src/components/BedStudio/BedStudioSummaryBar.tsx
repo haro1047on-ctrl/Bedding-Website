@@ -1,6 +1,6 @@
 import React from 'react';
 import { BedStudioState, BedSize, BedStudioLayerKey } from '../../types';
-import { ShoppingBag, ChevronDown, Sparkles } from 'lucide-react';
+import { ShoppingBag, ChevronDown } from 'lucide-react';
 
 interface BedStudioSummaryBarProps {
   state: BedStudioState;
@@ -50,21 +50,25 @@ export const BedStudioSummaryBar: React.FC<BedStudioSummaryBarProps> = ({
 
           {/* Active Layers Count */}
           <div data-testid="active-layers-count" className="text-xs font-sans text-soft-graphite/80 flex items-center space-x-2">
-            <span className="font-mono font-medium text-umber">
+            <span className="font-grotesque tabular-nums font-medium text-umber">
               {activeLayers.length} of {totalLayersCount}
             </span>
             <span>layers configured</span>
           </div>
 
-          {/* Active Palette Dot Stack */}
-          <div className="hidden sm:flex items-center -space-x-1 pl-1">
+          {/* Active Palette Framed Chips */}
+          <div className="hidden sm:flex items-center gap-1 pl-1">
             {activeLayers.map((l) => (
               <span
                 key={l.layerKey}
-                className="w-4 h-4 rounded-full border border-sand-border shadow-2xs"
-                style={{ backgroundColor: l.color.hex }}
+                className="w-5 h-5 p-[2px] rounded-[2px] border border-sand-border bg-white flex items-center justify-center"
                 title={`${l.layerLabel}: ${l.color.name}`}
-              />
+              >
+                <span
+                  className="block w-full h-full rounded-[1px] border border-umber/15"
+                  style={{ backgroundColor: l.color.hex }}
+                />
+              </span>
             ))}
           </div>
 
@@ -82,32 +86,31 @@ export const BedStudioSummaryBar: React.FC<BedStudioSummaryBarProps> = ({
                 {activeLayers.length === totalLayersCount ? 'Complete Suite' : `${activeLayers.length} Layers Selected`}
               </span>
             </div>
-            <p className="text-[10px] font-sans text-soft-graphite/70 mt-0.5">
-              Interactive styling active · Suite bundle pricing available in Phase 6.2
+            <p className="text-[10px] font-sans text-soft-graphite/75 mt-0.5">
+              Select weaves and shades layer by layer
             </p>
           </div>
 
-          {/* Action Button: Disabled in Phase 6.1 */}
+          {/* Action Button: Bundle checkout coming soon */}
           <div className="relative group">
             <button
               type="button"
               data-testid="add-suite-to-bag-button"
               disabled={true}
-              className="py-2.5 px-4 sm:px-6 bg-sand-subtle/80 text-umber/50 border border-sand-border rounded-sm text-xs font-grotesque uppercase tracking-wider font-semibold cursor-not-allowed flex items-center space-x-2"
+              className="py-2.5 px-4 sm:px-6 bg-sand-subtle/70 text-umber/60 border border-sand-border rounded-xs text-xs font-grotesque uppercase tracking-wider font-semibold cursor-not-allowed flex items-center space-x-2"
               aria-disabled="true"
-              aria-label="Add Suite to Bag (Coming in Phase 6.2)"
+              aria-label="Suite Bundle Checkout Coming Soon"
             >
-              <ShoppingBag className="w-4 h-4 stroke-[1.5] text-umber/40" />
-              <span>Add Suite to Bag (Coming in Phase 6.2)</span>
+              <ShoppingBag className="w-4 h-4 stroke-[1.5] text-umber/50" />
+              <span>Suite Bundle Coming Soon</span>
             </button>
 
-            {/* Hover Tooltip explaining Phase 6.1 boundary */}
-            <div className="absolute bottom-full right-0 mb-2 w-64 bg-umber text-chalk text-[11px] font-sans p-2.5 rounded-sm shadow-elevated opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 text-left">
-              <div className="flex items-center space-x-1 text-[#EBDEC7] font-semibold text-[10px] uppercase tracking-wider mb-1">
-                <Sparkles className="w-3 h-3" />
-                <span>Phase 6.1 Foundation</span>
+            {/* Hover Tooltip */}
+            <div className="absolute bottom-full right-0 mb-2 w-64 bg-umber text-chalk text-[11px] font-sans p-3 rounded-xs shadow-elevated opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 ease-loom-out z-50 text-left">
+              <div className="text-[#EBDEC7] font-semibold text-[10px] uppercase tracking-wider mb-1">
+                Individual Layer Configuration
               </div>
-              Interactive configuration and styling are active. Cart bundle addition and suite discounts will be enabled in Phase 6.2.
+              Customize your size, fabric, and colourway for each layer above. One-click suite checkout is arriving shortly.
             </div>
           </div>
 

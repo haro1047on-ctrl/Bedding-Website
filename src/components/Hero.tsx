@@ -17,8 +17,8 @@ interface SlideData {
 const HERO_SLIDES: SlideData[] = [
   {
     id: 'slide-01',
-    eyebrow: 'THOUGHTFULLY MADE FOR EVERYDAY COMFORT',
-    headline: 'Ridiculously comfortable bedding.',
+    eyebrow: 'FRENCH FLAX LINEN & COTTON CORDUROY',
+    headline: 'Tactile warmth for slow mornings.',
     primaryCtaText: 'SHOP BEDDING',
     secondaryCtaText: 'EXPLORE THE COLLECTION',
     primaryAction: 'shop-bedding',
@@ -29,8 +29,8 @@ const HERO_SLIDES: SlideData[] = [
   },
   {
     id: 'slide-02',
-    eyebrow: 'ORGANIC COTTON & FRENCH FLAX LINEN',
-    headline: 'A softer kind of everyday.',
+    eyebrow: 'BREATHABLE ORGANIC COTTON PERCALE',
+    headline: 'Woven cool for restful nights.',
     primaryCtaText: 'DISCOVER OUR BED LINEN',
     secondaryCtaText: 'EXPLORE THE DETAILS',
     primaryAction: 'discover-linen',
@@ -41,8 +41,8 @@ const HERO_SLIDES: SlideData[] = [
   },
   {
     id: 'slide-03',
-    eyebrow: 'DEEP POCKETS & INVISIBLE ZIPPERS',
-    headline: "We've made your bed, better.",
+    eyebrow: '55CM DEEP POCKETS & CONCEALED ZIPS',
+    headline: 'Tailored to stay cleanly in place.',
     primaryCtaText: 'SHOP ALL BEDDING',
     secondaryCtaText: 'VIEW THE DETAILS',
     primaryAction: 'shop-bedroom',
@@ -294,9 +294,9 @@ export const Hero: React.FC<HeroProps> = ({
               />
 
               {/* Contrast Overlays for Consistent High-Legibility Typography */}
-              <div className="absolute inset-0 bg-black/15 pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent pointer-events-none" />
-              <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/50 via-black/20 to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-[#2C1F16]/20 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2C1F16]/75 via-[#2C1F16]/30 to-transparent pointer-events-none" />
+              <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#2C1F16]/65 via-[#2C1F16]/25 to-transparent pointer-events-none" />
             </div>
           );
         })}
@@ -305,22 +305,19 @@ export const Hero: React.FC<HeroProps> = ({
       {/* Campaign Copy & CTAs */}
       <div className="absolute bottom-16 sm:bottom-20 lg:bottom-20 left-4 sm:left-8 lg:left-[4.8vw] right-4 sm:right-auto z-30 max-w-xl lg:max-w-2xl pointer-events-auto">
         <div
-          className="transition-all duration-500 ease-out"
-          style={{
-            opacity: textVisible ? 1 : 0,
-            transform: textVisible ? 'translateY(0)' : 'translateY(12px)',
-          }}
+          key={currentSlide.id}
+          className="animate-fadeIn"
         >
           {/* Eyebrow Line */}
           <div className="inline-flex items-center space-x-2.5 mb-2 sm:mb-3.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#EBDEC7] flex-shrink-0" />
-            <span className="font-grotesque text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/90 font-medium">
+            <span className="w-1.5 h-1.5 rounded-[1px] bg-[#EBDEC7] flex-shrink-0" />
+            <span className="font-grotesque text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/95 font-medium">
               {currentSlide.eyebrow}
             </span>
           </div>
 
-          {/* Main Campaign Headline in Acros */}
-          <h1 className="font-awesome text-[1.95rem] sm:text-5xl lg:text-[3.8rem] text-white font-normal leading-[1.08] tracking-tight text-balance mb-4 sm:mb-8 drop-shadow-md">
+          {/* Main Campaign Headline */}
+          <h1 className="font-awesome text-[1.95rem] sm:text-5xl lg:text-[3.8rem] text-white font-normal leading-[1.1] tracking-normal text-balance mb-4 sm:mb-8 drop-shadow-md">
             {currentSlide.headline}
           </h1>
 
@@ -330,7 +327,7 @@ export const Hero: React.FC<HeroProps> = ({
             <button
               type="button"
               onClick={() => handlePrimaryClick(currentSlide.primaryAction)}
-              className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#EBDEC7] text-[#2C1F16] hover:bg-white text-xs font-grotesque uppercase tracking-[0.2em] font-semibold transition-all duration-200 flex items-center justify-center space-x-2 shadow-md group text-center rounded-full"
+              className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#EBDEC7] text-[#2C1F16] hover:bg-white text-xs font-grotesque uppercase tracking-[0.2em] font-semibold press-scale flex items-center justify-center space-x-2 shadow-md group text-center rounded-xs"
             >
               <span>{currentSlide.primaryCtaText}</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#2C1F16] group-hover:translate-x-0.5 transition-transform" />
@@ -340,7 +337,7 @@ export const Hero: React.FC<HeroProps> = ({
             <button
               type="button"
               onClick={() => handleSecondaryClick(currentSlide.secondaryAction)}
-              className="px-6 sm:px-8 py-3.5 sm:py-4 bg-black/30 backdrop-blur-sm border border-white/70 text-white hover:bg-white/20 hover:border-white text-xs font-grotesque uppercase tracking-[0.2em] font-medium transition-all duration-200 flex items-center justify-center space-x-2 text-center rounded-full"
+              className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#2C1F16]/45 backdrop-blur-sm border border-[#EBDEC7]/75 text-white hover:bg-[#2C1F16]/70 hover:border-white text-xs font-grotesque uppercase tracking-[0.2em] font-medium press-scale flex items-center justify-center space-x-2 text-center rounded-xs"
             >
               <span>{currentSlide.secondaryCtaText}</span>
             </button>

@@ -4,7 +4,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "corduroy-quilt-cover-russet",
     "name": "Darcy Corduroy - Russet Quilt Cover",
-    "subtitle": "Darcy Corduroy · cotton · MORFE Collection",
+    "subtitle": "Darcy Corduroy · cotton · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Darcy Corduroy",
     "price": 22500,
@@ -67,12 +67,12 @@ export const PRODUCTS: Product[] = [
       "/assets/sheetsociety-catalog/quilt-covers/corduroy-quilt-cover-russet-01.jpg",
       "/assets/sheetsociety-catalog/quilt-covers/corduroy-quilt-cover-russet-02.jpg"
     ],
-    "description": "Invisible zipper for quick and easy changes. Arrives prewashed so you can hop straight into bed..",
-    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs.. Corduroy on topside and Eden Cotton on underside.. Soft and snuggly like your favourite corduroy pants.. Natural, breathable and hypoallergenic.. OEKO-TEX Certified: no harsh chemicals or dyes.",
+    "description": "Invisible zipper for quick and easy changes. Pre-washed for immediate softness out of the box.",
+    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs. Corduroy on topside and Eden Cotton on underside. Weighted and soft for natural warmth across cool evenings. Natural, breathable and hypoallergenic. OEKO-TEX Standard 100 Certified: no harsh chemicals or dyes.",
     "threadCountOrWeight": "cotton",
     "includes": [
       "Invisible zipper for quick and easy changes",
-      "Arrives prewashed so you can hop straight into bed."
+      "Pre-washed for immediate softness out of the box."
     ],
     "care": [
       "Wash Darcy Corduroy with a small amount of detergent, on a cold, gentle setting. Remember to turn it inside out.",
@@ -104,7 +104,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "corduroy-quilt-cover-hunter-green",
     "name": "Darcy Corduroy - Hunter Green Quilt Cover",
-    "subtitle": "Darcy Corduroy · corduroy, cotton · MORFE Collection",
+    "subtitle": "Darcy Corduroy · corduroy, cotton · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Darcy Corduroy",
     "price": 26000,
@@ -168,12 +168,12 @@ export const PRODUCTS: Product[] = [
       "/assets/sheetsociety-catalog/quilt-covers/corduroy-quilt-cover-hunter-green-02.jpg",
       "/assets/sheetsociety-catalog/quilt-covers/corduroy-quilt-cover-hunter-green-03.jpg"
     ],
-    "description": "Invisible zipper for quick and easy changes. Arrives prewashed so you can hop straight into bed..",
-    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs.. Corduroy on topside and Eden Cotton on underside.. Soft and snuggly like your favourite corduroy pants.. Natural, breathable and hypoallergenic.. OEKO-TEX Certified: no harsh chemicals or dyes.",
+    "description": "Invisible zipper for quick and easy changes. Pre-washed for immediate softness out of the box.",
+    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs. Corduroy on topside and Eden Cotton on underside. Weighted and soft for natural warmth across cool evenings. Natural, breathable and hypoallergenic. OEKO-TEX Standard 100 Certified: no harsh chemicals or dyes.",
     "threadCountOrWeight": "corduroy, cotton",
     "includes": [
       "Invisible zipper for quick and easy changes",
-      "Arrives prewashed so you can hop straight into bed."
+      "Pre-washed for immediate softness out of the box."
     ],
     "care": [
       "Wash Darcy Corduroy with a small amount of detergent, on a cold, gentle setting. Remember to turn it inside out.",
@@ -205,7 +205,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "corduroy-quilt-cover-olive",
     "name": "Darcy Corduroy - Olive Solid Quilt Cover",
-    "subtitle": "Darcy Corduroy · corduroy, cotton · MORFE Collection",
+    "subtitle": "Darcy Corduroy · corduroy, cotton · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Darcy Corduroy",
     "price": 26000,
@@ -268,12 +268,12 @@ export const PRODUCTS: Product[] = [
       "/assets/sheetsociety-catalog/quilt-covers/corduroy-quilt-cover-olive-01.jpg",
       "/assets/sheetsociety-catalog/quilt-covers/corduroy-quilt-cover-olive-02.jpg"
     ],
-    "description": "Invisible zipper for quick and easy changes. Arrives prewashed so you can hop straight into bed..",
-    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs.. Corduroy on topside and Eden Cotton on underside.. Soft and snuggly like your favourite corduroy pants.. Natural, breathable and hypoallergenic.. OEKO-TEX Certified: no harsh chemicals or dyes.",
+    "description": "Invisible zipper for quick and easy changes. Pre-washed for immediate softness out of the box.",
+    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs. Corduroy on topside and Eden Cotton on underside. Weighted and soft for natural warmth across cool evenings. Natural, breathable and hypoallergenic. OEKO-TEX Standard 100 Certified: no harsh chemicals or dyes.",
     "threadCountOrWeight": "corduroy, cotton",
     "includes": [
       "Invisible zipper for quick and easy changes",
-      "Arrives prewashed so you can hop straight into bed."
+      "Pre-washed for immediate softness out of the box."
     ],
     "care": [
       "Wash Darcy Corduroy with a small amount of detergent, on a cold, gentle setting. Remember to turn it inside out.",
@@ -309,7 +309,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "corduroy-quilt-cover-terracotta",
     "name": "Darcy Corduroy - Terracotta Quilt Cover",
-    "subtitle": "Darcy Corduroy · corduroy, cotton · MORFE Collection",
+    "subtitle": "Darcy Corduroy · corduroy, cotton · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Darcy Corduroy",
     "price": 17500,
@@ -416,7 +416,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-quilt-cover-cloud",
     "name": "Eve Linen - Cloud Quilt Cover",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Eve Linen",
     "price": 33000,
@@ -538,7 +538,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-quilt-cover-white",
     "name": "Eve Linen - White Quilt Cover",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Eve Linen",
     "price": 31500,
@@ -663,7 +663,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-quilt-cover-warm-white",
     "name": "Eve Linen - Warm White Quilt Cover",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Eve Linen",
     "price": 24000,
@@ -800,7 +800,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-quilt-cover-sage",
     "name": "Eve Linen - Sage Quilt Cover",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Eve Linen",
     "price": 31500,
@@ -928,7 +928,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "chambray-linen-quilt-cover-oatmeal",
     "name": "Eve Linen - Oatmeal Quilt Cover",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Eve Linen",
     "price": 31500,
@@ -1056,7 +1056,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-quilt-cover-chocolate",
     "name": "Eve Linen - Chocolate Quilt Cover",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Eve Linen",
     "price": 33000,
@@ -1178,7 +1178,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "quilt-cover-alex-stripe",
     "name": "Eden Cotton - Alex Stripe Quilt Cover",
-    "subtitle": "Eden Cotton · cotton · MORFE Collection",
+    "subtitle": "Eden Cotton · cotton · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Eden Cotton",
     "price": 21500,
@@ -1245,7 +1245,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "organic-cotton-quilt-cover-russet",
     "name": "Jude Organic Cotton - Russet Quilt Cover",
-    "subtitle": "Jude Organic Cotton · cotton, jersey · MORFE Collection",
+    "subtitle": "Jude Organic Cotton · cotton, jersey · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Jude Organic Cotton",
     "price": 19500,
@@ -1319,7 +1319,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "organic-cotton-quilt-cover-bay-blue",
     "name": "Jude Organic Cotton - Bay Blue Quilt Cover",
-    "subtitle": "Jude Organic Cotton · cotton, organic-cotton · MORFE Collection",
+    "subtitle": "Jude Organic Cotton · cotton, organic-cotton · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Jude Organic Cotton",
     "price": 18500,
@@ -1404,7 +1404,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "flannelette-quilt-cover-blythe-stripe",
     "name": "Frankie Flannelette - Blythe Stripe Quilt Cover",
-    "subtitle": "Frankie Flannelette · flannelette · MORFE Collection",
+    "subtitle": "Frankie Flannelette · flannelette · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Frankie Flannelette",
     "price": 10000,
@@ -1479,7 +1479,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "ruched-cotton-quilt-cover-white",
     "name": "Sofia Ruched Cotton - White Quilt Cover",
-    "subtitle": "Sofia Ruched Cotton · cotton, ruched-cotton, washed-cotton · MORFE Collection",
+    "subtitle": "Sofia Ruched Cotton · cotton, ruched-cotton, washed-cotton · Loomhouse Collection",
     "category": "Quilt Covers",
     "material": "Sofia Ruched Cotton",
     "price": 23000,
@@ -1546,7 +1546,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-fitted-sheet-cloud",
     "name": "Eve Linen - Cloud Fitted Sheet",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Fitted Sheets",
     "material": "Eve Linen",
     "price": 23000,
@@ -1640,7 +1640,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-fitted-sheet-warm-white",
     "name": "Eve Linen - Warm White Fitted Sheet",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Fitted Sheets",
     "material": "Eve Linen",
     "price": 15000,
@@ -1756,7 +1756,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-fitted-sheet-marshmallow",
     "name": "Eve Linen - Marshmallow Fitted Sheet",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Fitted Sheets",
     "material": "Eve Linen",
     "price": 17500,
@@ -1856,7 +1856,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-fitted-sheet-white",
     "name": "Eve Linen - White Fitted Sheet",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Fitted Sheets",
     "material": "Eve Linen",
     "price": 20000,
@@ -1959,7 +1959,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "organic-cotton-fitted-sheet-russet",
     "name": "Jude Organic Cotton - Russet Fitted Sheet",
-    "subtitle": "Jude Organic Cotton · cotton, jersey · MORFE Collection",
+    "subtitle": "Jude Organic Cotton · cotton, jersey · Loomhouse Collection",
     "category": "Fitted Sheets",
     "material": "Jude Organic Cotton",
     "price": 10500,
@@ -2033,7 +2033,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "organic-cotton-fitted-sheet-white",
     "name": "Jude Organic Cotton - White Fitted Sheet",
-    "subtitle": "Jude Organic Cotton · cotton, organic-cotton · MORFE Collection",
+    "subtitle": "Jude Organic Cotton · cotton, organic-cotton · Loomhouse Collection",
     "category": "Fitted Sheets",
     "material": "Jude Organic Cotton",
     "price": 10000,
@@ -2113,7 +2113,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "fitted-sheet-alex-stripe",
     "name": "Eden Cotton - Alex Stripe Fitted Sheet",
-    "subtitle": "Eden Cotton · cotton · MORFE Collection",
+    "subtitle": "Eden Cotton · cotton · Loomhouse Collection",
     "category": "Fitted Sheets",
     "material": "Eden Cotton",
     "price": 11000,
@@ -2183,7 +2183,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "flannelette-fitted-sheet-blythe-stripe",
     "name": "Frankie Flannelette - Blythe Stripe Fitted Sheet",
-    "subtitle": "Frankie Flannelette · flannelette · MORFE Collection",
+    "subtitle": "Frankie Flannelette · flannelette · Loomhouse Collection",
     "category": "Fitted Sheets",
     "material": "Frankie Flannelette",
     "price": 4500,
@@ -2265,7 +2265,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-flat-sheet-cloud",
     "name": "Eve Linen - Cloud Flat Sheet",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Flat Sheets",
     "material": "Eve Linen",
     "price": 23000,
@@ -2364,7 +2364,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-flat-sheet-warm-white",
     "name": "Eve Linen - Warm White Flat Sheet",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Flat Sheets",
     "material": "Eve Linen",
     "price": 15000,
@@ -2479,7 +2479,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-flat-sheet-marshmallow",
     "name": "Eve Linen - Marshmallow Flat Sheet",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Flat Sheets",
     "material": "Eve Linen",
     "price": 17500,
@@ -2587,7 +2587,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-flat-sheet-white",
     "name": "Eve Linen - White Flat Sheet",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Flat Sheets",
     "material": "Eve Linen",
     "price": 20000,
@@ -2692,7 +2692,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "organic-cotton-flat-sheet-russet",
     "name": "Jude Organic Cotton - Russet Flat Sheet",
-    "subtitle": "Jude Organic Cotton · cotton, jersey · MORFE Collection",
+    "subtitle": "Jude Organic Cotton · cotton, jersey · Loomhouse Collection",
     "category": "Flat Sheets",
     "material": "Jude Organic Cotton",
     "price": 10500,
@@ -2763,7 +2763,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "organic-cotton-flat-sheet-white",
     "name": "Jude Organic Cotton - White Flat Sheet",
-    "subtitle": "Jude Organic Cotton · cotton, organic-cotton · MORFE Collection",
+    "subtitle": "Jude Organic Cotton · cotton, organic-cotton · Loomhouse Collection",
     "category": "Flat Sheets",
     "material": "Jude Organic Cotton",
     "price": 10000,
@@ -2843,7 +2843,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "flat-sheet-alex-stripe",
     "name": "Eden Cotton - Alex Stripe Flat Sheet",
-    "subtitle": "Eden Cotton · cotton · MORFE Collection",
+    "subtitle": "Eden Cotton · cotton · Loomhouse Collection",
     "category": "Flat Sheets",
     "material": "Eden Cotton",
     "price": 11000,
@@ -2913,7 +2913,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "flannelette-flat-sheet-blythe-stripe",
     "name": "Frankie Flannelette - Blythe Stripe Flat Sheet",
-    "subtitle": "Frankie Flannelette · flannelette · MORFE Collection",
+    "subtitle": "Frankie Flannelette · flannelette · Loomhouse Collection",
     "category": "Flat Sheets",
     "material": "Frankie Flannelette",
     "price": 4500,
@@ -2991,7 +2991,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "corduroy-pillowcases-russet",
     "name": "Darcy Corduroy - Russet Pillowcases",
-    "subtitle": "Darcy Corduroy · cotton · MORFE Collection",
+    "subtitle": "Darcy Corduroy · cotton · Loomhouse Collection",
     "category": "Pillowcases",
     "material": "Darcy Corduroy",
     "price": 7500,
@@ -3033,12 +3033,12 @@ export const PRODUCTS: Product[] = [
       "/assets/sheetsociety-catalog/pillowcases/corduroy-pillowcases-russet-02.jpg",
       "/assets/sheetsociety-catalog/pillowcases/corduroy-pillowcases-russet-03.jpg"
     ],
-    "description": "Deep pillow flap to keep your pillow tucked in tight, all night long.. Arrives prewashed so you can hop straight into bed..",
-    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs.. Soft and snuggly like your favourite corduroy pants.. Natural, breathable and hypoallergenic.. OEKO-TEX Certified: no harsh chemicals or dyes.",
+    "description": "Deep pillow flap to keep your pillow tucked in tight, throughout the night. Pre-washed for immediate softness out of the box.",
+    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs. Weighted and soft for natural warmth across cool evenings. Natural, breathable and hypoallergenic. OEKO-TEX Standard 100 Certified: no harsh chemicals or dyes.",
     "threadCountOrWeight": "cotton",
     "includes": [
       "Deep pillow flap to keep your pillow tucked in tight, all night long.",
-      "Arrives prewashed so you can hop straight into bed."
+      "Pre-washed for immediate softness out of the box."
     ],
     "care": [
       "Wash Darcy Corduroy with a small amount of detergent, on a cold, gentle setting. Remember to turn it inside out.",
@@ -3059,7 +3059,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "corduroy-european-pillowcase-russet",
     "name": "Darcy Corduroy - Russet European Pillowcase",
-    "subtitle": "Darcy Corduroy · cotton · MORFE Collection",
+    "subtitle": "Darcy Corduroy · cotton · Loomhouse Collection",
     "category": "Pillowcases",
     "material": "Darcy Corduroy",
     "price": 7500,
@@ -3097,12 +3097,12 @@ export const PRODUCTS: Product[] = [
       "/assets/sheetsociety-catalog/pillowcases/corduroy-european-pillowcase-russet-01.jpg",
       "/assets/sheetsociety-catalog/pillowcases/corduroy-european-pillowcase-russet-02.jpg"
     ],
-    "description": "Deep pillow flap to keep your pillow tucked in tight, all night long.. Arrives prewashed so you can hop straight into bed..",
-    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs.. Soft and snuggly like your favourite corduroy pants.. Natural, breathable and hypoallergenic.. OEKO-TEX Certified: no harsh chemicals or dyes.",
+    "description": "Deep pillow flap to keep your pillow tucked in tight, throughout the night. Pre-washed for immediate softness out of the box.",
+    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs. Weighted and soft for natural warmth across cool evenings. Natural, breathable and hypoallergenic. OEKO-TEX Standard 100 Certified: no harsh chemicals or dyes.",
     "threadCountOrWeight": "cotton",
     "includes": [
       "Deep pillow flap to keep your pillow tucked in tight, all night long.",
-      "Arrives prewashed so you can hop straight into bed."
+      "Pre-washed for immediate softness out of the box."
     ],
     "care": [
       "Wash Darcy Corduroy with a small amount of detergent, on a cold, gentle setting. Remember to turn it inside out.",
@@ -3122,7 +3122,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "corduroy-pillowcases-hunter-green",
     "name": "Darcy Corduroy - Hunter Green Pillowcases",
-    "subtitle": "Darcy Corduroy · corduroy, cotton · MORFE Collection",
+    "subtitle": "Darcy Corduroy · corduroy, cotton · Loomhouse Collection",
     "category": "Pillowcases",
     "material": "Darcy Corduroy",
     "price": 8500,
@@ -3173,12 +3173,12 @@ export const PRODUCTS: Product[] = [
       "/assets/sheetsociety-catalog/pillowcases/corduroy-pillowcases-hunter-green-02.jpg",
       "/assets/sheetsociety-catalog/pillowcases/corduroy-pillowcases-hunter-green-03.jpg"
     ],
-    "description": "Deep pillow flap to keep your pillow tucked in tight, all night long.. Arrives prewashed so you can hop straight into bed..",
-    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs.. Soft and snuggly like your favourite corduroy pants.. Natural, breathable and hypoallergenic.. OEKO-TEX Certified: no harsh chemicals or dyes.",
+    "description": "Deep pillow flap to keep your pillow tucked in tight, throughout the night. Pre-washed for immediate softness out of the box.",
+    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs. Weighted and soft for natural warmth across cool evenings. Natural, breathable and hypoallergenic. OEKO-TEX Standard 100 Certified: no harsh chemicals or dyes.",
     "threadCountOrWeight": "corduroy, cotton",
     "includes": [
       "Deep pillow flap to keep your pillow tucked in tight, all night long.",
-      "Arrives prewashed so you can hop straight into bed."
+      "Pre-washed for immediate softness out of the box."
     ],
     "care": [
       "Wash Darcy Corduroy with a small amount of detergent, on a cold, gentle setting. Remember to turn it inside out.",
@@ -3199,7 +3199,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-pillowcases-cloud",
     "name": "Eve Linen - Cloud Pillowcases",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Pillowcases",
     "material": "Eve Linen",
     "price": 11500,
@@ -3267,7 +3267,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-european-pillowcase-cloud",
     "name": "Eve Linen - Cloud European Pillowcase",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Pillowcases",
     "material": "Eve Linen",
     "price": 8500,
@@ -3330,7 +3330,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-pillowcases-warm-white",
     "name": "Eve Linen - Warm White Pillowcases",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Pillowcases",
     "material": "Eve Linen",
     "price": 8500,
@@ -3415,7 +3415,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "pillowcases-alex-stripe",
     "name": "Eden Cotton - Alex Stripe Pillowcases",
-    "subtitle": "Eden Cotton · cotton · MORFE Collection",
+    "subtitle": "Eden Cotton · cotton · Loomhouse Collection",
     "category": "Pillowcases",
     "material": "Eden Cotton",
     "price": 8500,
@@ -3473,7 +3473,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "european-pillowcase-alex-stripe",
     "name": "Eden Cotton - Alex Stripe European Pillowcase",
-    "subtitle": "Eden Cotton · cotton · MORFE Collection",
+    "subtitle": "Eden Cotton · cotton · Loomhouse Collection",
     "category": "Pillowcases",
     "material": "Eden Cotton",
     "price": 7000,
@@ -3526,7 +3526,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "organic-cotton-pillowcases-russet",
     "name": "Jude Organic Cotton - Russet Pillowcases",
-    "subtitle": "Jude Organic Cotton · cotton, jersey · MORFE Collection",
+    "subtitle": "Jude Organic Cotton · cotton, jersey · Loomhouse Collection",
     "category": "Pillowcases",
     "material": "Jude Organic Cotton",
     "price": 7000,
@@ -3584,7 +3584,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "flannelette-pillowcases-blythe-stripe",
     "name": "Frankie Flannelette - Blythe Stripe Pillowcases",
-    "subtitle": "Frankie Flannelette · flannelette · MORFE Collection",
+    "subtitle": "Frankie Flannelette · flannelette · Loomhouse Collection",
     "category": "Pillowcases",
     "material": "Frankie Flannelette",
     "price": 2500,
@@ -3640,7 +3640,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-bedding-cloud",
     "name": "Eve Linen - Cloud",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Bed Sheets & Sets",
     "material": "Eve Linen",
     "price": 23000,
@@ -3715,7 +3715,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-bedding-warm-white",
     "name": "Eve Linen - Warm White",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Bed Sheets & Sets",
     "material": "Eve Linen",
     "price": 12000,
@@ -3790,7 +3790,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "chambray-linen-bedding-oatmeal",
     "name": "Eve Linen - Oatmeal",
-    "subtitle": "Eve Linen · linen · MORFE Collection",
+    "subtitle": "Eve Linen · linen · Loomhouse Collection",
     "category": "Bed Sheets & Sets",
     "material": "Eve Linen",
     "price": 23000,
@@ -3865,7 +3865,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "corduroy-bedding-russet",
     "name": "Darcy Corduroy - Russet",
-    "subtitle": "Darcy Corduroy · cotton · MORFE Collection",
+    "subtitle": "Darcy Corduroy · cotton · Loomhouse Collection",
     "category": "Bed Sheets & Sets",
     "material": "Darcy Corduroy",
     "price": 32500,
@@ -3894,13 +3894,13 @@ export const PRODUCTS: Product[] = [
       "/assets/sheetsociety-catalog/bed-sheets/corduroy-bedding-russet-02.jpg",
       "/assets/sheetsociety-catalog/bed-sheets/corduroy-bedding-russet-03.jpg"
     ],
-    "description": "Invisible zipper for quick and easy changes. Deep pillow flap to keep your pillow tucked in tight, all night long.. Arrives prewashed so you can hop straight into bed..",
-    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs.. Corduroy on topside and Eden Cotton on underside.. Soft and snuggly like your favourite corduroy pants.. Natural, breathable and hypoallergenic.. OEKO-TEX Certified: no harsh chemicals or dyes.",
+    "description": "Invisible zipper for quick and easy changes. Deep pillow flap to keep your pillow tucked in tight, throughout the night. Pre-washed for immediate softness out of the box.",
+    "weaveDetails": "Thick 100% cotton fabric with plush velvety ribs. Corduroy on topside and Eden Cotton on underside. Weighted and soft for natural warmth across cool evenings. Natural, breathable and hypoallergenic. OEKO-TEX Standard 100 Certified: no harsh chemicals or dyes.",
     "threadCountOrWeight": "cotton",
     "includes": [
       "Invisible zipper for quick and easy changes",
       "Deep pillow flap to keep your pillow tucked in tight, all night long.",
-      "Arrives prewashed so you can hop straight into bed."
+      "Pre-washed for immediate softness out of the box."
     ],
     "care": [
       "Wash Darcy Corduroy with a small amount of detergent, on a cold, gentle setting. Remember to turn it inside out.",
@@ -3920,7 +3920,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "bed-sheets-alex-stripe",
     "name": "Eden Cotton - Alex Stripe Bed Sheets",
-    "subtitle": "Eden Cotton · cotton, cotton-sateen · MORFE Collection",
+    "subtitle": "Eden Cotton · cotton, cotton-sateen · Loomhouse Collection",
     "category": "Bed Sheets & Sets",
     "material": "Eden Cotton",
     "price": 11000,
@@ -3975,7 +3975,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "washed-cotton-bed-sheets-midnight-rodeo-stripe",
     "name": "Leo Washed Cotton - Midnight Rodeo Bed Sheets",
-    "subtitle": "Leo Washed Cotton · cotton, washed-cotton · MORFE Collection",
+    "subtitle": "Leo Washed Cotton · cotton, washed-cotton · Loomhouse Collection",
     "category": "Bed Sheets & Sets",
     "material": "Leo Washed Cotton",
     "price": 10000,
@@ -4040,7 +4040,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "organic-cotton-bed-sheets-russet",
     "name": "Jude Organic Cotton - Russet Bed Sheets",
-    "subtitle": "Jude Organic Cotton · cotton, organic-cotton · MORFE Collection",
+    "subtitle": "Jude Organic Cotton · cotton, organic-cotton · Loomhouse Collection",
     "category": "Bed Sheets & Sets",
     "material": "Jude Organic Cotton",
     "price": 10500,
@@ -4095,7 +4095,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "washed-cotton-bedding-henley-gingham",
     "name": "Leo Washed Cotton - Henley Gingham",
-    "subtitle": "Leo Washed Cotton · cotton, washed-cotton · MORFE Collection",
+    "subtitle": "Leo Washed Cotton · cotton, washed-cotton · Loomhouse Collection",
     "category": "Bed Sheets & Sets",
     "material": "Leo Washed Cotton",
     "price": 8500,
@@ -4160,7 +4160,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rory-washed-cotton-blanket-millie",
     "name": "Rory Washed Cotton - Millie Blanket",
-    "subtitle": "Leo Washed Cotton · washed-cotton · MORFE Collection",
+    "subtitle": "Leo Washed Cotton · washed-cotton · Loomhouse Collection",
     "category": "Blankets & Bed Covers",
     "material": "Leo Washed Cotton",
     "price": 21500,
@@ -4235,7 +4235,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rory-washed-cotton-bed-cover-millie",
     "name": "Rory Washed Cotton - Millie Bed Cover",
-    "subtitle": "Leo Washed Cotton · washed-cotton · MORFE Collection",
+    "subtitle": "Leo Washed Cotton · washed-cotton · Loomhouse Collection",
     "category": "Blankets & Bed Covers",
     "material": "Leo Washed Cotton",
     "price": 21500,
@@ -4312,7 +4312,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rory-washed-cotton-bed-cover-mahogany",
     "name": "Rory Washed Cotton - Mahogany Bed Cover",
-    "subtitle": "Leo Washed Cotton · washed-cotton · MORFE Collection",
+    "subtitle": "Leo Washed Cotton · washed-cotton · Loomhouse Collection",
     "category": "Blankets & Bed Covers",
     "material": "Leo Washed Cotton",
     "price": 31500,
@@ -4394,7 +4394,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "flannelette-bed-cover-jimmy-stripe",
     "name": "Frankie Flannelette - Jimmy Stripe Bed Cover",
-    "subtitle": "Frankie Flannelette · cotton · MORFE Collection",
+    "subtitle": "Frankie Flannelette · cotton · Loomhouse Collection",
     "category": "Blankets & Bed Covers",
     "material": "Frankie Flannelette",
     "price": 12500,
@@ -4475,7 +4475,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "flannelette-blanket-jimmy-stripe",
     "name": "Frankie Flannelette - Jimmy Stripe Blanket",
-    "subtitle": "Frankie Flannelette · cotton, flannelette · MORFE Collection",
+    "subtitle": "Frankie Flannelette · cotton, flannelette · Loomhouse Collection",
     "category": "Blankets & Bed Covers",
     "material": "Frankie Flannelette",
     "price": 12500,
@@ -4556,7 +4556,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "flannelette-blanket-marlo-print",
     "name": "Frankie Flannelette - Marlo Blanket",
-    "subtitle": "Frankie Flannelette · cotton, flannelette · MORFE Collection",
+    "subtitle": "Frankie Flannelette · cotton, flannelette · Loomhouse Collection",
     "category": "Blankets & Bed Covers",
     "material": "Frankie Flannelette",
     "price": 12500,
@@ -5959,7 +5959,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "boucle-cotton-cushion-cover-pampas-stripe",
     "name": "Homebody - Pampas Stripe Boucle Square Cushion Cover (50x50)",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 8250,
@@ -6015,7 +6015,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "boucle-cotton-cushion-cover-midnight-rodeo-stripe",
     "name": "Homebody - Midnight Rodeo Boucle Square Cushion Cover (50x50)",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 8250,
@@ -6073,7 +6073,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "boucle-cotton-cushion-cover-chocolate-stripe",
     "name": "Homebody - Chocolate Stripe Boucle Round Cushion Cover",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 7250,
@@ -6129,7 +6129,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "boucle-cotton-cushion-cover-olive-stripe",
     "name": "Homebody - Olive Stripe Boucle Square Cushion Cover (50x50)",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 8250,
@@ -6185,7 +6185,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "boucle-cotton-cushion-cover-bay-blue-stripe",
     "name": "Homebody - Bay Blue Stripe Boucle Round Cushion Cover",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 6000,
@@ -6243,7 +6243,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "boucle-cotton-cushion-cover-pink-lotus-stripe",
     "name": "Homebody - Pink Lotus Stripe Boucle Round Cushion Cover",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 6000,
@@ -6301,7 +6301,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "boucle-cotton-cushion-cover-nutmeg-stripe",
     "name": "Homebody - Nutmeg Stripe Boucle Lumbar Cushion Cover (65x40)",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 8250,
@@ -6359,7 +6359,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "boucle-cotton-cushion-cover-hunter-green-stripe",
     "name": "Homebody - Hunter Green Stripe Boucle Lumbar Cushion Cover (65x40)",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 8250,
@@ -6417,7 +6417,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "boucle-cotton-cushion-cover-terracotta-stripe",
     "name": "Homebody - Terracotta Stripe Boucle Square Cushion Cover (50x50)",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 8250,
@@ -6477,7 +6477,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "boucle-cotton-cushion-cover-burgundy-stripe",
     "name": "Homebody - Burgundy Stripe Boucle Square Cushion Cover (50x50)",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 8250,
@@ -6535,7 +6535,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rib-cushion-cover-plum",
     "name": "Homebody - Plum Rib Lumbar Cushion Cover (65x40)",
-    "subtitle": "Darcy Corduroy · MORFE Living Collection",
+    "subtitle": "Darcy Corduroy · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Darcy Corduroy",
     "price": 8250,
@@ -6589,7 +6589,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rib-cushion-cover-sky",
     "name": "Homebody - Sky Rib Square Cushion Cover (50x50)",
-    "subtitle": "Darcy Corduroy · MORFE Living Collection",
+    "subtitle": "Darcy Corduroy · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Darcy Corduroy",
     "price": 8250,
@@ -6645,7 +6645,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rib-cushion-cover-warm-white",
     "name": "Homebody - Warm White Rib Lumbar Cushion Cover (65x40)",
-    "subtitle": "Darcy Corduroy · MORFE Living Collection",
+    "subtitle": "Darcy Corduroy · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Darcy Corduroy",
     "price": 7250,
@@ -6705,7 +6705,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rib-cushion-cover-hunter-green",
     "name": "Homebody - Hunter Green Rib Square Cushion Cover (50x50)",
-    "subtitle": "Darcy Corduroy · MORFE Living Collection",
+    "subtitle": "Darcy Corduroy · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Darcy Corduroy",
     "price": 6000,
@@ -6765,7 +6765,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "wool-boucle-cushion-cover-natural",
     "name": "Homebody - Natural Wool Boucle Lumbar Cushion Cover (65x40)",
-    "subtitle": "Wonder Wool · MORFE Living Collection",
+    "subtitle": "Wonder Wool · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Wonder Wool",
     "price": 8250,
@@ -6823,7 +6823,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "wool-boucle-cushion-cover-chocolate",
     "name": "Homebody - Chocolate Wool Boucle Square Cushion Cover (50x50)",
-    "subtitle": "Wonder Wool · MORFE Living Collection",
+    "subtitle": "Wonder Wool · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Wonder Wool",
     "price": 9500,
@@ -6881,7 +6881,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "velvet-cushion-cover-darcie-stripe",
     "name": "Homebody - Darcie Stripe Velvet Bolster Cushion Cover",
-    "subtitle": "Velvet · MORFE Living Collection",
+    "subtitle": "Velvet · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Velvet",
     "price": 9500,
@@ -6937,7 +6937,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "velvet-cushion-cover-rhodes",
     "name": "Homebody - Rhodes Velvet Bolster Cushion Cover",
-    "subtitle": "Velvet · MORFE Living Collection",
+    "subtitle": "Velvet · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Velvet",
     "price": 9500,
@@ -6991,7 +6991,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "velvet-cushion-cover-diamond-ranch",
     "name": "Homebody - Diamond Ranch Round Cushion Cover",
-    "subtitle": "Velvet · MORFE Living Collection",
+    "subtitle": "Velvet · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Velvet",
     "price": 9500,
@@ -7047,7 +7047,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "velvet-cushion-cover-lovers-red",
     "name": "Homebody - Lovers Red Lumbar Cushion Cover (65x40)",
-    "subtitle": "Velvet · MORFE Living Collection",
+    "subtitle": "Velvet · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Velvet",
     "price": 8250,
@@ -7105,7 +7105,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "velvet-cushion-cover-juni",
     "name": "Homebody - Juni Velvet Lumbar Cushion Cover (65x40)",
-    "subtitle": "Velvet · MORFE Living Collection",
+    "subtitle": "Velvet · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Velvet",
     "price": 8250,
@@ -7161,7 +7161,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "velvet-cushion-cover-lui-stripe",
     "name": "Homebody - Lui Stripe Bolster Cushion Cover",
-    "subtitle": "Velvet · MORFE Living Collection",
+    "subtitle": "Velvet · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Velvet",
     "price": 9500,
@@ -7217,7 +7217,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "velvet-cushion-cover-blair",
     "name": "Homebody - Blair Velvet Bolster Cushion Cover",
-    "subtitle": "Velvet · MORFE Living Collection",
+    "subtitle": "Velvet · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Velvet",
     "price": 9500,
@@ -7273,7 +7273,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "velvet-cushion-cover-burgundy",
     "name": "Homebody - Burgundy Velvet Bolster Cushion Cover",
-    "subtitle": "Velvet · MORFE Living Collection",
+    "subtitle": "Velvet · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Velvet",
     "price": 9500,
@@ -7331,7 +7331,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "wool-cushion-cover-peaches-gingham",
     "name": "Morgan Wool - Peaches Gingham Lumbar Cushion Cover (65x40)",
-    "subtitle": "Wonder Wool · MORFE Living Collection",
+    "subtitle": "Wonder Wool · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Wonder Wool",
     "price": 9500,
@@ -7387,7 +7387,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "wool-cushion-cover-teddy-gingham",
     "name": "Morgan Wool - Teddy Square Cushion Cover (50x50)",
-    "subtitle": "Wonder Wool · MORFE Living Collection",
+    "subtitle": "Wonder Wool · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Wonder Wool",
     "price": 8250,
@@ -7441,7 +7441,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "tufted-cotton-cushion-cover-warm-white-checkerboard",
     "name": "Homebody - Warm White Checkerboard Tufted Lumbar Cushion Cover (65x40)",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 7250,
@@ -7499,7 +7499,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cotton-jacquard-cushion-cover-evie-spot",
     "name": "Homebody - Evie Spot Cotton Jacquard Lumbar Cushion Cover (65x40)",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 9500,
@@ -7555,7 +7555,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "textured-cotton-cushion-cover-astrid",
     "name": "Charlie Cotton - Astrid Cushion",
-    "subtitle": "Bouclé Cotton · MORFE Living Collection",
+    "subtitle": "Bouclé Cotton · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Bouclé Cotton",
     "price": 6750,
@@ -7611,7 +7611,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-cushion-cover-zahra",
     "name": "Eve Linen - Zahra Cushion",
-    "subtitle": "Eve Linen · MORFE Living Collection",
+    "subtitle": "Eve Linen · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Eve Linen",
     "price": 6750,
@@ -7667,7 +7667,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-cushion-cover-bennett-stripe",
     "name": "Eve Linen - Bennett Stripe Cushion Cover",
-    "subtitle": "Eve Linen · MORFE Living Collection",
+    "subtitle": "Eve Linen · Loomhouse Living Collection",
     "category": "Cushions",
     "material": "Eve Linen",
     "price": 6750,
@@ -7725,7 +7725,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "washed-cotton-blanket-sage",
     "name": "Rory Washed Cotton - Sage Blanket",
-    "subtitle": "Rory Washed Cotton · MORFE Living Collection",
+    "subtitle": "Rory Washed Cotton · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Rory Washed Cotton",
     "price": 21000,
@@ -7778,7 +7778,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rory-washed-cotton-blanket-oatmeal-marle",
     "name": "Rory Washed Cotton - Oatmeal Marle Blanket",
-    "subtitle": "Rory Washed Cotton · MORFE Living Collection",
+    "subtitle": "Rory Washed Cotton · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Rory Washed Cotton",
     "price": 21000,
@@ -7831,7 +7831,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "washed-cotton-blanket-midnight",
     "name": "Rory Washed Cotton - Midnight Blanket",
-    "subtitle": "Rory Washed Cotton · MORFE Living Collection",
+    "subtitle": "Rory Washed Cotton · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Rory Washed Cotton",
     "price": 21000,
@@ -7884,7 +7884,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "washed-cotton-blanket-blush",
     "name": "Rory Washed Cotton - Blush Blanket",
-    "subtitle": "Rory Washed Cotton · MORFE Living Collection",
+    "subtitle": "Rory Washed Cotton · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Rory Washed Cotton",
     "price": 18500,
@@ -7937,7 +7937,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rory-washed-cotton-blanket-mabel-gingham",
     "name": "Rory Washed Cotton - Mabel Gingham Blanket",
-    "subtitle": "Rory Washed Cotton · MORFE Living Collection",
+    "subtitle": "Rory Washed Cotton · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Rory Washed Cotton",
     "price": 21000,
@@ -7990,7 +7990,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rory-washed-cotton-blanket-lola-print",
     "name": "Rory Washed Cotton - Lola Blanket",
-    "subtitle": "Rory Washed Cotton · MORFE Living Collection",
+    "subtitle": "Rory Washed Cotton · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Rory Washed Cotton",
     "price": 13000,
@@ -8043,7 +8043,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rory-washed-cotton-blanket-levi-stripe",
     "name": "Rory Washed Cotton - Levi Stripe Blanket",
-    "subtitle": "Rory Washed Cotton · MORFE Living Collection",
+    "subtitle": "Rory Washed Cotton · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Rory Washed Cotton",
     "price": 13000,
@@ -8096,7 +8096,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rory-washed-cotton-blanket-bay-blue",
     "name": "Rory Washed Cotton - Bay Blue Blanket",
-    "subtitle": "Rory Washed Cotton · MORFE Living Collection",
+    "subtitle": "Rory Washed Cotton · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Rory Washed Cotton",
     "price": 18500,
@@ -8149,7 +8149,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rory-washed-cotton-blanket-valerie-print",
     "name": "Rory Washed Cotton - Valerie Blanket",
-    "subtitle": "Rory Washed Cotton · MORFE Living Collection",
+    "subtitle": "Rory Washed Cotton · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Rory Washed Cotton",
     "price": 16000,
@@ -8202,7 +8202,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "flannelette-blanket-tilly",
     "name": "Frankie Flannelette - Tilly Blanket",
-    "subtitle": "Frankie Flannelette · MORFE Living Collection",
+    "subtitle": "Frankie Flannelette · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Frankie Flannelette",
     "price": 12500,
@@ -8255,7 +8255,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "wool-blanket-peaches-gingham",
     "name": "Morgan Wool - Peaches Gingham Blanket",
-    "subtitle": "Wonder Wool · MORFE Living Collection",
+    "subtitle": "Wonder Wool · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Wonder Wool",
     "price": 32000,
@@ -8308,7 +8308,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "rory-washed-cotton-blanket-harper-polka-dot",
     "name": "Rory Washed Cotton - Harper Polka Dot Blanket",
-    "subtitle": "Rory Washed Cotton · MORFE Living Collection",
+    "subtitle": "Rory Washed Cotton · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Rory Washed Cotton",
     "price": 18500,
@@ -8361,7 +8361,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "wool-blanket-teddy-gingham",
     "name": "Morgan Wool - Teddy Blanket",
-    "subtitle": "Wonder Wool · MORFE Living Collection",
+    "subtitle": "Wonder Wool · Loomhouse Living Collection",
     "category": "Blankets & Bed Covers",
     "material": "Wonder Wool",
     "price": 27500,
@@ -8414,7 +8414,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cotton-bath-sheet-warm-white",
     "name": "Tommy Cotton - Warm White Bath Sheet",
-    "subtitle": "Tommy 600 GSM Cotton · MORFE Rituals Collection",
+    "subtitle": "Tommy 600 GSM Cotton · Loomhouse Rituals Collection",
     "category": "Bath & Towels",
     "material": "Tommy 600 GSM Cotton",
     "price": 8750,
@@ -8476,7 +8476,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cotton-bath-sheet-jimmy-stripe",
     "name": "Tommy Cotton - Jimmy Stripe Bath Sheet",
-    "subtitle": "Tommy 600 GSM Cotton · MORFE Rituals Collection",
+    "subtitle": "Tommy 600 GSM Cotton · Loomhouse Rituals Collection",
     "category": "Bath & Towels",
     "material": "Tommy 600 GSM Cotton",
     "price": 7500,
@@ -8534,7 +8534,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cotton-bath-sheet-bambi-stripe",
     "name": "Tommy Cotton - Bambi Stripe Bath Sheet",
-    "subtitle": "Tommy 600 GSM Cotton · MORFE Rituals Collection",
+    "subtitle": "Tommy 600 GSM Cotton · Loomhouse Rituals Collection",
     "category": "Bath & Towels",
     "material": "Tommy 600 GSM Cotton",
     "price": 10000,
@@ -8598,7 +8598,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cotton-towels-sage",
     "name": "Tommy Cotton - Sage Towels",
-    "subtitle": "Tommy 600 GSM Cotton · MORFE Rituals Collection",
+    "subtitle": "Tommy 600 GSM Cotton · Loomhouse Rituals Collection",
     "category": "Bath & Towels",
     "material": "Tommy 600 GSM Cotton",
     "price": 3750,
@@ -8670,7 +8670,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cotton-bath-mat-charcoal",
     "name": "Tommy Cotton - Charcoal Bath Mat",
-    "subtitle": "Tommy 600 GSM Cotton · MORFE Rituals Collection",
+    "subtitle": "Tommy 600 GSM Cotton · Loomhouse Rituals Collection",
     "category": "Bath & Towels",
     "material": "Tommy 600 GSM Cotton",
     "price": 5500,
@@ -8730,7 +8730,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cotton-towels-biscuit",
     "name": "Tommy Cotton - Biscuit Towels",
-    "subtitle": "Tommy 600 GSM Cotton · MORFE Rituals Collection",
+    "subtitle": "Tommy 600 GSM Cotton · Loomhouse Rituals Collection",
     "category": "Bath & Towels",
     "material": "Tommy 600 GSM Cotton",
     "price": 3750,
@@ -8800,7 +8800,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cloudknit-jersey-riley-pant-cloud-grey",
     "name": "Cloud Grey - Jersey Riley Pant",
-    "subtitle": "Cloudknit Jersey · MORFE Rituals Collection",
+    "subtitle": "Cloudknit Jersey · Loomhouse Rituals Collection",
     "category": "Sleepwear",
     "material": "Cloudknit Jersey",
     "price": 14500,
@@ -8870,7 +8870,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cloudknit-jersey-riley-pant-burgundy",
     "name": "Burgundy - Jersey Riley Pant",
-    "subtitle": "Cloudknit Jersey · MORFE Rituals Collection",
+    "subtitle": "Cloudknit Jersey · Loomhouse Rituals Collection",
     "category": "Sleepwear",
     "material": "Cloudknit Jersey",
     "price": 14500,
@@ -8942,7 +8942,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cloudknit-jersey-riley-pant-camilla-stripe",
     "name": "Camilla Stripe - Jersey Riley Pant",
-    "subtitle": "Cloudknit Jersey · MORFE Rituals Collection",
+    "subtitle": "Cloudknit Jersey · Loomhouse Rituals Collection",
     "category": "Sleepwear",
     "material": "Cloudknit Jersey",
     "price": 14500,
@@ -9012,7 +9012,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cloudknit-jersey-riley-pant-cherry",
     "name": "Cherry - Riley Pant",
-    "subtitle": "Cloudknit Jersey · MORFE Rituals Collection",
+    "subtitle": "Cloudknit Jersey · Loomhouse Rituals Collection",
     "category": "Sleepwear",
     "material": "Cloudknit Jersey",
     "price": 11250,
@@ -9084,7 +9084,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cloudknit-jersey-riley-mini-short-sundown-stripe",
     "name": "Sundown Stripe - Riley Short",
-    "subtitle": "Cloudknit Jersey · MORFE Rituals Collection",
+    "subtitle": "Cloudknit Jersey · Loomhouse Rituals Collection",
     "category": "Sleepwear",
     "material": "Cloudknit Jersey",
     "price": 6250,
@@ -9154,7 +9154,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cloudknit-jersey-riley-mini-short-bella-stripe",
     "name": "Bella Stripe - Jersey Mini Short",
-    "subtitle": "Cloudknit Jersey · MORFE Rituals Collection",
+    "subtitle": "Cloudknit Jersey · Loomhouse Rituals Collection",
     "category": "Sleepwear",
     "material": "Cloudknit Jersey",
     "price": 11250,
@@ -9228,7 +9228,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "soft-woven-cotton-kit-pant-rue-gingham",
     "name": "Rue Gingham - Cotton Kit Pant",
-    "subtitle": "Cloudknit Jersey · MORFE Rituals Collection",
+    "subtitle": "Cloudknit Jersey · Loomhouse Rituals Collection",
     "category": "Sleepwear",
     "material": "Cloudknit Jersey",
     "price": 17250,
@@ -9304,7 +9304,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "double-brushed-flannelette-lennox-pant-mason-gingham",
     "name": "Mason Gingham - Flannelette Lennox Pant",
-    "subtitle": "Frankie Flannelette · MORFE Rituals Collection",
+    "subtitle": "Frankie Flannelette · Loomhouse Rituals Collection",
     "category": "Sleepwear",
     "material": "Frankie Flannelette",
     "price": 8500,
@@ -9378,7 +9378,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "pointelle-scout-pant-nora-polka-dot",
     "name": "Nora Polka Dot - Pointelle Scout Pant",
-    "subtitle": "Cloudknit Jersey · MORFE Rituals Collection",
+    "subtitle": "Cloudknit Jersey · Loomhouse Rituals Collection",
     "category": "Sleepwear",
     "material": "Cloudknit Jersey",
     "price": 14500,
@@ -9452,7 +9452,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "sleep-well-soothing-bed-spray",
     "name": "Sleep Well - Soothing Bed Spray",
-    "subtitle": "Mulberry Silk · MORFE Rituals Collection",
+    "subtitle": "Mulberry Silk · Loomhouse Rituals Collection",
     "category": "Wellness",
     "material": "Mulberry Silk",
     "price": 5750,
@@ -9510,7 +9510,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "sleep-well-magnesium-balm-50g",
     "name": "Sleep Well - Magnesium Balm",
-    "subtitle": "Mulberry Silk · MORFE Rituals Collection",
+    "subtitle": "Mulberry Silk · Loomhouse Rituals Collection",
     "category": "Wellness",
     "material": "Mulberry Silk",
     "price": 5000,
@@ -9568,7 +9568,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "sleep-well-magnesium-bath-soak",
     "name": "Sleep Well - Magnesium Bath Soak",
-    "subtitle": "Mulberry Silk · MORFE Rituals Collection",
+    "subtitle": "Mulberry Silk · Loomhouse Rituals Collection",
     "category": "Wellness",
     "material": "Mulberry Silk",
     "price": 5000,
@@ -9626,7 +9626,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "sleep-well-calming-sleep-wash",
     "name": "Sleep Well - Calming Sleep Wash",
-    "subtitle": "Mulberry Silk · MORFE Rituals Collection",
+    "subtitle": "Mulberry Silk · Loomhouse Rituals Collection",
     "category": "Wellness",
     "material": "Mulberry Silk",
     "price": 5750,
@@ -9684,7 +9684,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "sleep-well-sunrise-candle",
     "name": "Sleep Well - Sunrise Candle",
-    "subtitle": "Mulberry Silk · MORFE Rituals Collection",
+    "subtitle": "Mulberry Silk · Loomhouse Rituals Collection",
     "category": "Wellness",
     "material": "Mulberry Silk",
     "price": 7500,
@@ -9742,7 +9742,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "sleep-well-sunset-candle",
     "name": "Sleep Well - Sunset Candle",
-    "subtitle": "Mulberry Silk · MORFE Rituals Collection",
+    "subtitle": "Mulberry Silk · Loomhouse Rituals Collection",
     "category": "Wellness",
     "material": "Mulberry Silk",
     "price": 7500,
@@ -9800,7 +9800,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "silk-winnie-polka-dot-pillowcases",
     "name": "Fleur Silk - Winnie Polka Dot Pillowcases",
-    "subtitle": "Mulberry Silk · MORFE Rituals Collection",
+    "subtitle": "Mulberry Silk · Loomhouse Rituals Collection",
     "category": "Wellness",
     "material": "Mulberry Silk",
     "price": 15750,
@@ -9856,7 +9856,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "silk-pillowcases-warm-white",
     "name": "Fleur Silk - Warm White Pillowcases",
-    "subtitle": "Mulberry Silk · MORFE Rituals Collection",
+    "subtitle": "Mulberry Silk · Loomhouse Rituals Collection",
     "category": "Wellness",
     "material": "Mulberry Silk",
     "price": 14500,
@@ -9918,7 +9918,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "washed-cotton-cot-fitted-sheet-buddy",
     "name": "Leo Washed Cotton - Buddy Cot Fitted Sheet",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 7000,
@@ -9968,7 +9968,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cot-washed-cotton-fitted-sheet-lala-print",
     "name": "Leo Washed Cotton - Lala Cot Fitted Sheet",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 7000,
@@ -10018,7 +10018,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cot-washed-cotton-fitted-sheet-oatmeal-marle",
     "name": "Leo Washed Cotton - Oatmeal Marle Cot Fitted Sheet",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 7000,
@@ -10068,7 +10068,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cot-quilt-cover-cosmo-warm-white",
     "name": "Eden Cotton - Cosmo Warm White Cot Quilt Cover",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 12250,
@@ -10118,7 +10118,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cot-washed-cotton-fitted-sheet-henley-gingham",
     "name": "Leo Washed Cotton - Henley Gingham Cot Fitted Sheet",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 7000,
@@ -10168,7 +10168,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cot-washed-cotton-quilt-cover-oatmeal-marle",
     "name": "Leo Washed Cotton - Oatmeal Marle Cot Quilt Cover",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 10250,
@@ -10218,7 +10218,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "washed-cotton-bassinet-fitted-sheet-buddy",
     "name": "Leo Washed Cotton - Buddy Bassinet Fitted Sheet",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 5000,
@@ -10268,7 +10268,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "bassinet-washed-cotton-fitted-sheet-hattie-polka-dot",
     "name": "Leo Washed Cotton - Hattie Polka Dot Bassinet Fitted Sheet",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 5000,
@@ -10318,7 +10318,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cot-washed-cotton-fitted-sheet-cassidy-gingham",
     "name": "Leo Washed Cotton - Cassidy Gingham Cot Fitted Sheet",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 7000,
@@ -10368,7 +10368,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cot-washed-cotton-fitted-sheet-weston-stripe",
     "name": "Eden Cotton - Weston Stripe Cot Fitted Sheet",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 8250,
@@ -10418,7 +10418,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "bassinet-washed-cotton-fitted-sheet-lala-print",
     "name": "Leo Washed Cotton - Lala Bassinet Fitted Sheet",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 5000,
@@ -10468,7 +10468,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cot-washed-cotton-fitted-sheet-hattie-polka-dot",
     "name": "Leo Washed Cotton - Hattie Polka Dot Cot Fitted Sheet",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 7000,
@@ -10518,7 +10518,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "bassinet-washed-cotton-fitted-sheet-cassidy-gingham",
     "name": "Leo Washed Cotton - Cassidy Gingham Bassinet Fitted Sheet",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 5000,
@@ -10568,7 +10568,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "cot-washed-cotton-fitted-sheet-midnight-rodeo-stripe",
     "name": "Leo Washed Cotton - Midnight Rodeo Cot Fitted Sheet",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 7000,
@@ -10618,7 +10618,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "washed-cotton-cot-quilt-cover-buddy",
     "name": "Leo Washed Cotton - Buddy Cot Quilt Cover",
-    "subtitle": "Leo Washed Cotton · MORFE Petite Collection",
+    "subtitle": "Leo Washed Cotton · Loomhouse Petite Collection",
     "category": "Kids & Baby",
     "material": "Leo Washed Cotton",
     "price": 10250,
@@ -10668,7 +10668,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "bed-sheets-winnie-polka-dot",
     "name": "Eden Cotton - Winnie Polka Dot Bed Sheets",
-    "subtitle": "Eden Cotton · MORFE Complete Suite",
+    "subtitle": "Eden Cotton · Loomhouse Complete Suite",
     "category": "Bed Sheets & Sets",
     "material": "Eden Cotton",
     "price": 18000,
@@ -10739,7 +10739,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "bed-sheets-chocolate",
     "name": "Eden Cotton - Chocolate Bed Sheets",
-    "subtitle": "Eden Cotton · MORFE Complete Suite",
+    "subtitle": "Eden Cotton · Loomhouse Complete Suite",
     "category": "Bed Sheets & Sets",
     "material": "Eden Cotton",
     "price": 25000,
@@ -10810,7 +10810,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "washed-cotton-bed-sheets-rue",
     "name": "Leo Washed Cotton - Rue Stripe Bed Sheets",
-    "subtitle": "Leo Washed Cotton · MORFE Complete Suite",
+    "subtitle": "Leo Washed Cotton · Loomhouse Complete Suite",
     "category": "Bed Sheets & Sets",
     "material": "Leo Washed Cotton",
     "price": 11000,
@@ -10883,7 +10883,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "bed-sheets-white",
     "name": "Eden Cotton - White Bed Sheets",
-    "subtitle": "Eden Cotton · MORFE Complete Suite",
+    "subtitle": "Eden Cotton · Loomhouse Complete Suite",
     "category": "Bed Sheets & Sets",
     "material": "Eden Cotton",
     "price": 22000,
@@ -10956,7 +10956,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "striped-bed-sheets-sage",
     "name": "Leo Washed Cotton - Sage Stripe Bed Sheets",
-    "subtitle": "Leo Washed Cotton · MORFE Complete Suite",
+    "subtitle": "Leo Washed Cotton · Loomhouse Complete Suite",
     "category": "Bed Sheets & Sets",
     "material": "Leo Washed Cotton",
     "price": 18000,
@@ -11033,7 +11033,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "organic-cotton-bed-sheets-bay-blue",
     "name": "Jude Organic Cotton - Bay Blue Bed Sheets",
-    "subtitle": "Jude Organic Cotton · MORFE Complete Suite",
+    "subtitle": "Jude Organic Cotton · Loomhouse Complete Suite",
     "category": "Bed Sheets & Sets",
     "material": "Jude Organic Cotton",
     "price": 17000,
@@ -11106,7 +11106,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "bed-sheets-butter",
     "name": "Eden Cotton - Butter Bed Sheets",
-    "subtitle": "Eden Cotton · MORFE Complete Suite",
+    "subtitle": "Eden Cotton · Loomhouse Complete Suite",
     "category": "Bed Sheets & Sets",
     "material": "Eden Cotton",
     "price": 20000,
@@ -11177,7 +11177,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "linen-bed-sheets-bailey",
     "name": "Eve Linen - Bailey Stripe Bed Sheets",
-    "subtitle": "Eve Linen · MORFE Complete Suite",
+    "subtitle": "Eve Linen · Loomhouse Complete Suite",
     "category": "Bed Sheets & Sets",
     "material": "Eve Linen",
     "price": 38000,
@@ -11248,7 +11248,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "organic-cotton-bed-sheets-nutmeg",
     "name": "Jude Organic Cotton - Nutmeg Bed Sheets",
-    "subtitle": "Jude Organic Cotton · MORFE Complete Suite",
+    "subtitle": "Jude Organic Cotton · Loomhouse Complete Suite",
     "category": "Bed Sheets & Sets",
     "material": "Jude Organic Cotton",
     "price": 21000,
@@ -11319,7 +11319,7 @@ export const PRODUCTS: Product[] = [
   {
     "id": "bed-sheets-sky",
     "name": "Eden Cotton - Sky Bed Sheets",
-    "subtitle": "Eden Cotton · MORFE Complete Suite",
+    "subtitle": "Eden Cotton · Loomhouse Complete Suite",
     "category": "Bed Sheets & Sets",
     "material": "Eden Cotton",
     "price": 14000,

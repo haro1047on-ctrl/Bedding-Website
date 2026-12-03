@@ -78,12 +78,12 @@ export const Footer: React.FC<FooterProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="bg-[#EBDEC7]/10 border border-[#C8BAAF]/35 text-[#EBDEC7] text-xs px-3.5 py-2.5 rounded-l-md flex-1 min-w-0 placeholder:text-[#C8BAAF]/70 focus:outline-none focus:border-[#EBDEC7] transition-colors"
+                  className="bg-[#EBDEC7]/10 border border-[#C8BAAF]/35 text-[#EBDEC7] text-xs px-3.5 py-2.5 rounded-l-xs flex-1 min-w-0 placeholder:text-[#C8BAAF]/70 focus:outline-none focus:border-[#EBDEC7] transition-colors"
                   required
                 />
                 <button
                   type="submit"
-                  className="bg-[#EBDEC7] text-[#2C1F16] px-4 py-2.5 text-xs font-semibold rounded-r-md hover:bg-white transition-colors flex items-center justify-center flex-shrink-0"
+                  className="bg-[#EBDEC7] text-[#2C1F16] px-4 py-2.5 text-xs font-semibold rounded-r-xs hover:bg-white press-scale flex items-center justify-center flex-shrink-0"
                   aria-label="Subscribe to Loomhouse newsletter"
                 >
                   {subscribed ? <Check className="w-4 h-4 text-[#2C1F16]" /> : <ArrowRight className="w-4 h-4" />}
@@ -151,7 +151,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
                 <li>
                   <button onClick={onOpenBuildBed} className="hover:text-white transition-colors font-medium text-[#EBDEC7]">
-                    Interactive Bedroom Looks
+                    Bed Studio
                   </button>
                 </li>
               </ul>
@@ -289,7 +289,7 @@ export const Footer: React.FC<FooterProps> = ({
                   </li>
                   <li>
                     <button onClick={onOpenBuildBed} className="hover:text-white transition-colors py-1 font-medium text-[#EBDEC7]">
-                      Interactive Bedroom Looks
+                      Bed Studio
                     </button>
                   </li>
                 </ul>

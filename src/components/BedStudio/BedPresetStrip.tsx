@@ -1,6 +1,6 @@
 import React from 'react';
 import { BedStudioPreset } from '../../types';
-import { Sparkles, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 interface BedPresetStripProps {
   presets: BedStudioPreset[];
@@ -16,14 +16,13 @@ export const BedPresetStrip: React.FC<BedPresetStripProps> = ({
   return (
     <div className="w-full bg-porcelain/60 border border-sand-border rounded-sm p-4 sm:p-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3.5">
-        <div className="flex items-center space-x-2">
-          <Sparkles className="w-4 h-4 text-terracotta" />
+        <div>
           <h3 className="font-grotesque text-xs uppercase tracking-[0.2em] font-bold text-umber">
-            Harmonic Colour Palettes
+            Curated Colour Pairings
           </h3>
         </div>
         <p className="text-[11px] font-sans text-soft-graphite/80">
-          Editorial combinations curated by Loomhouse stylists
+          Editorial palettes composed by Loomhouse stylists
         </p>
       </div>
 
@@ -38,9 +37,9 @@ export const BedPresetStrip: React.FC<BedPresetStripProps> = ({
               onClick={() => onSelectPreset(preset)}
               className={`p-3.5 rounded-sm text-left transition-all flex flex-col justify-between border ${
                 isActive
-                  ? 'bg-chalk border-umber ring-1 ring-umber/30 shadow-subtle'
-                  : 'bg-porcelain border-sand-border hover:border-umber/40 hover:bg-chalk/70'
-              }`}
+                  ? 'bg-chalk border-umber shadow-subtle'
+                  : 'bg-porcelain border-sand-border hover:border-umber/45 hover:bg-chalk/80'
+              } rounded-xs press-scale`}
               aria-pressed={isActive}
             >
               <div>
@@ -49,7 +48,7 @@ export const BedPresetStrip: React.FC<BedPresetStripProps> = ({
                     {preset.name}
                   </span>
                   {isActive && (
-                    <span className="inline-flex items-center space-x-1 text-[10px] font-grotesque uppercase tracking-wider text-olive-ink bg-olive-ink/10 px-1.5 py-0.5 rounded-full font-semibold">
+                    <span className="inline-flex items-center space-x-1 text-[10px] font-grotesque uppercase tracking-wider text-porcelain bg-umber px-2 py-0.5 rounded-xs font-semibold">
                       <Check className="w-3 h-3 stroke-[2.5]" />
                       <span>Active</span>
                     </span>
