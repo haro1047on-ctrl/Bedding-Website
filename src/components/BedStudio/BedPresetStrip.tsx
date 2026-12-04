@@ -14,7 +14,7 @@ export const BedPresetStrip: React.FC<BedPresetStripProps> = ({
   onSelectPreset,
 }) => {
   return (
-    <div className="w-full bg-porcelain/60 border border-sand-border rounded-sm p-4 sm:p-5">
+    <div className="w-full">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3.5">
         <div>
           <h3 className="font-grotesque text-xs uppercase tracking-[0.2em] font-bold text-umber">
@@ -60,24 +60,24 @@ export const BedPresetStrip: React.FC<BedPresetStripProps> = ({
               </div>
 
               <div className="mt-3 pt-2.5 border-t border-sand-border/60 flex items-center justify-between">
-                <div className="flex items-center -space-x-1">
+                <div className="flex items-center gap-1">
                   <span
-                    className="w-4 h-4 rounded-full border border-sand-border shadow-2xs"
+                    className="w-4 h-4 rounded-xs border border-sand-border"
                     style={{ backgroundColor: getPresetHex(preset.fittedSheetColor) }}
                     title={`Fitted Sheet: ${preset.fittedSheetColor}`}
                   />
                   <span
-                    className="w-4 h-4 rounded-full border border-sand-border shadow-2xs"
+                    className="w-4 h-4 rounded-xs border border-sand-border"
                     style={{ backgroundColor: getPresetHex(preset.quiltCoverColor) }}
                     title={`Quilt Cover: ${preset.quiltCoverColor}`}
                   />
                   <span
-                    className="w-4 h-4 rounded-full border border-sand-border shadow-2xs"
+                    className="w-4 h-4 rounded-xs border border-sand-border"
                     style={{ backgroundColor: getPresetHex(preset.pillowcasesColor) }}
                     title={`Pillowcases: ${preset.pillowcasesColor}`}
                   />
                   <span
-                    className="w-4 h-4 rounded-full border border-sand-border shadow-2xs"
+                    className="w-4 h-4 rounded-xs border border-sand-border"
                     style={{ backgroundColor: getPresetHex(preset.blanketColor) }}
                     title={`Blanket: ${preset.blanketColor}`}
                   />

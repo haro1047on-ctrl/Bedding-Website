@@ -48,9 +48,6 @@ export const AtelierManifesto: React.FC<AtelierManifestoProps> = ({ onOpenMateri
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#2C1F16]/75 block mb-2">
-            Construction &amp; Fit
-          </span>
           <h2 className="font-awesome text-3xl sm:text-4xl lg:text-5xl text-[#2C1F16] font-normal tracking-normal">
             Tailored Details in Every Seam
           </h2>
@@ -83,9 +80,6 @@ export const AtelierManifesto: React.FC<AtelierManifestoProps> = ({ onOpenMateri
               {/* Text Info */}
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-grotesque uppercase tracking-[0.18em] text-[#2C1F16]/65 font-semibold block mb-1">
-                    {detail.badge}
-                  </span>
                   <h3 className="font-awesome text-xl text-[#2C1F16] font-normal leading-snug tracking-normal">
                     {detail.title}
                   </h3>

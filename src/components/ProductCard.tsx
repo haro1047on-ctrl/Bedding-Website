@@ -86,20 +86,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         )}
 
-        {/* Badges: single woven-label style hierarchy */}
-        <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex flex-col items-start gap-1 pointer-events-none z-10">
-          {product.isBestseller && (
-            <span className="px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] font-grotesque font-semibold bg-[#2C1F16] text-[#EBDEC7] rounded-xs">
-              Bestseller
-            </span>
-          )}
-          {!product.isBestseller && product.isNew && (
-            <span className="px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] font-grotesque font-semibold bg-[#EBDEC7] text-[#2C1F16] border border-[#C8BAAF] rounded-xs">
-              New
-            </span>
-          )}
-        </div>
-
         {/* Mobile Quick View Floating Tap Action (accessible on touch without hover) */}
         <button
           type="button"

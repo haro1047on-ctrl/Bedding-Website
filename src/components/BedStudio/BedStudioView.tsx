@@ -318,9 +318,6 @@ export const BedStudioView: React.FC<BedStudioViewProps> = ({
         {/* Title & Atelier Tagline */}
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-sand-border pb-5 gap-4">
           <div>
-            <div className="text-[10px] font-grotesque uppercase tracking-[0.22em] text-umber/75 font-bold mb-1">
-              <span>Loomhouse · Bed Studio</span>
-            </div>
             <h1 className="font-serif text-2xl sm:text-4xl text-umber font-normal tracking-normal">
               Build Your Bed Suite
             </h1>
