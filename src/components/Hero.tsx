@@ -12,11 +12,25 @@ interface SlideData {
   image: string;
   alt: string;
   objectPosition?: string;
+  motionClass?: string;
 }
 
 const HERO_SLIDES: SlideData[] = [
   {
     id: 'slide-01',
+    eyebrow: 'TEXTILES · HOME · LIVING',
+    headline: 'Pure woven linen for quiet spaces.',
+    primaryCtaText: 'SHOP BEDDING',
+    secondaryCtaText: 'EXPLORE THE COLLECTION',
+    primaryAction: 'shop-bedding',
+    secondaryAction: 'explore-collection',
+    image: '/assets/brand/panels/08-sunlit-linen-pillows.jpg',
+    alt: 'Loomhouse sunlit oatmeal linen pillows styled on natural bedding',
+    objectPosition: 'center center',
+    motionClass: 'scale-[1.05] translate-x-1',
+  },
+  {
+    id: 'slide-02',
     eyebrow: 'FRENCH FLAX LINEN & COTTON CORDUROY',
     headline: 'Tactile warmth for slow mornings.',
     primaryCtaText: 'SHOP BEDDING',
@@ -26,9 +40,10 @@ const HERO_SLIDES: SlideData[] = [
     image: '/assets/sheetsociety-catalog/bed-sheets/corduroy-bedding-russet-01.jpg',
     alt: 'Loomhouse Darcy Corduroy and Eve Linen bedding styled in natural light',
     objectPosition: 'center 36%',
+    motionClass: 'scale-[1.05] -translate-x-1',
   },
   {
-    id: 'slide-02',
+    id: 'slide-03',
     eyebrow: 'BREATHABLE ORGANIC COTTON PERCALE',
     headline: 'Woven cool for restful nights.',
     primaryCtaText: 'DISCOVER OUR BED LINEN',
@@ -38,18 +53,7 @@ const HERO_SLIDES: SlideData[] = [
     image: '/assets/sheetsociety-catalog/quilt-covers/corduroy-quilt-cover-hunter-green-01.jpg',
     alt: 'Loomhouse Darcy Corduroy quilt cover in Hunter Green styled in natural light',
     objectPosition: 'center 38%',
-  },
-  {
-    id: 'slide-03',
-    eyebrow: '55CM DEEP POCKETS & CONCEALED ZIPS',
-    headline: 'Tailored to stay cleanly in place.',
-    primaryCtaText: 'SHOP ALL BEDDING',
-    secondaryCtaText: 'VIEW THE DETAILS',
-    primaryAction: 'shop-bedroom',
-    secondaryAction: 'view-all',
-    image: '/assets/sheetsociety-catalog/bed-sheets/linen-bedding-warm-white-01.jpg',
-    alt: 'Loomhouse French flax linen bedding in Warm White and Cloud',
-    objectPosition: 'center 40%',
+    motionClass: 'scale-[1.06] -translate-y-1',
   },
 ];
 
@@ -260,7 +264,7 @@ export const Hero: React.FC<HeroProps> = ({
 
   return (
     <section
-      className="relative w-full h-[100svh] min-h-[640px] sm:min-h-[680px] overflow-hidden bg-[#2C1F16] select-none font-grotesque"
+      className="relative w-full h-[100svh] min-h-[640px] sm:min-h-[680px] overflow-hidden bg-[#2C1F16] select-none touch-pan-y font-grotesque"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onMouseEnter={() => setIsHovered(true)}
@@ -270,7 +274,7 @@ export const Hero: React.FC<HeroProps> = ({
       aria-roledescription="carousel"
       aria-label="Loomhouse Bedding Campaign Showcase"
     >
-      {/* Smooth Crossfading Slide Images with Subtle Zoom Effect */}
+      {/* Smooth Crossfading Slide Images with Living-Still Directional Motion */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
         {HERO_SLIDES.map((slide, idx) => {
           const isCurrent = idx === currentIndex;
@@ -278,7 +282,9 @@ export const Hero: React.FC<HeroProps> = ({
           return (
             <div
               key={slide.id}
-              className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out will-change-opacity ${
+              className={`absolute inset-0 w-full h-full ${
+                prefersReducedMotion ? 'transition-opacity duration-200' : 'transition-opacity duration-1000 ease-loom-out'
+              } ${
                 isCurrent ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
               }`}
               aria-hidden={!isCurrent}
@@ -287,7 +293,7 @@ export const Hero: React.FC<HeroProps> = ({
                 src={slide.image}
                 alt={slide.alt}
                 className={`w-full h-full object-cover transition-transform duration-[6000ms] ease-loom-out ${
-                  isCurrent && !prefersReducedMotion ? 'scale-105' : 'scale-100'
+                  isCurrent && !prefersReducedMotion ? (slide.motionClass || 'scale-105') : 'scale-100 translate-x-0 translate-y-0'
                 }`}
                 style={{ objectPosition: slide.objectPosition || 'center center' }}
                 loading={idx === 0 ? 'eager' : 'lazy'}
