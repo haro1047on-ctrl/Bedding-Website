@@ -207,8 +207,8 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Top Row: Mobile Menu | Centered Brand Wordmark | Right Utility Actions */}
           <div className="relative flex items-center justify-between">
             
-            {/* Left: Mobile Hamburger Button & Desktop Placemark */}
-            <div className="flex items-center w-14 lg:w-48">
+            {/* Left: Mobile Hamburger Button & Desktop Brand Craft Strip */}
+            <div className="flex items-center w-14 lg:w-64">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
@@ -219,11 +219,27 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <Menu className="w-5 h-5 stroke-[1.5]" />
               </button>
-              <span className={`hidden lg:inline text-[11px] font-grotesque tracking-[0.2em] uppercase transition-colors ${
-                isTransparent ? 'text-chalk/90 drop-shadow-sm' : 'text-umber/75'
-              }`}>
-                Natural Fibre Bedding
-              </span>
+              <div className="hidden lg:flex items-center space-x-2">
+                <div className="w-11 h-7 overflow-hidden rounded-xs border border-[#C8BAAF]/55 bg-[#2C1F16] shrink-0">
+                  <img
+                    src="/assets/brand/panels/04-espresso-monogram.png"
+                    alt="Loomhouse monogram"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="w-10 h-7 overflow-hidden rounded-xs border border-[#C8BAAF]/55 bg-[#EBDEC7] shrink-0">
+                  <img
+                    src="/assets/brand/panels/02-woven-label-linen.jpg"
+                    alt="Loomhouse woven linen label"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className={`text-[10px] font-grotesque tracking-[0.18em] uppercase whitespace-nowrap transition-colors ${
+                  isTransparent ? 'text-chalk/90 drop-shadow-sm' : 'text-umber/75'
+                }`}>
+                  Natural Fibre
+                </span>
+              </div>
             </div>
 
             {/* Centered Brand Wordmark: Loomhouse */}
@@ -245,7 +261,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Right: Search & Shopping Bag */}
-            <div className="flex items-center justify-end space-x-2 sm:space-x-5 w-14 lg:w-48">
+            <div className="flex items-center justify-end space-x-2 sm:space-x-5 w-14 lg:w-64">
               <button
                 type="button"
                 onClick={onOpenSearch}

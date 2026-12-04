@@ -17,6 +17,18 @@ interface SlideData {
 const HERO_SLIDES: SlideData[] = [
   {
     id: 'slide-01',
+    eyebrow: 'TEXTILES · HOME · LIVING',
+    headline: 'Pure woven linen for quiet spaces.',
+    primaryCtaText: 'SHOP BEDDING',
+    secondaryCtaText: 'EXPLORE THE COLLECTION',
+    primaryAction: 'shop-bedding',
+    secondaryAction: 'explore-collection',
+    image: '/assets/brand/panels/08-sunlit-linen-pillows.jpg',
+    alt: 'Loomhouse sunlit oatmeal linen pillows styled on natural bedding',
+    objectPosition: 'center center',
+  },
+  {
+    id: 'slide-02',
     eyebrow: 'FRENCH FLAX LINEN & COTTON CORDUROY',
     headline: 'Tactile warmth for slow mornings.',
     primaryCtaText: 'SHOP BEDDING',
@@ -28,7 +40,7 @@ const HERO_SLIDES: SlideData[] = [
     objectPosition: 'center 36%',
   },
   {
-    id: 'slide-02',
+    id: 'slide-03',
     eyebrow: 'BREATHABLE ORGANIC COTTON PERCALE',
     headline: 'Woven cool for restful nights.',
     primaryCtaText: 'DISCOVER OUR BED LINEN',
@@ -40,7 +52,7 @@ const HERO_SLIDES: SlideData[] = [
     objectPosition: 'center 38%',
   },
   {
-    id: 'slide-03',
+    id: 'slide-04',
     eyebrow: '55CM DEEP POCKETS & CONCEALED ZIPS',
     headline: 'Tailored to stay cleanly in place.',
     primaryCtaText: 'SHOP ALL BEDDING',
@@ -50,18 +62,6 @@ const HERO_SLIDES: SlideData[] = [
     image: '/assets/sheetsociety-catalog/bed-sheets/linen-bedding-warm-white-01.jpg',
     alt: 'Loomhouse French flax linen bedding in Warm White and Cloud',
     objectPosition: 'center 40%',
-  },
-  {
-    id: 'slide-04',
-    eyebrow: 'TEXTILES · HOME · LIVING',
-    headline: 'Pure woven linen for quiet spaces.',
-    primaryCtaText: 'SHOP BEDDING',
-    secondaryCtaText: 'EXPLORE THE COLLECTION',
-    primaryAction: 'shop-bedding',
-    secondaryAction: 'explore-collection',
-    image: '/assets/brand/panels/08-sunlit-linen-pillows.jpg',
-    alt: 'Loomhouse sunlit oatmeal linen pillows styled on natural bedding',
-    objectPosition: 'center center',
   },
 ];
 
@@ -355,6 +355,35 @@ export const Hero: React.FC<HeroProps> = ({
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Visible Loomhouse Brand Craft Strip on Desktop Hero */}
+      <div className="hidden lg:flex items-center gap-3 absolute bottom-20 right-[4.8vw] z-30 pointer-events-auto">
+        {[
+          {
+            src: '/assets/brand/panels/01-leaf-shadow-lockup.jpg',
+            alt: 'Loomhouse sunlit paper lockup',
+          },
+          {
+            src: '/assets/brand/panels/09-side-seam-tag.jpg',
+            alt: 'Loomhouse side-seam woven label',
+          },
+          {
+            src: '/assets/brand/panels/07-gift-boxes.jpg',
+            alt: 'Loomhouse signature gift boxes',
+          },
+        ].map((panel) => (
+          <div
+            key={panel.src}
+            className="w-28 h-20 overflow-hidden rounded-xs border border-[#EBDEC7]/45 bg-[#2C1F16]/60 shadow-elevated"
+          >
+            <img
+              src={panel.src}
+              alt={panel.alt}
+              className="w-full h-full object-cover hover:scale-[1.025] transition-transform duration-500 ease-[var(--ease-out)]"
+            />
+          </div>
+        ))}
       </div>
 
       {/* Progress Indicators (Automated 6-second fill, pause on hover/focus, no slide numbering or arrow buttons) */}
