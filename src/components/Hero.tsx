@@ -27,6 +27,7 @@ const HERO_SLIDES: SlideData[] = [
     primaryAction: 'shop-bedding',
     secondaryAction: 'explore-collection',
     image: '/assets/brand/panels/08-sunlit-linen-pillows.jpg',
+    video: '/assets/videos/loomhouse-hero.webm',
     alt: 'Loomhouse sunlit oatmeal linen pillows styled on natural bedding',
     objectPosition: 'center center',
     motionClass: 'scale-[1.05] translate-x-1',
@@ -274,7 +275,7 @@ export const Hero: React.FC<HeroProps> = ({
       onFocusCapture={() => setIsFocused(true)}
       onBlurCapture={() => setIsFocused(false)}
       aria-roledescription="carousel"
-      aria-label="Loomhouse Bedding Campaign Showcase"
+      aria-label="Atelier Hero Campaign"
     >
       {/* Smooth Crossfading Slide Images with Living-Still Directional Motion */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
@@ -305,7 +306,7 @@ export const Hero: React.FC<HeroProps> = ({
                   {slide.mobileVideo && (
                     <source src={slide.mobileVideo} media="(max-width: 767px)" type="video/mp4" />
                   )}
-                  <source src={slide.video} type="video/mp4" />
+                  <source src={slide.video} type={slide.video.endsWith('.webm') ? 'video/webm' : 'video/mp4'} />
                 </video>
               ) : (
                 <img
@@ -344,25 +345,15 @@ export const Hero: React.FC<HeroProps> = ({
             {currentSlide.eyebrow}
           </p>
 
-          {/* Two Refined Shopping CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center space-y-2.5 sm:space-y-0 sm:space-x-4 pt-1">
-            {/* Primary CTA */}
+          {/* Single Centered CTA (Sheet Society style in Loomhouse palette) */}
+          <div className="flex items-center justify-center pt-1">
             <button
               type="button"
               onClick={() => handlePrimaryClick(currentSlide.primaryAction)}
-              className="w-full sm:w-auto px-7 sm:px-9 py-3.5 sm:py-4 bg-[#EBDEC7] text-[#2C1F16] hover:bg-white text-xs font-grotesque uppercase tracking-[0.2em] font-semibold press-scale flex items-center justify-center space-x-2 shadow-md group text-center rounded-xs"
+              className="px-8 sm:px-10 py-3.5 sm:py-4 bg-[#EBDEC7] text-[#2C1F16] hover:bg-white text-xs font-grotesque uppercase tracking-[0.2em] font-semibold press-scale inline-flex items-center justify-center space-x-2 shadow-md group text-center rounded-xs"
             >
               <span>{currentSlide.primaryCtaText}</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#2C1F16] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 transition-transform duration-150 ease-loom-out" />
-            </button>
-
-            {/* Secondary CTA */}
-            <button
-              type="button"
-              onClick={() => handleSecondaryClick(currentSlide.secondaryAction)}
-              className="w-full sm:w-auto px-7 sm:px-9 py-3.5 sm:py-4 bg-[#2C1F16]/45 backdrop-blur-sm border border-[#EBDEC7]/80 text-white hover:bg-[#2C1F16]/75 hover:border-white text-xs font-grotesque uppercase tracking-[0.2em] font-medium press-scale flex items-center justify-center space-x-2 text-center rounded-xs"
-            >
-              <span>{currentSlide.secondaryCtaText}</span>
             </button>
           </div>
         </div>

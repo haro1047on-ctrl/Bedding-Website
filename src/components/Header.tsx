@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ShoppingBag, Search, Menu, X, ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { BeddingCategory } from '../types';
-import { LoomhouseWordmark } from './LoomhouseLogo';
+import { LoomhouseWordmark, LoomhouseMonogram } from './LoomhouseLogo';
 import { useAnimatedMount } from '../hooks/useMotion';
 
 interface HeaderProps {
@@ -12,9 +12,16 @@ interface HeaderProps {
   onOpenBuildBed?: () => void;
   onOpenMaterialGuide: () => void;
   onOpenSizeGuide: () => void;
+  onOpenJournal?: () => void;
   onNavigateHome: () => void;
   activeView: string;
 }
+
+const ANNOUNCEMENT_MESSAGES = [
+  { text: 'Pure French flax linen & organic cotton bedding', cta: 'Shop Bedding', action: 'catalog' as const },
+  { text: 'Complimentary express delivery over Rs. 15,000', cta: 'Shop Bedding', action: 'catalog' as const },
+  { text: 'Compose every layer around your own bed size', cta: 'Bed Studio', action: 'builder' as const },
+];
 
 interface DepartmentItem {
   label: string;
@@ -32,10 +39,12 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenBuildBed,
   onOpenMaterialGuide,
   onOpenSizeGuide,
+  onOpenJournal,
   onNavigateHome,
   activeView,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [announcementIdx, setAnnouncementIdx] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { rendered: mobileDrawerRendered, visible: mobileDrawerVisible } = useAnimatedMount(mobileMenuOpen, 180);
   const [mobileSectionOpen, setMobileSectionOpen] = useState<string | null>('bedding-essentials');
@@ -51,6 +60,13 @@ export const Header: React.FC<HeaderProps> = ({
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setAnnouncementIdx((prev) => (prev + 1) % ANNOUNCEMENT_MESSAGES.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
   }, []);
 
   // Outside click & Escape-key dismissal
@@ -173,17 +189,21 @@ export const Header: React.FC<HeaderProps> = ({
             Textiles | Home | Living
           </span>
           <div className="mx-auto flex items-center space-x-2 truncate font-medium">
-            <span className="truncate">Pure French flax linen &amp; organic cotton bedding</span>
+            <span key={announcementIdx} className="truncate animate-fadeIn">
+              {ANNOUNCEMENT_MESSAGES[announcementIdx].text}
+            </span>
             <span>·</span>
             <button 
               type="button" 
               className="underline decoration-[#C8BAAF] underline-offset-2 cursor-pointer flex-shrink-0 font-semibold hover:text-white" 
-              onClick={() => handleCategoryClick('all')}
+              onClick={() =>
+                ANNOUNCEMENT_MESSAGES[announcementIdx].action === 'builder' && onOpenBuildBed
+                  ? onOpenBuildBed()
+                  : handleCategoryClick('all')
+              }
             >
-              Shop Bedding
+              {ANNOUNCEMENT_MESSAGES[announcementIdx].cta}
             </button>
-            <span className="hidden sm:inline">·</span>
-            <span className="hidden sm:inline">Complimentary express delivery over Rs. 15,000</span>
           </div>
           <span className="hidden md:inline w-44" aria-hidden="true" />
         </div>
@@ -357,7 +377,15 @@ export const Header: React.FC<HeaderProps> = ({
                 {/* JOURNAL */}
                 <button
                   type="button"
-                  onClick={() => handleScrollToSection('atelier-journal')}
+                  onClick={() => {
+                    setShopMenuOpen(false);
+                    setInfoMenuOpen(false);
+                    if (onOpenJournal) {
+                      onOpenJournal();
+                    } else {
+                      handleScrollToSection('atelier-journal');
+                    }
+                  }}
                   className={`py-1 transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
                     isTransparent ? 'text-chalk/90 hover:text-white' : 'text-umber/90 hover:text-olive-ink'
                   }`}
@@ -367,7 +395,7 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             </div>
 
-            {/* Centered Brand Wordmark: Loomhouse */}
+            {/* Centered Brand Wordmark -> Monogram Morph on Scroll */}
             <div className="flex-1 lg:flex-none text-center flex justify-center items-center">
               <button
                 type="button"
@@ -376,11 +404,15 @@ export const Header: React.FC<HeaderProps> = ({
                 className="group inline-flex flex-col items-center focus:outline-none py-1.5 press-scale focus-visible:ring-1 focus-visible:ring-umber"
                 aria-label="Loomhouse Homepage"
               >
-                <LoomhouseWordmark
-                  className={`h-6 sm:h-7 w-auto transition-colors ${
-                    isTransparent ? 'text-[#EBDEC7] drop-shadow-sm group-hover:text-white' : 'text-[#2C1F16] group-hover:text-[#2C1F16]/80'
-                  }`}
-                />
+                {isScrolled && !shopMenuOpen ? (
+                  <LoomhouseMonogram className="h-7 w-auto text-[#2C1F16] transition-opacity duration-200" />
+                ) : (
+                  <LoomhouseWordmark
+                    className={`h-6 sm:h-7 w-auto transition-colors ${
+                      isTransparent ? 'text-[#EBDEC7] drop-shadow-sm group-hover:text-white' : 'text-[#2C1F16] group-hover:text-[#2C1F16]/80'
+                    }`}
+                  />
+                )}
                 <span className="sr-only">Loomhouse</span>
               </button>
             </div>
@@ -430,11 +462,46 @@ export const Header: React.FC<HeaderProps> = ({
         {shopMenuOpen && (
           <div 
             id="desktop-mega-menu-panel"
-            className="w-full bg-[#EBDEC7]/95 backdrop-blur-md border-b border-sand-border shadow-elevated origin-top animate-dropdownEnter z-50 text-left pointer-events-auto"
+            className="w-full bg-white border-b border-sand-border shadow-elevated origin-top animate-dropdownEnter z-50 text-left pointer-events-auto"
             onMouseEnter={handleShopMouseEnter}
             onMouseLeave={handleShopMouseLeave}
           >
-            <div className="max-w-[1440px] mx-auto px-6 sm:px-10 py-5">
+            {/* Sheet Society–style secondary category quick-tab strip */}
+            <div className="w-full bg-[#EBDEC7] border-b border-sand-border/80">
+              <div className="max-w-[1440px] mx-auto px-6 sm:px-10 py-2 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar text-[11px] font-grotesque tracking-wide text-umber">
+                <div className="flex items-center gap-6 whitespace-nowrap">
+                  {(
+                    [
+                      { label: 'Bedding', cat: 'all' },
+                      { label: 'Quilt Covers', cat: 'Quilt Covers' },
+                      { label: 'Quilts & Pillows', cat: 'Quilts & Pillows' },
+                      { label: 'Protectors & Toppers', cat: 'Protectors & Toppers' },
+                      { label: 'Blankets & Bed Covers', cat: 'Blankets & Bed Covers' },
+                      { label: 'Cushions', cat: 'Cushions' },
+                      { label: 'Bath & Towels', cat: 'Bath & Towels' },
+                      { label: 'Wellness', cat: 'Wellness' },
+                      { label: 'Sleepwear', cat: 'Sleepwear' },
+                      { label: 'Kids & Baby', cat: 'Kids & Baby' },
+                    ] as const
+                  ).map((tab, idx) => (
+                    <button
+                      key={tab.label}
+                      type="button"
+                      onClick={() => handleCategoryClick(tab.cat as BeddingCategory | 'all')}
+                      className={`py-0.5 border-b-2 transition-colors ${
+                        idx === 0
+                          ? 'border-umber font-semibold text-umber'
+                          : 'border-transparent text-umber/80 hover:text-umber hover:border-umber/40'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="max-w-[1440px] mx-auto px-6 sm:px-10 py-4">
               
               {/* 5-Column Clean Layout */}
               <div className="grid grid-cols-5 gap-8 xl:gap-10">

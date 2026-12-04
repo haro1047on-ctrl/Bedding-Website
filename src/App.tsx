@@ -1,18 +1,13 @@
 import React, { useRef, useState } from 'react';
-import { PRODUCTS } from './data/mockData';
+import { PRODUCTS, JOURNAL_ARTICLES } from './data/mockData';
 import { Product, BeddingCategory, BedSize, ColorVariant, CartItem, JournalArticle } from './types';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { CategoryStrip } from './components/CategoryStrip';
 import { EditorialVignettes } from './components/EditorialVignettes';
-import { AtelierManifesto } from './components/AtelierManifesto';
 import { BestsellersRail } from './components/BestsellersRail';
-import { MaterialStory } from './components/MaterialStory';
-import { ShopTheLook } from './components/ShopTheLook';
+import { SplitEditorialBanner } from './components/SplitEditorialBanner';
 import { QualityTrust } from './components/QualityTrust';
-import { ReviewsSection } from './components/ReviewsSection';
-import { JournalSection } from './components/JournalSection';
-import { Newsletter } from './components/Newsletter';
 import { Footer } from './components/Footer';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer } from './components/CartDrawer';
@@ -297,6 +292,7 @@ export function App() {
         onOpenBuildBed={handleOpenBuildBed}
         onOpenMaterialGuide={() => setCareGuideOpen(true)}
         onOpenSizeGuide={() => setSizeGuideOpen(true)}
+        onOpenJournal={() => setSelectedArticle(JOURNAL_ARTICLES[0])}
         onNavigateHome={handleNavigateHome}
         activeView={activeView}
       />
@@ -311,25 +307,14 @@ export function App() {
           />
         ) : activeView === 'home' ? (
           <>
-            {/* 1. Hero Campaign Section (Quiet Luxury, 3 slides, directional horizontal slide transitions) */}
+            {/* Hero Video / Living-Still Section */}
             <Hero
               onExploreCollection={() => handleSelectCategory('all')}
-              onOpenMaterialStory={() => handleScrollToSection('material-story-section')}
-              onOpenBedroomLooks={() => handleScrollToSection('bedroom-inspiration-section')}
+              onOpenMaterialStory={() => setCareGuideOpen(true)}
+              onOpenBedroomLooks={() => handleSelectCategory('Bed Sheets & Sets')}
             />
 
-            {/* 2. Category Discovery (Horizontal Pill Strip + Asymmetric image-led composition) */}
-            <CategoryStrip 
-              onSelectCategory={handleSelectCategory}
-              activeCategory={catalogCategory}
-            />
-
-            {/* 3. Brand Story / Loomhouse Manifesto */}
-            <div id="atelier-manifesto" className="scroll-mt-32">
-              <AtelierManifesto onOpenMaterialGuide={() => setCareGuideOpen(true)} />
-            </div>
-
-            {/* 4. Loomhouse Bestsellers Single-Row Horizontal Sliding Rail */}
+            {/* Band 1: 4-Column Product Rail */}
             <BestsellersRail
               products={PRODUCTS}
               onSelectProduct={handleSelectProduct}
@@ -337,37 +322,26 @@ export function App() {
               onViewAll={() => handleSelectCategory('all')}
             />
 
-            {/* 5. Editorial Homepage Vignettes (The Texture Edit & The Sleep Foundation) */}
-            <EditorialVignettes 
+            {/* Band 2: Full-Bleed 50/50 Split Editorial Banner */}
+            <SplitEditorialBanner
+              onSelectCategory={handleSelectCategory}
+              onOpenBuildBed={handleOpenBuildBed}
+            />
+
+            {/* Band 3: 2x2 Editorial Promo Tile Grid */}
+            <EditorialVignettes
               onSelectCategory={handleSelectCategory}
               onOpenMaterialGuide={() => setCareGuideOpen(true)}
             />
 
-            {/* 5. Material Story & Fabric Science */}
-            <div id="material-story-section" className="scroll-mt-32">
-              <MaterialStory onOpenCareGuide={() => setCareGuideOpen(true)} />
-            </div>
-
-            {/* 6. Bedroom Inspiration Slider */}
-            <ShopTheLook
-              products={PRODUCTS}
-              onSelectProduct={handleSelectProduct}
-              onQuickView={handleSelectProduct}
+            {/* Band 4: 5-Column Full-Width Category Strip + Pill Discovery */}
+            <CategoryStrip
+              onSelectCategory={handleSelectCategory}
+              activeCategory={catalogCategory}
             />
 
-            {/* 7. Quality and Trust Pillars */}
+            {/* Band 5: 4-Column Trust & Craft Pillars */}
             <QualityTrust />
-
-            {/* 8. Sleeper Notes */}
-            <ReviewsSection />
-
-            {/* 9. The Loomhouse Journal */}
-            <div id="atelier-journal" className="scroll-mt-32">
-              <JournalSection onSelectArticle={(article) => setSelectedArticle(article)} />
-            </div>
-
-            {/* 10. Bed Studio Editorial Invitation */}
-            <Newsletter onOpenBuildBed={handleOpenBuildBed} />
           </>
         ) : (
           <CatalogView
@@ -380,13 +354,14 @@ export function App() {
         )}
       </main>
 
-      {/* Comprehensive Footer */}
+      {/* Warm Loomhouse 5-Column Footer */}
       <Footer
         onSelectCategory={handleSelectCategory}
         onOpenBuildBed={handleOpenBuildBed}
         onOpenMaterialGuide={() => setCareGuideOpen(true)}
         onOpenSizeGuide={() => setSizeGuideOpen(true)}
         onOpenCareGuide={() => setCareGuideOpen(true)}
+        onOpenJournal={() => setSelectedArticle(JOURNAL_ARTICLES[0])}
         onNavigateHome={handleNavigateHome}
       />
 

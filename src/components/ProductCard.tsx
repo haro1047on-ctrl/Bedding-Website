@@ -145,9 +145,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         <div className="space-y-2.5">
-          {/* Framed Swatch Wells Row (zero clipping, clear outer border box) */}
-          <div className="flex flex-wrap items-center gap-1.5" aria-label="Color options">
-            {product.colors.slice(0, 5).map((color) => {
+          {/* Ringed Swatch Wells Row (Sheet Society ring style in Loomhouse palette) */}
+          <div className="flex flex-wrap items-center gap-2" aria-label="Color options">
+            {product.colors.slice(0, 4).map((color) => {
               const isSelected = activeColor.name === color.name;
               return (
                 <button
@@ -161,25 +161,25 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   onMouseEnter={() => setHoverColor(color)}
                   onMouseOver={() => setHoverColor(color)}
                   onPointerEnter={() => setHoverColor(color)}
-                  className={`relative w-6 h-6 p-[3px] rounded-xs border press-scale flex-shrink-0 focus:outline-none ${
+                  className={`relative w-5 h-5 p-[2px] rounded-full border press-scale flex-shrink-0 focus-visible:ring-1 focus-visible:ring-[#2C1F16] ${
                     isSelected
-                      ? 'border-[#2C1F16] bg-white shadow-2xs'
-                      : 'border-[#C8BAAF] bg-white hover:border-[#2C1F16]/65'
+                      ? 'border-[#2C1F16] bg-white'
+                      : 'border-transparent hover:border-[#C8BAAF]'
                   }`}
                   title={color.name}
                   aria-label={`Select ${color.name}`}
                   aria-pressed={isSelected}
                 >
                   <span
-                    className="block w-full h-full rounded-[1px] border border-[#2C1F16]/15"
+                    className="block w-full h-full rounded-full border border-[#2C1F16]/15"
                     style={{ backgroundColor: color.hex }}
                   />
                 </button>
               );
             })}
-            {product.colors.length > 5 && (
-              <span className="text-[10px] text-[#2C1F16]/65 pl-1 font-medium tabular-nums flex-shrink-0">
-                +{product.colors.length - 5}
+            {product.colors.length > 4 && (
+              <span className="text-[10px] text-[#2C1F16]/65 pl-0.5 font-medium tabular-nums flex-shrink-0">
+                +{product.colors.length - 4}
               </span>
             )}
           </div>

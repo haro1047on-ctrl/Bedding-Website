@@ -109,7 +109,7 @@ export const BestsellersRail: React.FC<BestsellersRailProps> = ({
   return (
     <section 
       id="bestsellers-section"
-      className="w-full bg-porcelain py-16 sm:py-24 border-b border-sand-border overflow-hidden"
+      className="w-full bg-white py-14 sm:py-20 border-b border-sand-border overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         

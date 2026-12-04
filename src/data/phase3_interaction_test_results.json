@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-04T11:54:51.518Z",
+  "timestamp": "2026-12-04T12:51:44.320Z",
   "branch": "feature/loomhouse-phase-1-brand-foundation",
-  "commit": "3a9a0e987e1101ffaabf41bbfab5d39f8b1e69c6",
+  "commit": "62bca243a7f27114d5b9b5932a1caa21ebe81807",
   "testScript": "scripts/test_phase3_interactions.cjs",
   "passedTests": 35,
   "totalTests": 35,
@@ -12,7 +12,7 @@
       "name": "Storefront hydrated with 167+ products",
       "status": "PASS",
       "expected": ">= 167 cards",
-      "actual": "174 cards"
+      "actual": "167 cards"
     },
     {
       "testNumber": 2,
