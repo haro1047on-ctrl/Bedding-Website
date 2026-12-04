@@ -95,38 +95,6 @@ export const AtelierManifesto: React.FC<AtelierManifestoProps> = ({ onOpenMateri
           ))}
         </div>
 
-        {/* Brand Identity & Packaging Craft Strip */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              src: '/assets/brand/panels/01-leaf-shadow-lockup.jpg',
-              alt: 'Loomhouse sunlit paper lockup with botanical shadow',
-            },
-            {
-              src: '/assets/brand/panels/09-side-seam-tag.jpg',
-              alt: 'Loomhouse woven side-seam textile label stitched into linen',
-            },
-            {
-              src: '/assets/brand/panels/10-espresso-lockup.png',
-              alt: 'Loomhouse wordmark and descriptor on deep espresso ground',
-            },
-          ].map((panel) => (
-            <div
-              key={panel.src}
-              className="group border border-[#C8BAAF]/50 rounded-xs overflow-hidden bg-[#2C1F16]"
-            >
-              <div className="aspect-[16/10] w-full overflow-hidden">
-                <img
-                  src={panel.src}
-                  alt={panel.alt}
-                  className="w-full h-full object-cover group-hover:scale-[1.025] transition-transform duration-500 ease-[var(--ease-out)]"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-
         {/* Bottom CTA Banner */}
         <div className="mt-14 p-8 bg-[#2C1F16] rounded-xs flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#C8BAAF]/30">
           <div className="space-y-1 text-center sm:text-left">

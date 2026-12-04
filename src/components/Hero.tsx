@@ -12,6 +12,8 @@ interface SlideData {
   image: string;
   alt: string;
   objectPosition?: string;
+  layout?: 'fullbleed' | 'split';
+  splitBg?: string;
 }
 
 const HERO_SLIDES: SlideData[] = [
@@ -26,9 +28,75 @@ const HERO_SLIDES: SlideData[] = [
     image: '/assets/brand/panels/08-sunlit-linen-pillows.jpg',
     alt: 'Loomhouse sunlit oatmeal linen pillows styled on natural bedding',
     objectPosition: 'center center',
+    layout: 'fullbleed',
   },
   {
     id: 'slide-02',
+    eyebrow: 'TEXTILES · HOME · LIVING',
+    headline: 'Textiles crafted for calm, tactile living.',
+    primaryCtaText: 'SHOP BEDDING',
+    secondaryCtaText: 'EXPLORE THE COLLECTION',
+    primaryAction: 'shop-bedding',
+    secondaryAction: 'explore-collection',
+    image: '/assets/brand/panels/01-leaf-shadow-lockup.jpg',
+    alt: 'Loomhouse sunlit paper lockup with botanical shadow',
+    layout: 'split',
+    splitBg: 'bg-[#EBDEC7]',
+  },
+  {
+    id: 'slide-03',
+    eyebrow: 'WOVEN TRIM · NATURAL FIBRES',
+    headline: 'Considered details in every finished seam.',
+    primaryCtaText: 'DISCOVER OUR BED LINEN',
+    secondaryCtaText: 'EXPLORE THE DETAILS',
+    primaryAction: 'discover-linen',
+    secondaryAction: 'explore-details',
+    image: '/assets/brand/panels/09-side-seam-tag.jpg',
+    alt: 'Loomhouse woven side-seam textile label stitched into linen',
+    objectPosition: 'center center',
+    layout: 'fullbleed',
+  },
+  {
+    id: 'slide-04',
+    eyebrow: '100% FRENCH FLAX & COTTON',
+    headline: 'Softened weaves made to last.',
+    primaryCtaText: 'SHOP BEDDING',
+    secondaryCtaText: 'EXPLORE THE DETAILS',
+    primaryAction: 'discover-linen',
+    secondaryAction: 'explore-details',
+    image: '/assets/brand/panels/02-woven-label-linen.jpg',
+    alt: 'Loomhouse woven textile label on natural oatmeal linen',
+    objectPosition: 'center center',
+    layout: 'fullbleed',
+  },
+  {
+    id: 'slide-05',
+    eyebrow: 'SIGNATURE ESPRESSO & WARM SAND',
+    headline: 'Thoughtful layers for every room.',
+    primaryCtaText: 'SHOP ALL BEDDING',
+    secondaryCtaText: 'VIEW THE DETAILS',
+    primaryAction: 'shop-bedroom',
+    secondaryAction: 'view-all',
+    image: '/assets/brand/panels/10-espresso-lockup.png',
+    alt: 'Loomhouse wordmark and descriptor on deep espresso ground',
+    layout: 'split',
+    splitBg: 'bg-[#2C1F16]',
+  },
+  {
+    id: 'slide-06',
+    eyebrow: 'SIGNATURE PACKAGING',
+    headline: 'Presented with quiet restraint.',
+    primaryCtaText: 'SHOP ALL BEDDING',
+    secondaryCtaText: 'EXPLORE THE COLLECTION',
+    primaryAction: 'shop-bedroom',
+    secondaryAction: 'explore-collection',
+    image: '/assets/brand/panels/07-gift-boxes.jpg',
+    alt: 'Loomhouse signature beige and espresso gift boxes',
+    objectPosition: 'center center',
+    layout: 'fullbleed',
+  },
+  {
+    id: 'slide-07',
     eyebrow: 'FRENCH FLAX LINEN & COTTON CORDUROY',
     headline: 'Tactile warmth for slow mornings.',
     primaryCtaText: 'SHOP BEDDING',
@@ -38,30 +106,7 @@ const HERO_SLIDES: SlideData[] = [
     image: '/assets/sheetsociety-catalog/bed-sheets/corduroy-bedding-russet-01.jpg',
     alt: 'Loomhouse Darcy Corduroy and Eve Linen bedding styled in natural light',
     objectPosition: 'center 36%',
-  },
-  {
-    id: 'slide-03',
-    eyebrow: 'BREATHABLE ORGANIC COTTON PERCALE',
-    headline: 'Woven cool for restful nights.',
-    primaryCtaText: 'DISCOVER OUR BED LINEN',
-    secondaryCtaText: 'EXPLORE THE DETAILS',
-    primaryAction: 'discover-linen',
-    secondaryAction: 'explore-details',
-    image: '/assets/sheetsociety-catalog/quilt-covers/corduroy-quilt-cover-hunter-green-01.jpg',
-    alt: 'Loomhouse Darcy Corduroy quilt cover in Hunter Green styled in natural light',
-    objectPosition: 'center 38%',
-  },
-  {
-    id: 'slide-04',
-    eyebrow: '55CM DEEP POCKETS & CONCEALED ZIPS',
-    headline: 'Tailored to stay cleanly in place.',
-    primaryCtaText: 'SHOP ALL BEDDING',
-    secondaryCtaText: 'VIEW THE DETAILS',
-    primaryAction: 'shop-bedroom',
-    secondaryAction: 'view-all',
-    image: '/assets/sheetsociety-catalog/bed-sheets/linen-bedding-warm-white-01.jpg',
-    alt: 'Loomhouse French flax linen bedding in Warm White and Cloud',
-    objectPosition: 'center 40%',
+    layout: 'fullbleed',
   },
 ];
 
@@ -295,20 +340,39 @@ export const Hero: React.FC<HeroProps> = ({
               }`}
               aria-hidden={!isCurrent}
             >
-              <img
-                src={slide.image}
-                alt={slide.alt}
-                className={`w-full h-full object-cover transition-transform duration-[6000ms] ease-loom-out ${
-                  isCurrent && !prefersReducedMotion ? 'scale-105' : 'scale-100'
-                }`}
-                style={{ objectPosition: slide.objectPosition || 'center center' }}
-                loading={idx === 0 ? 'eager' : 'lazy'}
-              />
+              {slide.layout === 'split' ? (
+                <div className="w-full h-full grid grid-cols-1 lg:grid-cols-12 bg-[#2C1F16]">
+                  <div className="hidden lg:block lg:col-span-5 bg-[#2C1F16]" />
+                  <div className={`lg:col-span-7 h-full flex items-center justify-center pt-24 pb-44 lg:py-24 px-6 sm:px-12 lg:px-16 ${slide.splitBg || 'bg-[#EBDEC7]'}`}>
+                    <img
+                      src={slide.image}
+                      alt={slide.alt}
+                      className="w-full max-w-2xl max-h-full object-contain shadow-elevated rounded-xs"
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                    />
+                  </div>
+                  {/* Mobile & Top Header Contrast Scrims */}
+                  <div className="lg:hidden absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#2C1F16] via-[#2C1F16]/85 to-transparent pointer-events-none" />
+                  <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#2C1F16]/75 via-[#2C1F16]/30 to-transparent pointer-events-none" />
+                </div>
+              ) : (
+                <>
+                  <img
+                    src={slide.image}
+                    alt={slide.alt}
+                    className={`w-full h-full object-cover transition-transform duration-[6000ms] ease-loom-out ${
+                      isCurrent && !prefersReducedMotion ? 'scale-105' : 'scale-100'
+                    }`}
+                    style={{ objectPosition: slide.objectPosition || 'center center' }}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                  />
 
-              {/* Contrast Overlays for Consistent High-Legibility Typography */}
-              <div className="absolute inset-0 bg-[#2C1F16]/20 pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#2C1F16]/75 via-[#2C1F16]/30 to-transparent pointer-events-none" />
-              <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#2C1F16]/65 via-[#2C1F16]/25 to-transparent pointer-events-none" />
+                  {/* Contrast Overlays for Consistent High-Legibility Typography */}
+                  <div className="absolute inset-0 bg-[#2C1F16]/20 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2C1F16]/75 via-[#2C1F16]/30 to-transparent pointer-events-none" />
+                  <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#2C1F16]/65 via-[#2C1F16]/25 to-transparent pointer-events-none" />
+                </>
+              )}
             </div>
           );
         })}
@@ -355,38 +419,6 @@ export const Hero: React.FC<HeroProps> = ({
             </button>
           </div>
         </div>
-      </div>
-
-      {/* Visible Loomhouse Brand Craft Strip on Desktop Hero */}
-      <div className="hidden lg:flex items-center gap-3 absolute bottom-28 right-[4.8vw] z-30 pointer-events-auto">
-        {[
-          {
-            src: '/assets/brand/panels/01-leaf-shadow-lockup.jpg',
-            alt: 'Loomhouse sunlit paper lockup',
-            widthClass: 'w-36',
-          },
-          {
-            src: '/assets/brand/panels/09-side-seam-tag.jpg',
-            alt: 'Loomhouse side-seam woven label',
-            widthClass: 'w-24',
-          },
-          {
-            src: '/assets/brand/panels/07-gift-boxes.jpg',
-            alt: 'Loomhouse signature gift boxes',
-            widthClass: 'w-28',
-          },
-        ].map((panel) => (
-          <div
-            key={panel.src}
-            className={`${panel.widthClass} h-[72px] overflow-hidden rounded-xs border border-[#EBDEC7]/50 bg-[#2C1F16]/60 shadow-elevated`}
-          >
-            <img
-              src={panel.src}
-              alt={panel.alt}
-              className="w-full h-full object-cover image-reveal"
-            />
-          </div>
-        ))}
       </div>
 
       {/* Progress Indicators (Automated 6-second fill, pause on hover/focus, no slide numbering or arrow buttons) */}
