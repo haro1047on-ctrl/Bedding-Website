@@ -358,24 +358,27 @@ export const Hero: React.FC<HeroProps> = ({
       </div>
 
       {/* Visible Loomhouse Brand Craft Strip on Desktop Hero */}
-      <div className="hidden lg:flex items-center gap-3 absolute bottom-20 right-[4.8vw] z-30 pointer-events-auto">
+      <div className="hidden lg:flex items-center gap-3 absolute bottom-28 right-[4.8vw] z-30 pointer-events-auto">
         {[
           {
             src: '/assets/brand/panels/01-leaf-shadow-lockup.jpg',
             alt: 'Loomhouse sunlit paper lockup',
+            widthClass: 'w-36',
           },
           {
             src: '/assets/brand/panels/09-side-seam-tag.jpg',
             alt: 'Loomhouse side-seam woven label',
+            widthClass: 'w-24',
           },
           {
             src: '/assets/brand/panels/07-gift-boxes.jpg',
             alt: 'Loomhouse signature gift boxes',
+            widthClass: 'w-28',
           },
         ].map((panel) => (
           <div
             key={panel.src}
-            className="w-28 h-20 overflow-hidden rounded-xs border border-[#EBDEC7]/45 bg-[#2C1F16]/60 shadow-elevated"
+            className={`${panel.widthClass} h-[72px] overflow-hidden rounded-xs border border-[#EBDEC7]/50 bg-[#2C1F16]/60 shadow-elevated`}
           >
             <img
               src={panel.src}
