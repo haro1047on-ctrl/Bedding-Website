@@ -374,10 +374,20 @@ export const Header: React.FC<HeaderProps> = ({
 
               {infoMenuOpen && (
                 <div 
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-52 bg-chalk border border-sand-border rounded-xs shadow-elevated p-3 space-y-2 origin-top animate-fadeIn z-50 text-left"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-56 bg-chalk border border-sand-border rounded-xs shadow-elevated p-3 space-y-2 origin-top animate-fadeIn z-50 text-left"
                   onMouseEnter={() => setInfoMenuOpen(true)}
                   onMouseLeave={() => setInfoMenuOpen(false)}
                 >
+                  <div className="overflow-hidden rounded-xs border border-sand-border bg-porcelain">
+                    <img
+                      src="/assets/brand/panels/06-embossed-cardstock.jpg"
+                      alt="Loomhouse blind-debossed brand cardstock"
+                      className="w-full h-14 object-cover"
+                    />
+                  </div>
+                  <span className="block text-[9px] uppercase tracking-[0.2em] text-umber/65 font-grotesque font-semibold px-1">
+                    Loomhouse Craft & Care
+                  </span>
                   <button
                     type="button"
                     onClick={() => {
@@ -438,7 +448,7 @@ export const Header: React.FC<HeaderProps> = ({
             onMouseEnter={handleShopMouseEnter}
             onMouseLeave={handleShopMouseLeave}
           >
-            <div className="max-w-[1440px] mx-auto px-6 sm:px-10 py-8">
+            <div className="max-w-[1440px] mx-auto px-6 sm:px-10 py-5">
               
               {/* 5-Column Clean Layout */}
               <div className="grid grid-cols-5 gap-8 xl:gap-10">
@@ -594,7 +604,7 @@ export const Header: React.FC<HeaderProps> = ({
                     <img
                       src="/assets/sheetsociety-catalog/quilt-covers/corduroy-quilt-cover-russet-01.jpg"
                       alt="Darcy Corduroy Quilt Cover in Russet"
-                      className="w-full h-32 object-cover hover:scale-105 transition-transform duration-500"
+                      className="w-full h-32 object-cover hover:scale-[1.025] transition-transform duration-500 ease-[var(--ease-out)]"
                       loading="lazy"
                     />
                   </div>
@@ -622,6 +632,58 @@ export const Header: React.FC<HeaderProps> = ({
                   </div>
                 </div>
 
+              </div>
+
+              {/* Brand Craft & Packaging Strip */}
+              <div className="mt-4 pt-3.5 border-t border-sand-border/80">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-grotesque uppercase tracking-[0.2em] text-umber/70 font-semibold">
+                    Brand Craft &amp; Packaging
+                  </span>
+                  <span className="text-[10px] font-grotesque uppercase tracking-[0.18em] text-umber/55">
+                    Textiles · Home · Living
+                  </span>
+                </div>
+                <div className="flex items-stretch gap-3">
+                  {[
+                    {
+                      src: '/assets/brand/panels/02-woven-label-linen.jpg',
+                      alt: 'Loomhouse woven textile label on oatmeal linen',
+                      title: 'Woven Textile Label',
+                    },
+                    {
+                      src: '/assets/brand/panels/05-twill-ribbon.jpg',
+                      alt: 'Loomhouse printed cotton twill ribbon',
+                      title: 'Twill Cotton Ribbon',
+                    },
+                    {
+                      src: '/assets/brand/panels/03-hangtag-cord.jpg',
+                      alt: 'Loomhouse debossed cardstock hangtag with cord',
+                      title: 'Debossed Hangtag',
+                    },
+                    {
+                      src: '/assets/brand/panels/07-gift-boxes.jpg',
+                      alt: 'Loomhouse signature beige and espresso gift boxes',
+                      title: 'Signature Gift Box',
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.title}
+                      className="group flex-1 flex items-center space-x-2.5 p-1.5 bg-porcelain border border-sand-border hover:border-umber/45 transition-colors rounded-xs"
+                    >
+                      <div className="w-14 h-10 shrink-0 overflow-hidden rounded-xs border border-sand-border/70 bg-sand-bg">
+                        <img
+                          src={item.src}
+                          alt={item.alt}
+                          className="w-full h-full object-cover group-hover:scale-[1.025] transition-transform duration-500 ease-[var(--ease-out)]"
+                        />
+                      </div>
+                      <span className="text-[11px] font-grotesque uppercase tracking-[0.12em] text-umber font-medium leading-snug">
+                        {item.title}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
             </div>
@@ -845,9 +907,18 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Mobile Drawer Footer */}
-            <div className="pt-6 border-t border-sand-border text-xs text-umber/75 space-y-1 font-sans">
-              <p className="font-semibold text-umber">PKR (Rs.) · Complimentary express delivery over Rs. 15,000</p>
-              <p>Textiles · Home · Living — Pure Natural Fibres</p>
+            <div className="pt-6 border-t border-sand-border text-xs text-umber/75 space-y-3 font-sans">
+              <div className="overflow-hidden rounded-xs border border-sand-border bg-[#2C1F16]">
+                <img
+                  src="/assets/brand/panels/04-espresso-monogram.png"
+                  alt="Loomhouse interwoven monogram in warm sand on espresso ground"
+                  className="w-full h-16 object-contain"
+                />
+              </div>
+              <div className="space-y-1">
+                <p className="font-semibold text-umber">PKR (Rs.) · Complimentary express delivery over Rs. 15,000</p>
+                <p>Textiles · Home · Living — Pure Natural Fibres</p>
+              </div>
             </div>
           </div>
         </div>

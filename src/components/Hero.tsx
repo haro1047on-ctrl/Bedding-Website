@@ -51,6 +51,18 @@ const HERO_SLIDES: SlideData[] = [
     alt: 'Loomhouse French flax linen bedding in Warm White and Cloud',
     objectPosition: 'center 40%',
   },
+  {
+    id: 'slide-04',
+    eyebrow: 'TEXTILES · HOME · LIVING',
+    headline: 'Pure woven linen for quiet spaces.',
+    primaryCtaText: 'SHOP BEDDING',
+    secondaryCtaText: 'EXPLORE THE COLLECTION',
+    primaryAction: 'shop-bedding',
+    secondaryAction: 'explore-collection',
+    image: '/assets/brand/panels/08-sunlit-linen-pillows.jpg',
+    alt: 'Loomhouse sunlit oatmeal linen pillows styled on natural bedding',
+    objectPosition: 'center center',
+  },
 ];
 
 const SLIDE_DURATION = 6000;
