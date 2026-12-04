@@ -10,6 +10,8 @@ interface SlideData {
   primaryAction: 'shop-bedding' | 'discover-linen' | 'shop-bedroom';
   secondaryAction: 'explore-collection' | 'explore-details' | 'view-all';
   image: string;
+  video?: string;
+  mobileVideo?: string;
   alt: string;
   objectPosition?: string;
   motionClass?: string;
@@ -289,15 +291,33 @@ export const Hero: React.FC<HeroProps> = ({
               }`}
               aria-hidden={!isCurrent}
             >
-              <img
-                src={slide.image}
-                alt={slide.alt}
-                className={`w-full h-full object-cover transition-transform duration-[6000ms] ease-loom-out ${
-                  isCurrent && !prefersReducedMotion ? (slide.motionClass || 'scale-105') : 'scale-100 translate-x-0 translate-y-0'
-                }`}
-                style={{ objectPosition: slide.objectPosition || 'center center' }}
-                loading={idx === 0 ? 'eager' : 'lazy'}
-              />
+              {slide.video && !prefersReducedMotion ? (
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  poster={slide.image}
+                  className="w-full h-full object-cover"
+                  aria-label={slide.alt}
+                >
+                  {slide.mobileVideo && (
+                    <source src={slide.mobileVideo} media="(max-width: 767px)" type="video/mp4" />
+                  )}
+                  <source src={slide.video} type="video/mp4" />
+                </video>
+              ) : (
+                <img
+                  src={slide.image}
+                  alt={slide.alt}
+                  className={`w-full h-full object-cover transition-transform duration-[6000ms] ease-loom-out ${
+                    isCurrent && !prefersReducedMotion ? (slide.motionClass || 'scale-105') : 'scale-100 translate-x-0 translate-y-0'
+                  }`}
+                  style={{ objectPosition: slide.objectPosition || 'center center' }}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                />
+              )}
 
               {/* Contrast Overlays for Consistent High-Legibility Typography */}
               <div className="absolute inset-0 bg-[#2C1F16]/20 pointer-events-none" />
@@ -308,32 +328,29 @@ export const Hero: React.FC<HeroProps> = ({
         })}
       </div>
 
-      {/* Campaign Copy & CTAs */}
-      <div className="absolute bottom-16 sm:bottom-20 lg:bottom-20 left-4 sm:left-8 lg:left-[4.8vw] right-4 sm:right-auto z-30 max-w-xl lg:max-w-2xl pointer-events-auto">
+      {/* Centered Campaign Copy & CTAs (Sheet Society–inspired centered focal balance) */}
+      <div className="absolute inset-0 z-30 flex flex-col items-center justify-center px-4 sm:px-8 pt-16 text-center pointer-events-none">
         <div
           key={currentSlide.id}
-          className="animate-fadeIn"
+          className="max-w-3xl mx-auto animate-fadeIn pointer-events-auto"
         >
-          {/* Eyebrow Line */}
-          <div className="inline-flex items-center space-x-2.5 mb-2 sm:mb-3.5">
-            <span className="w-1.5 h-1.5 rounded-[1px] bg-[#EBDEC7] flex-shrink-0" />
-            <span className="font-grotesque text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-white/95 font-medium">
-              {currentSlide.eyebrow}
-            </span>
-          </div>
-
           {/* Main Campaign Headline */}
-          <h1 className="font-awesome text-[1.95rem] sm:text-5xl lg:text-[3.8rem] text-white font-normal leading-[1.1] tracking-normal text-balance mb-4 sm:mb-8 drop-shadow-md">
+          <h1 className="font-awesome text-[2.35rem] sm:text-6xl lg:text-[4.5rem] text-white font-normal leading-[1.06] tracking-[-0.015em] text-balance mb-3 sm:mb-4 drop-shadow-md">
             {currentSlide.headline}
           </h1>
 
+          {/* Concise Subline */}
+          <p className="font-serif text-base sm:text-xl text-[#EBDEC7] font-normal tracking-wide mb-6 sm:mb-8 drop-shadow-sm">
+            {currentSlide.eyebrow}
+          </p>
+
           {/* Two Refined Shopping CTAs */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-2.5 sm:space-y-0 sm:space-x-4 pt-1">
+          <div className="flex flex-col sm:flex-row items-center justify-center space-y-2.5 sm:space-y-0 sm:space-x-4 pt-1">
             {/* Primary CTA */}
             <button
               type="button"
               onClick={() => handlePrimaryClick(currentSlide.primaryAction)}
-              className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#EBDEC7] text-[#2C1F16] hover:bg-white text-xs font-grotesque uppercase tracking-[0.2em] font-semibold press-scale flex items-center justify-center space-x-2 shadow-md group text-center rounded-xs"
+              className="w-full sm:w-auto px-7 sm:px-9 py-3.5 sm:py-4 bg-[#EBDEC7] text-[#2C1F16] hover:bg-white text-xs font-grotesque uppercase tracking-[0.2em] font-semibold press-scale flex items-center justify-center space-x-2 shadow-md group text-center rounded-xs"
             >
               <span>{currentSlide.primaryCtaText}</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#2C1F16] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 transition-transform duration-150 ease-loom-out" />
@@ -343,7 +360,7 @@ export const Hero: React.FC<HeroProps> = ({
             <button
               type="button"
               onClick={() => handleSecondaryClick(currentSlide.secondaryAction)}
-              className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#2C1F16]/45 backdrop-blur-sm border border-[#EBDEC7]/75 text-white hover:bg-[#2C1F16]/70 hover:border-white text-xs font-grotesque uppercase tracking-[0.2em] font-medium press-scale flex items-center justify-center space-x-2 text-center rounded-xs"
+              className="w-full sm:w-auto px-7 sm:px-9 py-3.5 sm:py-4 bg-[#2C1F16]/45 backdrop-blur-sm border border-[#EBDEC7]/80 text-white hover:bg-[#2C1F16]/75 hover:border-white text-xs font-grotesque uppercase tracking-[0.2em] font-medium press-scale flex items-center justify-center space-x-2 text-center rounded-xs"
             >
               <span>{currentSlide.secondaryCtaText}</span>
             </button>
@@ -351,9 +368,9 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
       </div>
 
-      {/* Progress Indicators (Automated 6-second fill, pause on hover/focus, no slide numbering or arrow buttons) */}
+      {/* Progress Indicators (Centered at bottom) */}
       <div 
-        className="absolute bottom-5 sm:bottom-20 lg:bottom-20 right-4 sm:right-8 lg:right-[4.8vw] z-30 flex items-center space-x-2 pointer-events-auto"
+        className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-30 flex items-center space-x-2 pointer-events-auto"
         aria-label="Hero slide indicators"
       >
         {HERO_SLIDES.map((_, idx) => {

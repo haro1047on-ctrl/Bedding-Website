@@ -202,11 +202,11 @@ export const Header: React.FC<HeaderProps> = ({
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-3 pb-3 sm:pb-3.5">
           
-          {/* Top Row: Mobile Menu | Centered Brand Wordmark | Right Utility Actions */}
-          <div className="relative flex items-center justify-between">
+          {/* Single-Row Transparent Header: Left Nav / Mobile Menu | Centered Wordmark | Right Search & Bag */}
+          <div className="relative flex items-center justify-between gap-4">
             
-            {/* Left: Mobile Hamburger Button & Desktop Placemark */}
-            <div className="flex items-center w-14 lg:w-48">
+            {/* Left: Mobile Hamburger Button (mobile) & Desktop Single-Row Nav */}
+            <div className="flex items-center w-14 lg:w-auto lg:grow lg:basis-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
@@ -217,15 +217,158 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <Menu className="w-5 h-5 stroke-[1.5]" />
               </button>
-              <span className={`hidden lg:inline text-[11px] font-grotesque tracking-[0.2em] uppercase transition-colors ${
-                isTransparent ? 'text-chalk/90 drop-shadow-sm' : 'text-umber/75'
-              }`}>
-                Natural Fibre Bedding
-              </span>
+
+              <div className="hidden lg:flex items-center gap-4 xl:gap-5 text-[10px] xl:text-[11px] font-grotesque tracking-[0.15em] xl:tracking-[0.2em] uppercase font-medium whitespace-nowrap">
+                {/* BEDDING / SHOP with Full Multi-Column Mega-Menu */}
+                <div 
+                  className="relative"
+                  onMouseEnter={handleShopMouseEnter}
+                  onMouseLeave={handleShopMouseLeave}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setShopMenuOpen(prev => !prev)}
+                    onFocus={handleShopMouseEnter}
+                    aria-expanded={shopMenuOpen}
+                    aria-haspopup="true"
+                    className={`py-1 inline-flex items-center space-x-1 transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
+                      isTransparent ? 'text-chalk/90 hover:text-white' : 'text-umber/90 hover:text-olive-ink'
+                    } ${shopMenuOpen ? 'text-olive-ink font-semibold' : ''}`}
+                  >
+                    <span>Bedding</span>
+                    <ChevronDown className={`w-3 h-3 stroke-[1.5] transition-transform duration-200 ease-loom-out ${shopMenuOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {/* Hover bridge helper element (avoids dead pointer zone between button and panel) */}
+                  <div className="absolute top-full left-0 w-full h-3 pointer-events-auto" />
+                </div>
+
+                {/* BED STUDIO */}
+                <button
+                  type="button"
+                  data-testid="header-bed-studio-link"
+                  onClick={() => {
+                    setShopMenuOpen(false);
+                    setInfoMenuOpen(false);
+                    onOpenBuildBed?.();
+                  }}
+                  className={`py-1 inline-flex items-center transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
+                    activeView === 'builder'
+                      ? 'text-olive-ink font-semibold'
+                      : isTransparent
+                      ? 'text-chalk/90 hover:text-white'
+                      : 'text-umber/90 hover:text-olive-ink'
+                  }`}
+                >
+                  <span>Bed Studio</span>
+                </button>
+
+                {/* FABRICS */}
+                <button
+                  type="button"
+                  onClick={onOpenMaterialGuide}
+                  className={`py-1 transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
+                    isTransparent ? 'text-chalk/90 hover:text-white' : 'text-umber/90 hover:text-olive-ink'
+                  }`}
+                >
+                  Fabrics
+                </button>
+
+                {/* STORY */}
+                <button
+                  type="button"
+                  onClick={() => handleScrollToSection('atelier-manifesto')}
+                  className={`py-1 transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
+                    isTransparent ? 'text-chalk/90 hover:text-white' : 'text-umber/90 hover:text-olive-ink'
+                  }`}
+                >
+                  Story
+                </button>
+
+                {/* CARE & SIZING (INFO DROPDOWN) */}
+                <div
+                  className="relative"
+                  onMouseEnter={() => setInfoMenuOpen(true)}
+                  onMouseLeave={() => setInfoMenuOpen(false)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setInfoMenuOpen(prev => !prev)}
+                    aria-expanded={infoMenuOpen}
+                    aria-haspopup="true"
+                    className={`py-1 inline-flex items-center space-x-1 transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
+                      isTransparent ? 'text-chalk/90 hover:text-white' : 'text-umber/90 hover:text-olive-ink'
+                    }`}
+                  >
+                    <span>Care &amp; Sizing</span>
+                    <ChevronDown className={`w-3 h-3 stroke-[1.5] transition-transform duration-200 ease-loom-out ${infoMenuOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {infoMenuOpen && (
+                    <div 
+                      className="absolute top-full left-0 mt-1 w-56 bg-chalk border border-sand-border rounded-xs shadow-elevated p-3 space-y-2 origin-top animate-dropdownEnter z-50 text-left"
+                      onMouseEnter={() => setInfoMenuOpen(true)}
+                      onMouseLeave={() => setInfoMenuOpen(false)}
+                    >
+                      <div className="overflow-hidden rounded-xs border border-sand-border bg-porcelain">
+                        <img
+                          src="/assets/brand/panels/06-embossed-cardstock.jpg"
+                          alt="Loomhouse blind-debossed brand cardstock"
+                          className="w-full h-14 object-cover"
+                        />
+                      </div>
+                      <span className="block text-[9px] uppercase tracking-[0.2em] text-umber/65 font-grotesque font-semibold px-1">
+                        Loomhouse Craft & Care
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onOpenMaterialGuide();
+                          setInfoMenuOpen(false);
+                        }}
+                        className="w-full text-left text-xs font-sans text-umber hover:text-olive-ink py-1.5 px-2 hover:bg-porcelain rounded-xs block transition-colors"
+                      >
+                        Our Materials &amp; Weaves
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onOpenSizeGuide();
+                          setInfoMenuOpen(false);
+                        }}
+                        className="w-full text-left text-xs font-sans text-umber hover:text-olive-ink py-1.5 px-2 hover:bg-porcelain rounded-xs block transition-colors"
+                      >
+                        Mattress &amp; Bed Sizing Guide
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          handleScrollToSection('bedroom-inspiration-section');
+                          setInfoMenuOpen(false);
+                        }}
+                        className="w-full text-left text-xs font-sans text-umber hover:text-olive-ink py-1.5 px-2 hover:bg-porcelain rounded-xs block transition-colors"
+                      >
+                        Curated Bedroom Looks
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* JOURNAL */}
+                <button
+                  type="button"
+                  onClick={() => handleScrollToSection('atelier-journal')}
+                  className={`py-1 transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
+                    isTransparent ? 'text-chalk/90 hover:text-white' : 'text-umber/90 hover:text-olive-ink'
+                  }`}
+                >
+                  Journal
+                </button>
+              </div>
             </div>
 
             {/* Centered Brand Wordmark: Loomhouse */}
-            <div className="flex-1 text-center flex justify-center items-center">
+            <div className="flex-1 lg:flex-none text-center flex justify-center items-center">
               <button
                 type="button"
                 data-testid="header-logo-button"
@@ -243,7 +386,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Right: Search & Shopping Bag */}
-            <div className="flex items-center justify-end space-x-2 sm:space-x-5 w-14 lg:w-48">
+            <div className="flex items-center justify-end space-x-2 sm:space-x-5 w-14 lg:w-auto lg:grow lg:basis-0">
               <button
                 type="button"
                 onClick={onOpenSearch}
@@ -275,161 +418,6 @@ export const Header: React.FC<HeaderProps> = ({
                 )}
               </button>
             </div>
-
-          </div>
-
-          {/* 
-            Desktop Secondary Tier:
-            Centered main navigation links beneath the wordmark:
-            BEDDING · FABRICS · STORY · CARE & SIZING · JOURNAL
-          */}
-          <div className="hidden lg:flex items-center justify-center space-x-9 pt-2.5 text-[11px] font-grotesque tracking-[0.22em] uppercase font-medium">
-            
-            {/* BEDDING / SHOP with Full Multi-Column Mega-Menu */}
-            <div 
-              className="relative"
-              onMouseEnter={handleShopMouseEnter}
-              onMouseLeave={handleShopMouseLeave}
-            >
-              <button
-                type="button"
-                onClick={() => setShopMenuOpen(prev => !prev)}
-                onFocus={handleShopMouseEnter}
-                aria-expanded={shopMenuOpen}
-                aria-haspopup="true"
-                className={`py-1 inline-flex items-center space-x-1.5 transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
-                  isTransparent ? 'text-chalk/90 hover:text-white' : 'text-umber/90 hover:text-olive-ink'
-                } ${shopMenuOpen ? 'text-olive-ink font-semibold' : ''}`}
-              >
-                <span>Bedding</span>
-                <ChevronDown className={`w-3 h-3 stroke-[1.5] transition-transform duration-200 ${shopMenuOpen ? 'rotate-180' : ''}`} />
-              </button>
-
-              {/* Hover bridge helper element (avoids dead pointer zone between button and panel) */}
-              <div className="absolute top-full left-0 w-full h-3 pointer-events-auto" />
-            </div>
-
-            {/* BED STUDIO */}
-            <button
-              type="button"
-              data-testid="header-bed-studio-link"
-              onClick={() => {
-                setShopMenuOpen(false);
-                setInfoMenuOpen(false);
-                onOpenBuildBed?.();
-              }}
-              className={`py-1 inline-flex items-center space-x-1 transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
-                activeView === 'builder'
-                  ? 'text-olive-ink font-semibold'
-                  : isTransparent
-                  ? 'text-chalk/90 hover:text-white'
-                  : 'text-umber/90 hover:text-olive-ink'
-              }`}
-            >
-              <span>Bed Studio</span>
-            </button>
-
-            {/* FABRICS */}
-            <button
-              type="button"
-              onClick={onOpenMaterialGuide}
-              className={`py-1 transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
-                isTransparent ? 'text-chalk/90 hover:text-white' : 'text-umber/90 hover:text-olive-ink'
-              }`}
-            >
-              Fabrics
-            </button>
-
-            {/* STORY */}
-            <button
-              type="button"
-              onClick={() => handleScrollToSection('atelier-manifesto')}
-              className={`py-1 transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
-                isTransparent ? 'text-chalk/90 hover:text-white' : 'text-umber/90 hover:text-olive-ink'
-              }`}
-            >
-              Story
-            </button>
-
-            {/* CARE & SIZING (INFO DROPDOWN) */}
-            <div
-              className="relative"
-              onMouseEnter={() => setInfoMenuOpen(true)}
-              onMouseLeave={() => setInfoMenuOpen(false)}
-            >
-              <button
-                type="button"
-                onClick={() => setInfoMenuOpen(prev => !prev)}
-                aria-expanded={infoMenuOpen}
-                aria-haspopup="true"
-                className={`py-1 inline-flex items-center space-x-1.5 transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
-                  isTransparent ? 'text-chalk/90 hover:text-white' : 'text-umber/90 hover:text-olive-ink'
-                }`}
-              >
-                <span>Care &amp; Sizing</span>
-                <ChevronDown className={`w-3 h-3 stroke-[1.5] transition-transform duration-200 ${infoMenuOpen ? 'rotate-180' : ''}`} />
-              </button>
-
-              {infoMenuOpen && (
-                <div 
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-56 bg-chalk border border-sand-border rounded-xs shadow-elevated p-3 space-y-2 origin-top animate-dropdownEnter z-50 text-left"
-                  onMouseEnter={() => setInfoMenuOpen(true)}
-                  onMouseLeave={() => setInfoMenuOpen(false)}
-                >
-                  <div className="overflow-hidden rounded-xs border border-sand-border bg-porcelain">
-                    <img
-                      src="/assets/brand/panels/06-embossed-cardstock.jpg"
-                      alt="Loomhouse blind-debossed brand cardstock"
-                      className="w-full h-14 object-cover"
-                    />
-                  </div>
-                  <span className="block text-[9px] uppercase tracking-[0.2em] text-umber/65 font-grotesque font-semibold px-1">
-                    Loomhouse Craft & Care
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onOpenMaterialGuide();
-                      setInfoMenuOpen(false);
-                    }}
-                    className="w-full text-left text-xs font-sans text-umber hover:text-olive-ink py-1.5 px-2 hover:bg-porcelain rounded-sm block transition-colors"
-                  >
-                    Our Materials &amp; Weaves
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onOpenSizeGuide();
-                      setInfoMenuOpen(false);
-                    }}
-                    className="w-full text-left text-xs font-sans text-umber hover:text-olive-ink py-1.5 px-2 hover:bg-porcelain rounded-sm block transition-colors"
-                  >
-                    Mattress &amp; Bed Sizing Guide
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      handleScrollToSection('bedroom-inspiration-section');
-                      setInfoMenuOpen(false);
-                    }}
-                    className="w-full text-left text-xs font-sans text-umber hover:text-olive-ink py-1.5 px-2 hover:bg-porcelain rounded-sm block transition-colors"
-                  >
-                    Curated Bedroom Looks
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* JOURNAL */}
-            <button
-              type="button"
-              onClick={() => handleScrollToSection('atelier-journal')}
-              className={`py-1 transition-colors focus-visible:ring-1 focus-visible:ring-umber ${
-                isTransparent ? 'text-chalk/90 hover:text-white' : 'text-umber/90 hover:text-olive-ink'
-              }`}
-            >
-              Journal
-            </button>
 
           </div>
 
