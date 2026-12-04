@@ -185,9 +185,7 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="hidden sm:inline">·</span>
             <span className="hidden sm:inline">Complimentary express delivery over Rs. 15,000</span>
           </div>
-          <span className="hidden md:inline font-semibold tracking-wider text-[#C8BAAF]">
-            PKR (Rs.)
-          </span>
+          <span className="hidden md:inline w-44" aria-hidden="true" />
         </div>
       </div>
 
