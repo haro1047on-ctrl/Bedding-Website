@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CartItem } from '../types';
 import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight, ShieldCheck, Check, ImageOff } from 'lucide-react';
 import { formatPKR, FREE_SHIPPING_THRESHOLD_PKR } from '../utils/format';
@@ -28,6 +28,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [promoApplied, setPromoApplied] = useState(false);
   const [promoError, setPromoError] = useState('');
   const { rendered, visible } = useAnimatedMount(isOpen, 180);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!rendered) return null;
 
@@ -68,6 +77,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       {/* Slide-over Panel */}
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Your Bedding Bag"
           className={`w-screen max-w-md bg-chalk border-l border-sand-border shadow-drawer flex flex-col justify-between transition-transform duration-[220ms] ease-loom-drawer ${
             visible ? 'translate-x-0' : 'translate-x-full'
           }`}
@@ -123,13 +135,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           <div className="flex-1 overflow-y-auto p-5 sm:p-6 divide-y divide-sand-border">
             {items.length === 0 ? (
               <div className="text-center py-16 space-y-4">
-                <div className="w-12 h-12 mx-auto rounded-full bg-porcelain flex items-center justify-center text-umber/40 border border-sand-border">
+                <div className="w-12 h-12 mx-auto rounded-xs bg-porcelain flex items-center justify-center text-umber/60 border border-sand-border">
                   <ShoppingBag className="w-6 h-6 stroke-[1.2]" />
                 </div>
                 <h4 className="font-serif text-xl text-umber font-normal">
                   Your bag is currently empty
                 </h4>
-                <p className="text-xs text-soft-graphite/70 font-sans max-w-xs mx-auto">
+                <p className="text-xs text-soft-graphite/75 font-sans max-w-xs mx-auto">
                   Discover our pure French flax duvets, crisp percale sheets, and tactile layered throws.
                 </p>
                 <button
@@ -138,7 +150,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     onClose();
                     onExplore();
                   }}
-                  className="mt-2 px-6 py-2.5 bg-umber text-porcelain text-xs font-sans uppercase tracking-widest font-medium hover:bg-soft-graphite transition-colors"
+                  className="mt-2 px-6 py-2.5 bg-umber text-porcelain text-xs font-sans uppercase tracking-widest font-medium hover:bg-soft-graphite rounded-xs press-scale"
                 >
                   Explore Bestsellers
                 </button>
@@ -151,12 +163,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <img
                       src={item.selectedColor.image}
                       alt={`${item.product.name} in ${item.selectedColor.name}`}
-                      className="w-20 h-24 object-cover bg-oat-stone/30 border border-sand-border flex-shrink-0"
+                      className="w-20 h-24 object-cover bg-oat-stone/30 border border-sand-border rounded-xs flex-shrink-0"
                     />
                   ) : (
-                    <div className="w-20 h-24 bg-porcelain border border-sand-border flex-shrink-0 flex flex-col items-center justify-center p-1 text-center">
-                      <ImageOff className="w-4 h-4 text-umber/30 mb-1" />
-                      <span className="text-[9px] text-umber/50 uppercase font-sans">
+                    <div className="w-20 h-24 bg-porcelain border border-sand-border rounded-xs flex-shrink-0 flex flex-col items-center justify-center p-1 text-center">
+                      <ImageOff className="w-4 h-4 text-umber/60 mb-1" />
+                      <span className="text-[9px] text-umber/75 uppercase font-sans">
                         {item.selectedColor.name}
                       </span>
                     </div>
@@ -243,20 +255,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value)}
                       placeholder="Privilege code (try LOOMHOUSE10)"
-                      className="w-full px-3 py-2 bg-chalk border border-sand-border text-xs text-soft-graphite uppercase placeholder:normal-case focus:outline-none focus:border-umber"
+                      className="w-full px-3 py-2 bg-chalk border border-sand-border rounded-xs text-xs text-soft-graphite uppercase placeholder:normal-case focus:border-umber focus-visible:outline-1 focus-visible:outline-umber"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="px-4 py-2 bg-umber text-porcelain text-xs font-sans uppercase tracking-wider hover:bg-soft-graphite transition-colors font-medium"
+                    className="px-4 py-2 bg-umber text-porcelain text-xs font-sans uppercase tracking-wider hover:bg-soft-graphite rounded-xs press-scale font-medium"
                   >
                     Apply
                   </button>
                 </form>
               ) : (
-                <div className="flex items-center justify-between text-xs text-olive-ink font-sans bg-olive-ink/10 p-2.5 border border-olive-ink/20">
+                <div className="flex items-center justify-between text-xs text-olive-ink font-sans bg-olive-ink/10 p-2.5 border border-olive-ink/20 rounded-xs">
                   <span>Privilege Code {promoCode.trim().toUpperCase() || 'LOOMHOUSE10'} Applied (10% Off)</span>
-                  <button onClick={() => { setPromoApplied(false); setPromoDiscount(0); }} className="text-umber/60 hover:text-umber text-[11px] underline">
+                  <button onClick={() => { setPromoApplied(false); setPromoDiscount(0); }} className="text-umber/75 hover:text-umber text-[11px] underline">
                     Remove
                   </button>
                 </div>
@@ -267,26 +279,26 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <div className="space-y-1.5 text-xs font-sans text-soft-graphite">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
-                  <span className="text-umber font-medium">{formatPKR(subtotal)}</span>
+                  <span className="text-umber font-medium tabular-nums">{formatPKR(subtotal)}</span>
                 </div>
 
                 {promoApplied && (
                   <div className="flex justify-between text-terracotta">
                     <span>Privilege Discount (10%)</span>
-                    <span>-{formatPKR(discountAmount)}</span>
+                    <span className="tabular-nums">-{formatPKR(discountAmount)}</span>
                   </div>
                 )}
 
                 <div className="flex justify-between">
                   <span>Shipping Across Pakistan</span>
-                  <span className="text-umber font-medium">
+                  <span className="text-umber font-medium tabular-nums">
                     {isFreeShipping ? 'Complimentary Express' : formatPKR(standardShippingFee)}
                   </span>
                 </div>
 
                 <div className="flex justify-between text-sm font-semibold text-umber pt-2.5 border-t border-sand-border">
                   <span>Estimated Total (PKR)</span>
-                  <span className="font-sans text-xl font-semibold text-umber tracking-tight">
+                  <span className="font-sans text-xl font-semibold text-umber tracking-tight tabular-nums">
                     {formatPKR(finalTotal)}
                   </span>
                 </div>
@@ -296,7 +308,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <button
                 type="button"
                 onClick={onCheckout}
-                className="w-full py-4 bg-umber text-porcelain hover:bg-soft-graphite text-xs font-sans uppercase tracking-widest font-semibold transition-colors flex items-center justify-center space-x-2 shadow-subtle"
+                className="w-full py-4 bg-umber text-porcelain hover:bg-soft-graphite text-xs font-sans uppercase tracking-widest font-semibold rounded-xs press-scale flex items-center justify-center space-x-2 shadow-subtle"
               >
                 <span>Proceed to Secure Checkout</span>
                 <ArrowRight className="w-3.5 h-3.5" />

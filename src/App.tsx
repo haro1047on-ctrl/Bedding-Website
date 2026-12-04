@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { PRODUCTS, JOURNAL_ARTICLES } from './data/mockData';
+import React, { useRef, useState } from 'react';
+import { PRODUCTS } from './data/mockData';
 import { Product, BeddingCategory, BedSize, ColorVariant, CartItem, JournalArticle } from './types';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -17,11 +17,18 @@ import { Footer } from './components/Footer';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer } from './components/CartDrawer';
 import { SearchModal } from './components/SearchModal';
-import { SizeGuideModal } from './components/SizeGuideModal';
-import { FabricCareModal } from './components/FabricCareModal';
-import { ArticleModal } from './components/ArticleModal';
 import { CatalogView } from './components/CatalogView';
 import { BedStudioView } from './components/BedStudio/BedStudioView';
+
+const SizeGuideModal = React.lazy(() =>
+  import('./components/SizeGuideModal').then((m) => ({ default: m.SizeGuideModal }))
+);
+const FabricCareModal = React.lazy(() =>
+  import('./components/FabricCareModal').then((m) => ({ default: m.FabricCareModal }))
+);
+const ArticleModal = React.lazy(() =>
+  import('./components/ArticleModal').then((m) => ({ default: m.ArticleModal }))
+);
 
 const isBuilderView = () => {
   if (typeof window === 'undefined') return false;
@@ -122,10 +129,16 @@ export function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  const toastTimerRef = useRef<number | null>(null);
+
   const showToast = (message: string) => {
     setToastMessage(message);
-    setTimeout(() => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
       setToastMessage(null);
+      toastTimerRef.current = null;
     }, 3200);
   };
 
@@ -414,25 +427,31 @@ export function App() {
         onSelectProduct={handleSelectProduct}
       />
 
-      {/* Size Guide Modal */}
-      <SizeGuideModal
-        isOpen={sizeGuideOpen}
-        onClose={() => setSizeGuideOpen(false)}
-      />
+      {/* Secondary Modals (lazy-loaded on demand) */}
+      <React.Suspense fallback={null}>
+        {sizeGuideOpen && (
+          <SizeGuideModal
+            isOpen={sizeGuideOpen}
+            onClose={() => setSizeGuideOpen(false)}
+          />
+        )}
 
-      {/* Fabric Care Modal */}
-      <FabricCareModal
-        isOpen={careGuideOpen}
-        onClose={() => setCareGuideOpen(false)}
-      />
+        {careGuideOpen && (
+          <FabricCareModal
+            isOpen={careGuideOpen}
+            onClose={() => setCareGuideOpen(false)}
+          />
+        )}
 
-      {/* Journal Article Modal */}
-      <ArticleModal
-        article={selectedArticle}
-        isOpen={!!selectedArticle}
-        onClose={() => setSelectedArticle(null)}
-        onExploreBedding={() => handleSelectCategory('all')}
-      />
+        {selectedArticle && (
+          <ArticleModal
+            article={selectedArticle}
+            isOpen={!!selectedArticle}
+            onClose={() => setSelectedArticle(null)}
+            onExploreBedding={() => handleSelectCategory('all')}
+          />
+        )}
+      </React.Suspense>
 
     </div>
   );

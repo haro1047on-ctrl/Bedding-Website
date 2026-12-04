@@ -159,14 +159,14 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header 
       ref={headerRef} 
-      className="fixed top-0 left-0 w-full z-40 transition-all duration-300 pointer-events-none"
+      className="fixed top-0 left-0 w-full z-40 pointer-events-none"
     >
       
       {/* 
         Announcement Strip: Loomhouse Ticker (#2C1F16 Deep Brown / #EBDEC7 Warm Beige)
       */}
       <div 
-        className="w-full py-2 px-3 sm:px-6 text-center transition-colors duration-300 pointer-events-auto bg-[#2C1F16] text-[#EBDEC7] border-b border-[#C8BAAF]/25 font-grotesque text-xs font-medium"
+        className="w-full py-2 px-3 sm:px-6 text-center pointer-events-auto bg-[#2C1F16] text-[#EBDEC7] border-b border-[#C8BAAF]/25 font-grotesque text-xs font-medium"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center justify-between text-[10px] sm:text-xs">
           <span className="hidden md:inline font-semibold tracking-[0.2em] uppercase text-[#C8BAAF]">
@@ -196,7 +196,7 @@ export const Header: React.FC<HeaderProps> = ({
         Transparent over hero image, transitions to solid porcelain on scroll or mega-menu open.
       */}
       <nav
-        className={`w-full transition-all duration-300 pointer-events-auto ${
+        className={`w-full transition-[background-color,color,border-color] duration-200 ease-loom-out pointer-events-auto ${
           isTransparent
             ? 'bg-transparent text-chalk border-b border-white/10'
             : 'bg-[#EBDEC7]/95 backdrop-blur-md text-umber border-b border-sand-border shadow-subtle'
@@ -390,7 +390,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               {infoMenuOpen && (
                 <div 
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-56 bg-chalk border border-sand-border rounded-xs shadow-elevated p-3 space-y-2 origin-top animate-fadeIn z-50 text-left"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-56 bg-chalk border border-sand-border rounded-xs shadow-elevated p-3 space-y-2 origin-top animate-dropdownEnter z-50 text-left"
                   onMouseEnter={() => setInfoMenuOpen(true)}
                   onMouseLeave={() => setInfoMenuOpen(false)}
                 >
@@ -460,7 +460,7 @@ export const Header: React.FC<HeaderProps> = ({
         {shopMenuOpen && (
           <div 
             id="desktop-mega-menu-panel"
-            className="w-full bg-[#EBDEC7]/95 backdrop-blur-md border-b border-sand-border shadow-elevated transition-all animate-fadeIn z-50 text-left pointer-events-auto"
+            className="w-full bg-[#EBDEC7]/95 backdrop-blur-md border-b border-sand-border shadow-elevated origin-top animate-dropdownEnter z-50 text-left pointer-events-auto"
             onMouseEnter={handleShopMouseEnter}
             onMouseLeave={handleShopMouseLeave}
           >

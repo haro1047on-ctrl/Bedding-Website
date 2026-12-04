@@ -1,7 +1,7 @@
 {
   "suiteName": "MORFE Phase 6.1.1 Bed Studio Compliance & Verification Battery",
-  "timestamp": "2026-12-04T09:42:55.090Z",
-  "testedCommitSha": "5a96adb22c0a586023056de7d21f928be7dafe0d",
+  "timestamp": "2026-12-04T09:53:20.002Z",
+  "testedCommitSha": "5d6d9627ece9d62c371864cff143b9685e4ba8b8",
   "totalTests": 51,
   "passedTests": 51,
   "failedTests": 0,

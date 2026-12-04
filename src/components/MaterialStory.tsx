@@ -19,13 +19,10 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
         
         {/* Header */}
         <div className="max-w-2xl mb-12">
-          <div className="inline-flex items-center text-[11px] uppercase tracking-[0.2em] text-umber/70 font-grotesque font-semibold mb-1.5">
-            <span>Weaves &amp; Raw Fibres</span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-umber font-normal">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-umber font-normal tracking-[-0.015em]">
             Feel the difference in every layer.
           </h2>
-          <p className="text-xs sm:text-sm text-soft-graphite/75 font-sans mt-3 leading-relaxed">
+          <p className="text-xs sm:text-sm text-soft-graphite/75 font-grotesque mt-3 leading-relaxed">
             Pure flax linen and long-staple cotton woven without synthetic coatings, selected for airflow, weight, and long-term softness.
           </p>
         </div>
@@ -39,14 +36,14 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
                 key={spec.id}
                 type="button"
                 onClick={() => setActiveMaterialId(spec.id)}
-                className={`p-4 text-left border transition-all duration-200 ${
+                className={`p-4 text-left border rounded-xs press-scale transition-colors duration-150 ease-loom-out ${
                   isSelected
-                    ? 'bg-porcelain border-umber shadow-subtle'
-                    : 'bg-chalk border-sand-border hover:border-umber/30'
+                    ? 'bg-porcelain border-umber'
+                    : 'bg-chalk border-sand-border hover:border-umber/45'
                 }`}
               >
-                <span className={`text-[10px] uppercase tracking-widest font-sans block ${
-                  isSelected ? 'text-olive-ink font-medium' : 'text-umber/40'
+                <span className={`text-[10px] uppercase tracking-widest font-grotesque block ${
+                  isSelected ? 'text-olive-ink font-medium' : 'text-umber/60'
                 }`}>
                   {spec.weight}
                 </span>
@@ -62,7 +59,7 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
         <div
           key={activeMaterial.id}
           data-reveal={revealed ? 'visible' : ''}
-          className="bg-porcelain border border-sand-border rounded-xs p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-subtle animate-fadeIn"
+          className="bg-porcelain border border-sand-border rounded-xs p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fadeIn"
         >
           
           {/* Left: Macro Fabric Image (5 cols) */}
@@ -72,28 +69,25 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
               alt={`${activeMaterial.name} texture closeup`}
               className="w-full h-full object-cover image-reveal"
             />
-            <div className="absolute bottom-3 left-3 bg-chalk/95 backdrop-blur-sm px-3 py-1 text-[11px] font-sans text-umber border border-sand-border rounded-xs">
-              Origin: {activeMaterial.provenance}
-            </div>
           </div>
 
           {/* Right: Detailed Fabric Specs & Feel Analysis (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
             
             <div>
-              <div className="text-[11px] text-umber/75 font-grotesque uppercase tracking-[0.18em] font-semibold">
-                <span>{activeMaterial.provenance} · {activeMaterial.weave}</span>
-              </div>
-              <h3 className="font-serif text-2xl sm:text-3xl text-umber font-normal mt-1">
+              <h3 className="font-serif text-2xl sm:text-3xl text-umber font-normal">
                 {activeMaterial.name}
               </h3>
+              <p className="text-xs font-grotesque text-umber/75 mt-1">
+                {activeMaterial.provenance} — {activeMaterial.weave}
+              </p>
             </div>
 
             {/* Spec Matrix */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans border-t border-b border-sand-border py-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-grotesque border-t border-b border-sand-border py-4">
               <div className="space-y-1">
-                <span className="text-umber/50 uppercase tracking-wider text-[10px] block">
-                  Handfeel & Texture
+                <span className="text-umber/60 text-[11px] block">
+                  Handfeel &amp; Texture
                 </span>
                 <span className="font-medium text-umber text-sm">
                   {activeMaterial.feel}
@@ -101,7 +95,7 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
               </div>
 
               <div className="space-y-1">
-                <span className="text-umber/50 uppercase tracking-wider text-[10px] block">
+                <span className="text-umber/60 text-[11px] block">
                   Thermal Regulation
                 </span>
                 <span className="font-medium text-umber text-sm">
@@ -110,8 +104,8 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
               </div>
 
               <div className="space-y-1">
-                <span className="text-umber/50 uppercase tracking-wider text-[10px] block">
-                  Endurance & Longevity
+                <span className="text-umber/60 text-[11px] block">
+                  Endurance &amp; Longevity
                 </span>
                 <span className="font-medium text-umber text-sm">
                   {activeMaterial.durability}
@@ -119,7 +113,7 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
               </div>
 
               <div className="space-y-1">
-                <span className="text-umber/50 uppercase tracking-wider text-[10px] block">
+                <span className="text-umber/60 text-[11px] block">
                   Ideal Sleeper Profile
                 </span>
                 <span className="font-medium text-umber text-sm">
@@ -130,18 +124,18 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
 
             {/* Care Protocol Link */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-              <div className="flex items-center space-x-2 text-xs font-sans text-umber/80">
+              <div className="flex items-center space-x-2 text-xs font-grotesque text-umber/80">
                 <ShieldCheck className="w-4 h-4 text-olive-ink flex-shrink-0" />
-                <span>OEKO-TEX® Standard 100 Certified · Chemical Free</span>
+                <span>OEKO-TEX® Standard 100 certified, chemical-free</span>
               </div>
 
               <button
                 type="button"
                 onClick={onOpenCareGuide}
-                className="inline-flex items-center space-x-1.5 text-xs font-sans uppercase tracking-widest text-umber hover:opacity-75 font-semibold press-scale group"
+                className="inline-flex items-center space-x-1.5 text-xs font-grotesque text-umber border-b border-umber pb-0.5 hover:opacity-75 font-medium press-scale group self-start sm:self-auto"
               >
                 <span>Care &amp; Washing Guide</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 transition-transform duration-150 ease-loom-out" />
               </button>
             </div>
 

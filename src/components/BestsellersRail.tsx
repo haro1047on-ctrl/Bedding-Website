@@ -116,13 +116,10 @@ export const BestsellersRail: React.FC<BestsellersRailProps> = ({
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 pb-6 border-b border-sand-border">
           <div>
-            <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-umber/50 font-grotesque block mb-1">
-              Most Loved
-            </span>
-            <h2 className="font-awesome text-3xl sm:text-4xl lg:text-[2.6rem] text-umber font-normal mt-1 leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] text-umber font-normal leading-tight tracking-[-0.015em]">
               Best Selling Bedding
             </h2>
-            <p className="text-xs sm:text-sm text-soft-graphite/70 font-grotesque mt-1.5 max-w-lg leading-relaxed">
+            <p className="text-xs sm:text-sm text-soft-graphite/75 font-grotesque mt-1.5 max-w-lg leading-relaxed">
               Our most celebrated fabrics and styles, selected for lived-in comfort, all-season breathability, and enduring longevity.
             </p>
           </div>
@@ -171,7 +168,7 @@ export const BestsellersRail: React.FC<BestsellersRailProps> = ({
                   type="button"
                   onClick={handlePrev}
                   disabled={scrollIndex === 0}
-                  className="w-9 h-9 flex items-center justify-center border border-sand-border bg-chalk hover:border-umber hover:text-umber text-soft-graphite disabled:opacity-30 disabled:pointer-events-none transition-all rounded-sm shadow-sm"
+                  className="w-9 h-9 flex items-center justify-center border border-sand-border bg-chalk hover:border-umber hover:text-umber text-soft-graphite disabled:opacity-30 disabled:pointer-events-none press-scale rounded-xs"
                   aria-label="Previous products"
                 >
                   <ArrowLeft className="w-4 h-4 stroke-[1.5]" />
@@ -181,7 +178,7 @@ export const BestsellersRail: React.FC<BestsellersRailProps> = ({
                   type="button"
                   onClick={handleNext}
                   disabled={scrollIndex >= maxIndex}
-                  className="w-9 h-9 flex items-center justify-center border border-sand-border bg-chalk hover:border-umber hover:text-umber text-soft-graphite disabled:opacity-30 disabled:pointer-events-none transition-all rounded-sm shadow-sm"
+                  className="w-9 h-9 flex items-center justify-center border border-sand-border bg-chalk hover:border-umber hover:text-umber text-soft-graphite disabled:opacity-30 disabled:pointer-events-none press-scale rounded-xs"
                   aria-label="Next products"
                 >
                   <ArrowRight className="w-4 h-4 stroke-[1.5]" />
@@ -232,10 +229,10 @@ export const BestsellersRail: React.FC<BestsellersRailProps> = ({
           <button
             type="button"
             onClick={onViewAll}
-            className="inline-flex items-center space-x-2 px-7 py-3 border border-umber text-umber hover:bg-umber hover:text-porcelain uppercase tracking-widest font-medium transition-all duration-200 group"
+            className="inline-flex items-center space-x-2 px-7 py-3 border border-umber text-umber hover:bg-umber hover:text-porcelain text-xs font-grotesque font-medium tracking-wide rounded-xs press-scale group"
           >
-            <span>View All ({products.length} Loomhouse Designs)</span>
-            <ArrowRight className="w-3.5 h-3.5 text-olive-ink group-hover:text-porcelain group-hover:translate-x-1 transition-transform" />
+            <span>View all {products.length} Loomhouse designs</span>
+            <ArrowRight className="w-3.5 h-3.5 text-olive-ink group-hover:text-porcelain [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 transition-transform duration-150 ease-loom-out" />
           </button>
         </div>
 

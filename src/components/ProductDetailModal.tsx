@@ -248,7 +248,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label={product.name}
-        className="relative w-full max-w-5xl bg-[#EBDEC7] border border-[#C8BAAF] shadow-2xl my-auto z-10 max-h-[92vh] overflow-y-auto rounded-xs animate-modalEnter"
+        className="relative w-full max-w-5xl bg-[#EBDEC7] border border-[#C8BAAF] shadow-2xl my-auto z-10 max-h-[92dvh] overflow-y-auto rounded-xs animate-modalEnter"
       >
         
         {/* Sticky Close Button */}
@@ -268,11 +268,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             {/* Main Stage Image / Missing Photography Placeholder */}
             {displayImages.length === 0 ? (
               <div 
-                className="relative aspect-[4/3] sm:aspect-[1/1] w-full overflow-hidden bg-white/85 border border-[#C8BAAF] rounded-md flex flex-col items-center justify-center p-6 text-center select-none"
+                className="relative aspect-[4/3] sm:aspect-[1/1] w-full overflow-hidden bg-white/85 border border-[#C8BAAF] rounded-xs flex flex-col items-center justify-center p-6 text-center select-none"
                 role="status"
                 aria-label={`Photography unavailable for ${selectedColor?.name || 'this colourway'}`}
               >
-                <div className="w-14 h-14 rounded-full bg-[#C8BAAF]/25 border border-[#C8BAAF] flex items-center justify-center text-[#2C1F16]/60 mb-3">
+                <div className="w-14 h-14 rounded-xs bg-[#C8BAAF]/25 border border-[#C8BAAF] flex items-center justify-center text-[#2C1F16]/60 mb-3">
                   <ImageOff className="w-6 h-6 stroke-[1.5]" />
                 </div>
                 <span className="text-[11px] uppercase tracking-widest font-semibold text-[#2C1F16]/75 mb-1">
@@ -286,13 +286,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </p>
 
                 {/* Vignette badge for missing photography */}
-                <div className="absolute bottom-3 left-3 z-20 bg-white/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-grotesque text-[#2C1F16] border border-[#C8BAAF] rounded">
+                <div className="absolute bottom-3 left-3 z-20 bg-white/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-grotesque text-[#2C1F16] border border-[#C8BAAF] rounded-xs">
                   {product.material} · {selectedColor.name} (Photography pending)
                 </div>
               </div>
             ) : (
               <div 
-                className="relative aspect-[4/3] sm:aspect-[1/1] w-full overflow-hidden bg-[#C8BAAF]/30 border border-[#C8BAAF] rounded-md select-none"
+                className="relative aspect-[4/3] sm:aspect-[1/1] w-full overflow-hidden bg-[#C8BAAF]/30 border border-[#C8BAAF] rounded-xs select-none"
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
               >
@@ -304,7 +304,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   return (
                     <div
                       key={`${img}-${idx}`}
-                      className={`absolute inset-0 w-full h-full will-change-transform ${
+                      className={`absolute inset-0 w-full h-full ${isTransitioning ? 'will-change-transform' : ''} ${
                         isCurrent ? 'z-10' : 'z-0'
                       }`}
                       style={{
@@ -337,7 +337,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       type="button"
                       onClick={handlePrevImage}
                       disabled={isTransitioning}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-[#C8BAAF] text-[#2C1F16] hover:bg-white hover:scale-105 active:scale-95 transition-all flex items-center justify-center shadow-md disabled:opacity-50"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-xs bg-white/90 backdrop-blur-md border border-[#C8BAAF] text-[#2C1F16] hover:bg-white press-scale transition-[transform,background-color,opacity] duration-150 ease-loom-out flex items-center justify-center shadow-md disabled:opacity-50"
                       aria-label="Previous product image"
                     >
                       <ArrowLeft className="w-4 h-4 stroke-[1.5]" />
@@ -347,7 +347,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       type="button"
                       onClick={handleNextImage}
                       disabled={isTransitioning}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md border border-[#C8BAAF] text-[#2C1F16] hover:bg-white hover:scale-105 active:scale-95 transition-all flex items-center justify-center shadow-md disabled:opacity-50"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-xs bg-white/90 backdrop-blur-md border border-[#C8BAAF] text-[#2C1F16] hover:bg-white press-scale transition-[transform,background-color,opacity] duration-150 ease-loom-out flex items-center justify-center shadow-md disabled:opacity-50"
                       aria-label="Next product image"
                     >
                       <ArrowRight className="w-4 h-4 stroke-[1.5]" />
@@ -356,7 +356,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 )}
 
                 {/* Vignette badge */}
-                <div className="absolute bottom-3 left-3 z-20 bg-white/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-grotesque text-[#2C1F16] border border-[#C8BAAF] rounded">
+                <div className="absolute bottom-3 left-3 z-20 bg-white/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-grotesque text-[#2C1F16] border border-[#C8BAAF] rounded-xs tabular-nums">
                   {product.material} · {selectedColor.name} ({safeImageIndex + 1}/{displayImages.length})
                 </div>
               </div>
@@ -408,18 +408,18 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </span>
                 <div className="flex items-center space-x-1 text-[#2C1F16]">
                   <Star className="w-3.5 h-3.5 fill-[#2C1F16] text-[#2C1F16]" />
-                  <span className="font-medium">{product.rating}</span>
-                  <span className="text-[#2C1F16]/65">({product.reviewsCount} reviews)</span>
+                  <span className="font-medium tabular-nums">{product.rating}</span>
+                  <span className="text-[#2C1F16]/70 tabular-nums">({product.reviewsCount} reviews)</span>
                 </div>
               </div>
 
               {/* Title & Dynamic Price */}
-              <h2 className="font-awesome text-2xl sm:text-3xl text-[#2C1F16] font-normal leading-snug">
+              <h2 className="font-awesome text-2xl sm:text-3xl text-[#2C1F16] font-normal leading-snug text-balance">
                 {product.name}
               </h2>
 
               <div className="flex items-baseline space-x-3 mt-2.5">
-                <span className="text-2xl text-[#2C1F16] font-semibold tracking-tight font-grotesque">
+                <span className="text-2xl text-[#2C1F16] font-semibold tracking-tight font-grotesque tabular-nums">
                   {formatPKR(currentUnitPrice)}
                 </span>
                 <span className="text-xs text-[#2C1F16]/75 font-medium">
@@ -427,7 +427,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#2C1F16]/80 mt-3 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#2C1F16]/80 mt-3 leading-relaxed text-pretty">
                 {product.description}
               </p>
 
@@ -448,7 +448,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         onClick={() => handleSelectColor(color)}
                         aria-label={`Select ${color.name}`}
                         aria-pressed={isSelected}
-                        className={`group relative w-9 h-9 p-[3px] rounded-xs border press-scale focus:outline-none ${
+                        className={`group relative w-9 h-9 p-[3px] rounded-xs border press-scale focus-visible:ring-2 focus-visible:ring-[#2C1F16] focus-visible:ring-offset-2 ${
                           isSelected
                             ? 'border-[#2C1F16] bg-white shadow-2xs'
                             : 'border-[#C8BAAF] bg-white/75 hover:border-[#2C1F16]/70'
@@ -484,15 +484,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                 {/* Cross-Colourway Fallback Notice */}
                 {sizeNotice && (
-                  <div className="mb-3 p-2.5 bg-white/85 border border-[#C8BAAF] rounded text-xs text-[#2C1F16]/80 flex items-center space-x-2 animate-fadeIn">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#2C1F16] flex-shrink-0" />
+                  <div className="mb-3 p-2.5 bg-white/85 border border-[#C8BAAF] rounded-xs text-xs text-[#2C1F16]/85 flex items-center space-x-2 animate-fadeIn">
+                    <span className="w-1.5 h-1.5 rounded-xs bg-[#2C1F16] flex-shrink-0" />
                     <span>{sizeNotice}</span>
                   </div>
                 )}
 
                 {product.sizes.length === 1 ? (
                   <div className="flex items-center space-x-2 py-1">
-                    <span data-single-size="true" className="px-3.5 py-1.5 bg-white/85 border border-[#C8BAAF] rounded text-xs font-medium text-[#2C1F16]">
+                    <span data-single-size="true" className="px-3.5 py-1.5 bg-white/85 border border-[#C8BAAF] rounded-xs text-xs font-medium text-[#2C1F16]">
                       {product.sizes[0]}
                     </span>
                     {product.dimensions[product.sizes[0]] && (
@@ -519,19 +519,19 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           data-available={!isUnavailable}
                           className={`relative py-2.5 px-2 text-center rounded-xs border text-xs press-scale overflow-hidden ${
                             isUnavailable
-                              ? 'bg-[#C8BAAF]/25 border-[#C8BAAF] text-[#2C1F16]/45 cursor-not-allowed opacity-60'
+                              ? 'bg-[#C8BAAF]/25 border-[#C8BAAF] text-[#2C1F16]/65 cursor-not-allowed'
                               : isSelected
                               ? 'bg-[#2C1F16] text-[#EBDEC7] border-[#2C1F16] font-medium shadow-2xs'
                               : 'bg-white border-[#C8BAAF] text-[#2C1F16] hover:border-[#2C1F16]'
                           }`}
                           aria-label={`${size}${isUnavailable ? ' - Sold out' : ''}`}
                         >
-                          <span className={`block font-medium ${isUnavailable ? 'line-through text-[#2C1F16]/55' : ''}`}>
+                          <span className={`block font-medium ${isUnavailable ? 'line-through text-[#2C1F16]/65' : ''}`}>
                             {size}
                           </span>
                           {sizePrice && (
-                            <span className={`block text-[10px] mt-0.5 ${
-                              isUnavailable ? 'text-[#2C1F16]/45' : isSelected ? 'text-[#EBDEC7]/85' : 'text-[#2C1F16]/65'
+                            <span className={`block text-[10px] mt-0.5 tabular-nums ${
+                              isUnavailable ? 'text-[#2C1F16]/65' : isSelected ? 'text-[#EBDEC7]/85' : 'text-[#2C1F16]/70'
                             }`}>
                               {isUnavailable ? 'Sold Out' : formatPKR(sizePrice)}
                             </span>
@@ -542,7 +542,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   </div>
                 )}
                 {product.dimensions[selectedSize] && (
-                  <p className="text-[11px] text-[#2C1F16]/65 mt-2">
+                  <p className="text-[11px] text-[#2C1F16]/75 mt-2">
                     Dimensions: {product.dimensions[selectedSize]}
                   </p>
                 )}
@@ -551,22 +551,22 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               {/* Quantity and Add to Cart Row */}
               <div className="mt-6 pt-5 border-t border-[#C8BAAF] flex items-center space-x-3">
                 {/* Quantity */}
-                <div className="flex items-center border border-[#C8BAAF] bg-white rounded-full">
+                <div className="flex items-center border border-[#C8BAAF] bg-white rounded-xs">
                   <button
                     type="button"
                     onClick={() => setQuantity(prev => Math.max(1, prev - 1))}
-                    className="p-2.5 text-[#2C1F16] hover:text-[#2C1F16]/75"
+                    className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center text-[#2C1F16] hover:text-[#2C1F16]/75 press-scale"
                     aria-label="Decrease quantity"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
-                  <span className="px-3 text-xs font-semibold text-[#2C1F16]">
+                  <span className="px-3 text-xs font-semibold text-[#2C1F16] tabular-nums">
                     {quantity}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuantity(prev => prev + 1)}
-                    className="p-2.5 text-[#2C1F16] hover:text-[#2C1F16]/75"
+                    className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center text-[#2C1F16] hover:text-[#2C1F16]/75 press-scale"
                     aria-label="Increase quantity"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -578,7 +578,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   type="button"
                   onClick={handleAddToCart}
                   disabled={isAddedFeedback || isSelectedSizeUnavailable}
-                  className={`flex-1 py-3.5 px-4 text-xs font-grotesque uppercase tracking-widest font-semibold transition-all duration-200 flex items-center justify-center space-x-2 rounded-full shadow-sm ${
+                  className={`flex-1 py-3.5 px-4 text-xs font-grotesque uppercase tracking-widest font-semibold press-scale transition-colors duration-150 ease-loom-out flex items-center justify-center space-x-2 rounded-xs shadow-sm ${
                     isSelectedSizeUnavailable
                       ? 'bg-[#C8BAAF]/35 text-[#2C1F16]/55 cursor-not-allowed border border-[#C8BAAF]'
                       : isAddedFeedback 

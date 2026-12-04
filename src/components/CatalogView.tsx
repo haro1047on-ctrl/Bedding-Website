@@ -266,7 +266,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   };
 
   return (
-    <div className="w-full bg-[#EBDEC7] min-h-screen pb-24 pt-28 sm:pt-32 font-grotesque text-[#2C1F16]">
+    <div className="w-full bg-[#EBDEC7] min-h-dvh pb-24 pt-28 sm:pt-32 font-grotesque text-[#2C1F16]">
       
       {/* Editorial Title Banner */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-4 pb-6">
@@ -288,10 +288,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         {/* Title and Short Narrative */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#C8BAAF]">
           <div>
-            <h1 className="font-awesome text-4xl sm:text-5xl lg:text-6xl text-[#2C1F16] font-normal tracking-normal">
+            <h1 className="font-awesome text-4xl sm:text-5xl lg:text-6xl text-[#2C1F16] font-normal tracking-normal text-balance">
               {getCategoryTitle()}
             </h1>
-            <p className="text-xs sm:text-sm text-[#2C1F16]/70 font-grotesque mt-2.5 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#2C1F16]/75 font-grotesque mt-2.5 max-w-2xl leading-relaxed text-pretty">
               {getCategoryDescription()}
             </p>
           </div>
@@ -633,7 +633,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               data-testid="sort-select"
               value={filters.sortBy}
               onChange={(e) => handleSortChange(e.target.value as any)}
-              className="bg-white border border-[#C8BAAF] text-xs text-[#2C1F16] py-2 px-3 rounded-xs focus:outline-none focus:border-[#2C1F16] cursor-pointer"
+              className="bg-white border border-[#C8BAAF] text-xs text-[#2C1F16] py-2 px-3 rounded-xs focus:border-[#2C1F16] cursor-pointer"
             >
               <option value="featured">Featured</option>
               <option value="price-low">Price: Low to High (PKR)</option>
@@ -656,7 +656,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 type="button"
                 data-testid={`active-chip-category-${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                 onClick={() => removeFilter('category', cat)}
-                className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-full text-umber hover:border-umber hover:bg-oat/20 transition-all cursor-pointer shadow-2xs"
+                className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-xs text-umber hover:border-umber hover:bg-oat/20 transition-colors duration-150 cursor-pointer shadow-2xs"
               >
                 <span>{cat}</span>
                 <X className="w-3 h-3 text-[#2C1F16]/65 hover:text-[#2C1F16]" />
@@ -668,7 +668,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 type="button"
                 data-testid={`active-chip-material-${mat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                 onClick={() => removeFilter('material', mat)}
-                className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-full text-umber hover:border-umber hover:bg-oat/20 transition-all cursor-pointer shadow-2xs"
+                className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-xs text-umber hover:border-umber hover:bg-oat/20 transition-colors duration-150 cursor-pointer shadow-2xs"
               >
                 <span>Fabric: {mat}</span>
                 <X className="w-3 h-3 text-[#2C1F16]/65 hover:text-[#2C1F16]" />
@@ -680,7 +680,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 type="button"
                 data-testid={`active-chip-color-${col.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                 onClick={() => removeFilter('color', col)}
-                className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-full text-umber hover:border-umber hover:bg-oat/20 transition-all cursor-pointer shadow-2xs"
+                className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-xs text-umber hover:border-umber hover:bg-oat/20 transition-colors duration-150 cursor-pointer shadow-2xs"
               >
                 <span>Colour: {col}</span>
                 <X className="w-3 h-3 text-[#2C1F16]/65 hover:text-[#2C1F16]" />
@@ -692,7 +692,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 type="button"
                 data-testid={`active-chip-size-${sz.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                 onClick={() => removeFilter('size', sz)}
-                className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-full text-umber hover:border-umber hover:bg-oat/20 transition-all cursor-pointer shadow-2xs"
+                className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-xs text-umber hover:border-umber hover:bg-oat/20 transition-colors duration-150 cursor-pointer shadow-2xs"
               >
                 <span>Size: {sz}</span>
                 <X className="w-3 h-3 text-[#2C1F16]/65 hover:text-[#2C1F16]" />

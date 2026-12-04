@@ -57,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-5 space-y-5">
             <button 
               onClick={onNavigateHome}
-              className="text-left focus:outline-none group inline-block"
+              className="text-left focus-visible:outline-2 focus-visible:outline-[#EBDEC7] focus-visible:outline-offset-2 rounded-xs group inline-block"
               aria-label="Loomhouse Home"
             >
               <LoomhouseLockup className="h-11 w-auto text-[#EBDEC7] group-hover:text-white transition-colors" />
@@ -69,16 +69,20 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Newsletter Subscription */}
             <div className="pt-1 max-w-md w-full">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-[#EBDEC7] block mb-2">
+              <label
+                htmlFor="footer-newsletter-email"
+                className="text-[11px] uppercase tracking-wider font-semibold text-[#EBDEC7] block mb-2"
+              >
                 Join the Loomhouse community for 10% off your first order
-              </span>
+              </label>
               <form onSubmit={handleSubscribe} className="flex w-full">
                 <input
+                  id="footer-newsletter-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="bg-[#EBDEC7]/10 border border-[#C8BAAF]/35 text-[#EBDEC7] text-xs px-3.5 py-2.5 rounded-l-xs flex-1 min-w-0 placeholder:text-[#C8BAAF]/70 focus:outline-none focus:border-[#EBDEC7] transition-colors"
+                  className="bg-[#EBDEC7]/10 border border-[#C8BAAF]/35 text-[#EBDEC7] text-xs px-3.5 py-2.5 rounded-l-xs flex-1 min-w-0 placeholder:text-[#C8BAAF]/70 focus-visible:outline-2 focus-visible:outline-[#EBDEC7] focus-visible:outline-offset-1 focus:border-[#EBDEC7] transition-colors"
                   required
                 />
                 <button

@@ -298,7 +298,7 @@ export const Hero: React.FC<HeroProps> = ({
               <img
                 src={slide.image}
                 alt={slide.alt}
-                className={`w-full h-full object-cover transition-transform duration-[6000ms] ease-out will-change-transform ${
+                className={`w-full h-full object-cover transition-transform duration-[6000ms] ease-loom-out ${
                   isCurrent && !prefersReducedMotion ? 'scale-105' : 'scale-100'
                 }`}
                 style={{ objectPosition: slide.objectPosition || 'center center' }}
@@ -342,7 +342,7 @@ export const Hero: React.FC<HeroProps> = ({
               className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#EBDEC7] text-[#2C1F16] hover:bg-white text-xs font-grotesque uppercase tracking-[0.2em] font-semibold press-scale flex items-center justify-center space-x-2 shadow-md group text-center rounded-xs"
             >
               <span>{currentSlide.primaryCtaText}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#2C1F16] group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#2C1F16] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 transition-transform duration-150 ease-loom-out" />
             </button>
 
             {/* Secondary CTA */}
@@ -383,7 +383,7 @@ export const Hero: React.FC<HeroProps> = ({
             <img
               src={panel.src}
               alt={panel.alt}
-              className="w-full h-full object-cover hover:scale-[1.025] transition-transform duration-500 ease-[var(--ease-out)]"
+              className="w-full h-full object-cover image-reveal"
             />
           </div>
         ))}
@@ -401,7 +401,7 @@ export const Hero: React.FC<HeroProps> = ({
               key={idx}
               type="button"
               onClick={() => goToSlide(idx)}
-              className="group relative h-1 sm:h-1.5 w-10 sm:w-16 rounded-full bg-white/30 overflow-hidden transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="group relative h-1 sm:h-1.5 w-10 sm:w-16 rounded-full bg-white/30 overflow-hidden transition-colors duration-150 ease-loom-out focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label={`Go to slide ${idx + 1} of ${HERO_SLIDES.length}`}
               aria-current={isCurrent ? 'true' : undefined}
             >
@@ -416,7 +416,7 @@ export const Hero: React.FC<HeroProps> = ({
                   }}
                 />
               ) : (
-                <span className="absolute inset-0 bg-transparent group-hover:bg-white/40 rounded-full transition-colors" />
+                <span className="absolute inset-0 bg-transparent [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-white/40 rounded-full transition-colors duration-150 ease-loom-out" />
               )}
             </button>
           );

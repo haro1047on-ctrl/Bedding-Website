@@ -15,15 +15,11 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ onSelectArticle 
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-6 border-b border-sand-border">
           <div>
-            <div className="inline-flex items-center space-x-2 text-[11px] uppercase tracking-[0.2em] text-umber/70 font-grotesque font-semibold mb-1.5">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>The Loomhouse Journal</span>
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-umber font-normal">
+            <h2 className="font-serif text-3xl sm:text-4xl text-umber font-normal tracking-[-0.015em]">
               Notes on fabric care &amp; rest
             </h2>
           </div>
-          <p className="text-xs text-soft-graphite/75 font-sans mt-2 sm:mt-0 max-w-sm">
+          <p className="text-xs text-soft-graphite/75 font-grotesque mt-2 sm:mt-0 max-w-sm">
             Care guides, weave comparisons, and practical ways to layer natural bedding.
           </p>
         </div>
@@ -48,11 +44,9 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ onSelectArticle 
                 </div>
 
                 {/* Article Meta (Category + Date + ReadTime) */}
-                <div className="flex items-center flex-wrap gap-x-2 text-[11px] text-umber/70 font-sans mb-1.5">
-                  <span className="uppercase tracking-[0.14em] font-semibold text-umber">{article.category}</span>
-                  <span>·</span>
+                <div className="flex items-center flex-wrap gap-x-3 text-[11px] text-umber/65 font-grotesque mb-2">
+                  <span className="font-medium text-umber">{article.category}</span>
                   <span>{article.date}</span>
-                  <span>·</span>
                   <span>{article.readTime}</span>
                 </div>
 
@@ -62,16 +56,16 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ onSelectArticle 
                 </h3>
 
                 {/* Excerpt */}
-                <p className="text-xs sm:text-sm text-soft-graphite/70 font-sans mt-2 leading-relaxed line-clamp-3">
+                <p className="text-xs sm:text-sm text-soft-graphite/75 font-grotesque mt-2 leading-relaxed line-clamp-3">
                   {article.excerpt}
                 </p>
               </div>
 
               {/* Read Action */}
               <div className="pt-4 mt-4 border-t border-sand-border/60">
-                <span className="inline-flex items-center space-x-1.5 text-xs font-sans uppercase tracking-widest text-olive-ink group-hover:text-umber font-medium">
-                  <span>Read Essay</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                <span className="inline-flex items-center space-x-1.5 text-xs font-grotesque text-olive-ink group-hover:text-umber font-medium">
+                  <span>Read essay</span>
+                  <ArrowRight className="w-3.5 h-3.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-1 transition-transform duration-150 ease-loom-out" />
                 </span>
               </div>
             </article>

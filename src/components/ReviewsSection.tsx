@@ -10,22 +10,19 @@ export const ReviewsSection: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 pb-6 border-b border-sand-border">
           <div>
-            <div className="inline-flex items-center space-x-2 text-[11px] uppercase tracking-widest text-umber/70 font-sans font-semibold mb-1.5">
-              <span>Sleeper Notes</span>
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-umber font-normal">
+            <h2 className="font-serif text-3xl sm:text-4xl text-umber font-normal tracking-[-0.015em]">
               Notes from real homes.
             </h2>
           </div>
 
-          <div className="flex items-center space-x-3 mt-4 sm:mt-0 text-xs font-sans text-umber/80">
+          <div className="flex items-center space-x-3 mt-4 sm:mt-0 text-xs font-grotesque text-umber/80">
             <div className="flex items-center space-x-1 text-umber">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-umber text-umber" />
               ))}
             </div>
-            <span className="font-medium text-umber tabular-nums">4.9 / 5.0 Rating</span>
-            <span className="text-umber/65 tabular-nums">· 500+ Verified Loomhouse Sleepers</span>
+            <span className="font-medium text-umber tabular-nums">4.9 / 5.0</span>
+            <span className="text-umber/65 tabular-nums">500+ reviews</span>
           </div>
         </div>
 
@@ -37,31 +34,26 @@ export const ReviewsSection: React.FC = () => {
               className="bg-porcelain p-6 sm:p-8 border border-sand-border rounded-xs flex flex-col justify-between space-y-6"
             >
               <div className="space-y-4">
-                {/* Star rating & quiet metadata */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-1 text-umber">
-                    {[...Array(rev.rating)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-umber text-umber" />
-                    ))}
-                  </div>
-                  <span className="text-[11px] text-umber/65 font-sans">
-                    Verified Buyer
-                  </span>
+                {/* Star rating */}
+                <div className="flex items-center space-x-1 text-umber">
+                  {[...Array(rev.rating)].map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-umber text-umber" />
+                  ))}
                 </div>
 
                 {/* Review Title */}
                 <h3 className="font-serif text-xl text-umber font-normal leading-snug">
-                  "{rev.title}"
+                  {rev.title}
                 </h3>
 
                 {/* Review Text */}
-                <p className="text-xs sm:text-sm text-soft-graphite/80 font-sans leading-relaxed">
+                <p className="text-xs sm:text-sm text-soft-graphite/80 font-grotesque leading-relaxed">
                   {rev.text}
                 </p>
               </div>
 
               {/* Reviewer Meta & Product Purchased */}
-              <div className="pt-4 border-t border-sand-border/80 flex items-center justify-between text-xs font-sans">
+              <div className="pt-4 border-t border-sand-border/80 flex items-center justify-between text-xs font-grotesque">
                 <div>
                   <span className="font-medium text-umber block">{rev.author}</span>
                   <span className="text-[11px] text-umber/65">{rev.location}</span>

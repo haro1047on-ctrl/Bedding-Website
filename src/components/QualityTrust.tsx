@@ -64,25 +64,22 @@ export const QualityTrust: React.FC = () => {
     <section className="w-full bg-white py-16 border-b border-[#C8BAAF] font-grotesque">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         
-        <div className="text-center max-w-xl mx-auto mb-12">
-          <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#2C1F16]/65 block mb-1">
-            Our Standard
-          </span>
-          <h3 className="font-awesome text-2xl sm:text-3xl text-[#2C1F16] font-normal tracking-normal">
+        <div className="mb-10">
+          <h2 className="font-serif text-2xl sm:text-3xl text-[#2C1F16] font-normal tracking-[-0.01em]">
             Practical Craft for Everyday Rest
-          </h3>
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-[#C8BAAF] divide-y sm:divide-y-0 sm:divide-x divide-[#C8BAAF]">
           {trustPoints.map(({ Mark, title, description }, idx) => (
-            <div key={idx} className="flex flex-col items-center text-center p-4">
-              <div className="w-12 h-12 mb-4 flex items-center justify-center">
+            <div key={idx} className="py-6 sm:px-6 first:pl-0 last:pr-0 flex flex-col items-start text-left">
+              <div className="w-8 h-8 mb-4 flex items-center justify-start">
                 <Mark />
               </div>
-              <h4 className="font-awesome text-lg text-[#2C1F16] font-normal mb-1.5 tracking-normal">
+              <h3 className="font-serif text-lg text-[#2C1F16] font-normal mb-2 tracking-normal">
                 {title}
-              </h4>
-              <p className="text-xs text-[#2C1F16]/75 font-grotesque leading-relaxed max-w-xs">
+              </h3>
+              <p className="text-xs text-[#2C1F16]/75 font-grotesque leading-relaxed">
                 {description}
               </p>
             </div>

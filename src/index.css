@@ -198,6 +198,21 @@
   animation: fadeIn 240ms var(--ease-out) forwards;
 }
 
+@keyframes dropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-dropdownEnter {
+  animation: dropdownEnter 180ms var(--ease-out) forwards;
+}
+
 @keyframes slideInRight {
   from {
     opacity: 0;
@@ -243,6 +258,15 @@
   animation: modalEnter 220ms var(--ease-out) forwards;
 }
 
+@keyframes reducedFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* Reduced motion preference: keep gentle short opacity clarity, remove motion/scale */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -255,6 +279,20 @@
     transition-duration: 140ms !important;
     animation-duration: 140ms !important;
     animation-iteration-count: 1 !important;
+  }
+  .animate-fadeIn,
+  .animate-dropdownEnter,
+  .animate-slideInRight,
+  .animate-slideInLeft,
+  .animate-modalEnter {
+    animation-name: reducedFade !important;
+  }
+  .press-scale:active:not(:disabled) {
+    transform: none !important;
+  }
+  .animate-hero-progress {
+    animation: none !important;
+    transform: scaleX(1) !important;
   }
   [data-reveal] {
     transform: none !important;
