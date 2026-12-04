@@ -2,39 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'GrotesqueRegular';
-  src: url('/fonts/basis-grotesque-regular-pro.otf') format('opentype');
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'GrotesqueMedium';
-  src: url('/fonts/basis-grotesque-medium-pro.otf') format('opentype');
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'GrotesqueBold';
-  src: url('/fonts/basis-grotesque-bold-pro.otf') format('opentype');
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'AwesomeSerifVAR';
-  src: url('/fonts/awesome-serif-var-vf.ttf') format('truetype-variations'),
-       url('/fonts/awesome-serif-var-vf.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BradfordLLRegular';
-  src: url('/fonts/basic-bradfordLL-regular.otf') format('opentype');
-  font-display: swap;
-}
-
 @layer base {
   :root {
     --color-loom-beige: #EBDEC7;
@@ -62,7 +29,7 @@
     background-color: #EBDEC7;
     color: #2C1F16;
     caret-color: #2C1F16;
-    font-family: 'Helvetica Neue', GrotesqueRegular, Helvetica, Arial, sans-serif;
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     font-variant-numeric: lining-nums tabular-nums;
