@@ -1,6 +1,7 @@
 import React from 'react';
 import { BedStudioState, BedSize, BedStudioLayerKey } from '../../types';
 import { ShoppingBag, ChevronDown } from 'lucide-react';
+import { formatPKR } from '../../utils/format';
 
 interface BedStudioSummaryBarProps {
   state: BedStudioState;
@@ -17,6 +18,10 @@ export const BedStudioSummaryBar: React.FC<BedStudioSummaryBarProps> = ({
 
   const layerKeys: BedStudioLayerKey[] = ['fittedSheet', 'flatSheet', 'quiltCover', 'pillowcases', 'blanket'];
   const activeLayers = layerKeys.map(k => layers[k]).filter(l => l.enabled);
+  const suiteTotal = activeLayers.reduce(
+    (sum, l) => sum + (((l.product.variantPrices && l.product.variantPrices[l.size]) ?? l.product.price) * l.quantity),
+    0
+  );
   const totalLayersCount = layerKeys.length;
 
   return (
@@ -88,6 +93,9 @@ export const BedStudioSummaryBar: React.FC<BedStudioSummaryBarProps> = ({
             </div>
             <p className="text-[10px] font-sans text-soft-graphite/75 mt-0.5">
               Select weaves and shades layer by layer
+            </p>
+            <p data-testid="suite-total" className="text-sm font-grotesque font-semibold text-umber tabular-nums mt-1">
+              Suite total: {formatPKR(suiteTotal)}
             </p>
           </div>
 

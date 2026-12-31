@@ -31,6 +31,23 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
 }) => {
   const { layerLabel, isRequired, enabled, product, color, size } = layer;
 
+  // Group fabric tiles by material so each weave appears once, even when
+  // several products in the category share it. Representative product is the
+  // current one when it matches, otherwise the first in the group.
+  const fabricGroups = (() => {
+    const groups = new Map<string, { material: string; representative: Product; colourNames: Set<string> }>();
+    for (const p of availableProducts) {
+      const existing = groups.get(p.material);
+      if (!existing) {
+        groups.set(p.material, { material: p.material, representative: p, colourNames: new Set(p.colors.map(c => c.name)) });
+      } else {
+        p.colors.forEach(c => existing.colourNames.add(c.name));
+        if (p.id === product.id) existing.representative = p;
+      }
+    }
+    return Array.from(groups.values());
+  })();
+
   // Compute live unit price
   const unitPrice = (product.variantPrices && product.variantPrices[size]) ?? product.price;
 
@@ -174,11 +191,11 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
               1. Select Fabric &amp; Weave
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {availableProducts.map((p) => {
-                const isSelected = p.id === product.id;
+              {fabricGroups.map(({ material, representative: p, colourNames }) => {
+                const isSelected = p.material === product.material;
                 return (
                   <button
-                    key={p.id}
+                    key={material}
                     type="button"
                     onClick={() => handleProductChange(p)}
                     className={`p-2.5 rounded-sm text-left border transition-all ${
@@ -191,7 +208,7 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
                       {p.material}
                     </span>
                     <span className="text-[10px] font-sans text-soft-graphite/70 block mt-0.5 line-clamp-1">
-                      {p.colors.length} Colourway{p.colors.length !== 1 ? 's' : ''}
+                      {colourNames.size} Colourway{colourNames.size !== 1 ? 's' : ''}
                     </span>
                   </button>
                 );

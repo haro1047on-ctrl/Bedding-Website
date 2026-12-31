@@ -71,8 +71,15 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         setActiveDropdown(null);
       }
     };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setActiveDropdown(null);
+    };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   // Listen to browser Back/Forward navigation (popstate)
@@ -149,6 +156,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         : [...prev.categories, cat];
       return { ...prev, categories: nextCats };
     });
+      setActiveDropdown(null);
   };
 
   const toggleMaterial = (mat: BeddingMaterial) => {
@@ -159,6 +167,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         : [...prev.materials, mat];
       return { ...prev, materials: nextMats };
     });
+      setActiveDropdown(null);
   };
 
   const toggleColor = (colLabel: string) => {
@@ -169,6 +178,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         : [...prev.colors, colLabel];
       return { ...prev, colors: nextColors };
     });
+      setActiveDropdown(null);
   };
 
   const toggleSize = (sz: BedSize) => {
@@ -179,6 +189,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         : [...prev.sizes, sz];
       return { ...prev, sizes: nextSizes };
     });
+      setActiveDropdown(null);
   };
 
   const removeFilter = (type: 'category' | 'material' | 'color' | 'size', value: string) => {
@@ -296,7 +307,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             </p>
           </div>
 
-          <div data-testid="product-count-badge" className="text-xs font-grotesque text-[#2C1F16]/75 whitespace-nowrap self-start md:self-end">
+          <div data-testid="product-count-badge" aria-live="polite" className="text-xs font-grotesque text-[#2C1F16]/75 whitespace-nowrap self-start md:self-end">
             Showing <strong className="text-[#2C1F16] font-medium">{filteredProducts.length}</strong> products
           </div>
         </div>
@@ -318,6 +329,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           {AVAILABLE_CATEGORIES.map((cat) => {
             const isActive = filters.categories.some(c => normalizeText(c) === normalizeText(cat.value));
             const count = facetCounts.categories[cat.value] || 0;
+            if (count === 0 && !isActive) return null;
             return (
               <button
                 key={cat.label}
@@ -350,6 +362,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               <button
                 type="button"
                 data-testid="filter-dropdown-category"
+                aria-expanded={activeDropdown === 'category'}
+                aria-haspopup="true"
                 onClick={() => setActiveDropdown(activeDropdown === 'category' ? null : 'category')}
                 className={`px-3.5 py-2 border rounded-xs text-xs font-medium flex items-center space-x-2 press-scale ${
                   filters.categories.length > 0
@@ -388,6 +402,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           key={cat.value}
                           type="button"
                           data-testid={`option-category-${cat.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                          aria-pressed={isSelected}
                           onClick={() => toggleCategory(cat.value)}
                           className={`w-full text-left px-2.5 py-1.5 text-xs rounded hover:bg-[#EBDEC7]/45 flex items-center justify-between transition-colors ${
                             isSelected ? 'font-semibold text-[#2C1F16] bg-[#EBDEC7]/65' : 'text-[#2C1F16]/85'
@@ -413,6 +428,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               <button
                 type="button"
                 data-testid="filter-dropdown-material"
+                aria-expanded={activeDropdown === 'material'}
+                aria-haspopup="true"
                 onClick={() => setActiveDropdown(activeDropdown === 'material' ? null : 'material')}
                 className={`px-3.5 py-2 border rounded-xs text-xs font-medium flex items-center space-x-2 press-scale ${
                   filters.materials.length > 0
@@ -451,6 +468,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           key={mat.value}
                           type="button"
                           data-testid={`option-material-${mat.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                          aria-pressed={isSelected}
                           onClick={() => toggleMaterial(mat.value)}
                           className={`w-full text-left px-2.5 py-1.5 text-xs rounded hover:bg-[#EBDEC7]/45 flex items-center justify-between transition-colors ${
                             isSelected ? 'font-semibold text-[#2C1F16] bg-[#EBDEC7]/65' : 'text-[#2C1F16]/85'
@@ -476,6 +494,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               <button
                 type="button"
                 data-testid="filter-dropdown-color"
+                aria-expanded={activeDropdown === 'color'}
+                aria-haspopup="true"
                 onClick={() => setActiveDropdown(activeDropdown === 'color' ? null : 'color')}
                 className={`px-3.5 py-2 border rounded-xs text-xs font-medium flex items-center space-x-2 press-scale ${
                   filters.colors.length > 0
@@ -514,6 +534,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           key={c.label}
                           type="button"
                           data-testid={`option-color-${c.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                          aria-pressed={isSelected}
                           onClick={() => toggleColor(c.label)}
                           className={`text-left px-2 py-1.5 text-xs rounded hover:bg-[#EBDEC7]/45 flex items-center justify-between transition-colors ${
                             isSelected ? 'font-semibold bg-[#EBDEC7] text-[#2C1F16]' : 'text-[#2C1F16]/80'
@@ -542,6 +563,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               <button
                 type="button"
                 data-testid="filter-dropdown-size"
+                aria-expanded={activeDropdown === 'size'}
+                aria-haspopup="true"
                 onClick={() => setActiveDropdown(activeDropdown === 'size' ? null : 'size')}
                 className={`px-3.5 py-2 border rounded-xs text-xs font-medium flex items-center space-x-2 press-scale ${
                   filters.sizes.length > 0
@@ -580,6 +603,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           key={s.value}
                           type="button"
                           data-testid={`option-size-${s.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                          aria-pressed={isSelected}
                           onClick={() => toggleSize(s.value)}
                           className={`w-full text-left px-2.5 py-1.5 text-xs rounded hover:bg-[#EBDEC7]/45 flex items-center justify-between transition-colors ${
                             isSelected ? 'font-semibold text-[#2C1F16] bg-[#EBDEC7]/65' : 'text-[#2C1F16]/85'
@@ -628,8 +652,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
           {/* Sort By Dropdown (Right Side) */}
           <div className="flex items-center space-x-2 text-xs font-grotesque">
-            <span className="text-[#2C1F16]/75">Sort:</span>
+            <label htmlFor="catalog-sort" className="text-[#2C1F16]/75">Sort:</label>
             <select
+              id="catalog-sort"
               data-testid="sort-select"
               value={filters.sortBy}
               onChange={(e) => handleSortChange(e.target.value as any)}

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Product, ColorVariant } from '../types';
 import { Star, Eye, ImageOff } from 'lucide-react';
 import { formatPKR } from '../utils/format';
+import { getColourwayGallery, dedupeColours } from '../utils/colourway';
 
 interface ProductCardProps {
   product: Product;
@@ -27,11 +28,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   // Active color is previewed color on swatch hover, or selected color
   const activeColor = hoverColor || selectedColor;
 
-  // Strict Colourway Image Resolution: Dedicated gallery first, single image second, missing placeholder third
-  const activeGallery = (activeColor.gallery && Array.isArray(activeColor.gallery) && activeColor.gallery.length > 0)
-    ? activeColor.gallery.filter(img => typeof img === 'string' && img.trim().length > 0)
-    : [];
-  const currentImage = activeGallery[0] || (typeof activeColor.image === 'string' && activeColor.image.trim()) || '';
+  // Strict colourway image isolation via shared helper
+  const activeGallery = getColourwayGallery(activeColor);
+  const currentImage = activeGallery[0] || '';
+  const displayColours = dedupeColours(product.colors);
   const secondaryImage = activeGallery[1] || currentImage;
 
   const hasPriceRange = product.minPrice && product.maxPrice && product.minPrice !== product.maxPrice;
@@ -50,18 +50,25 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     >
       
       {/* Product Image Stage (4:5 vertical ratio) */}
-      <div 
-        className="relative aspect-[4/5] w-full overflow-hidden bg-[#EBDEC7]/45 cursor-pointer"
-        onClick={() => onSelectProduct(product, activeColor)}
+      <div
+        className="relative aspect-[4/5] w-full overflow-hidden bg-[#EBDEC7]/45"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
+        <button
+          type="button"
+          onClick={() => onSelectProduct(product, activeColor)}
+          aria-label={`View ${product.name} in ${activeColor.name}`}
+          className="absolute inset-0 w-full h-full cursor-pointer focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2C1F16]"
+        >
+          <span className="sr-only">View {product.name}</span>
+        </button>
         {currentImage ? (
           <>
             <img
               src={currentImage}
               alt={`${product.name} in ${activeColor.name}`}
-              className="w-full h-full object-cover object-center transition-transform duration-500 ease-loom-out text-transparent group-hover-lift"
+              className="pointer-events-none w-full h-full object-cover object-center transition-transform duration-500 ease-loom-out text-transparent group-hover-lift"
               loading="lazy"
             />
             {isHovered && !hoverColor && secondaryImage && secondaryImage !== currentImage && (
@@ -75,9 +82,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             )}
           </>
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#EBDEC7]/45">
+          <div className="pointer-events-none w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#EBDEC7]/45">
             <ImageOff className="w-6 h-6 text-[#2C1F16]/40 mb-2" />
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-[#2C1F16]/65">
+            <span className="text-[10px] uppercase tracking-wider font-semibold text-[#2C1F16]/75">
               Photography Unavailable
             </span>
             <span className="text-[11px] text-[#2C1F16]/80 font-medium mt-0.5">
@@ -106,7 +113,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             e.stopPropagation();
             onQuickView(product, activeColor);
           }}
-          className="hidden sm:flex absolute bottom-3 left-3 right-3 py-2.5 px-3 bg-white/95 backdrop-blur-md text-[#2C1F16] hover:bg-[#2C1F16] hover:text-[#EBDEC7] text-xs font-grotesque uppercase tracking-[0.18em] font-semibold border border-[#C8BAAF] items-center justify-center space-x-1.5 opacity-0 group-hover:opacity-100 transform translate-y-1 group-hover:translate-y-0 shadow-sm rounded-xs z-10 press-scale transition-[opacity,transform,background-color,color] duration-200 ease-loom-out"
+          className="hidden sm:flex absolute bottom-3 left-3 right-3 py-2.5 px-3 bg-white/95 backdrop-blur-md text-[#2C1F16] hover:bg-[#2C1F16] hover:text-[#EBDEC7] text-xs font-grotesque uppercase tracking-[0.18em] font-semibold border border-[#C8BAAF] items-center justify-center space-x-1.5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transform translate-y-1 group-hover:translate-y-0 focus-visible:translate-y-0 shadow-sm rounded-xs z-10 press-scale transition-[opacity,transform,background-color,color] duration-200 ease-loom-out"
           aria-label={`Quick view ${product.name}`}
         >
           <Eye className="w-3.5 h-3.5" />
@@ -126,20 +133,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <div className="flex items-center space-x-0.5 sm:space-x-1 text-[#2C1F16]/90 flex-shrink-0">
               <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#2C1F16] text-[#2C1F16]" />
               <span className="font-semibold text-[11px] sm:text-xs tabular-nums">{product.rating}</span>
-              <span className="text-[#2C1F16]/60 text-[9px] sm:text-[10px] tabular-nums">({product.reviewsCount})</span>
+              <span className="text-[#2C1F16]/75 text-[9px] sm:text-[10px] tabular-nums">({product.reviewsCount})</span>
             </div>
           </div>
 
           {/* Product Title in Editorial Serif */}
-          <h3 
-            onClick={() => onSelectProduct(product, activeColor)}
-            className="font-serif text-sm sm:text-[17px] text-[#2C1F16] hover:text-[#2C1F16]/75 transition-colors font-normal cursor-pointer leading-snug line-clamp-2 min-h-[2.25rem] sm:min-h-0"
-          >
-            {product.name}
+          <h3 className="font-serif text-sm sm:text-[17px] text-[#2C1F16] font-normal leading-snug line-clamp-2 min-h-[2.25rem] sm:min-h-0">
+            <button
+              type="button"
+              onClick={() => onSelectProduct(product, activeColor)}
+              className="text-left hover:text-[#2C1F16]/75 transition-colors cursor-pointer focus-visible:ring-1 focus-visible:ring-[#2C1F16]"
+            >
+              {product.name}
+            </button>
           </h3>
 
           {/* Concise Shade & Weight Spec */}
-          <p className="text-[11px] sm:text-xs text-[#2C1F16]/65 line-clamp-1 truncate">
+          <p className="text-[11px] sm:text-xs text-[#2C1F16]/75 line-clamp-1 truncate">
             {activeColor.name} · {product.threadCountOrWeight}
           </p>
         </div>
@@ -147,7 +157,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div className="space-y-2.5">
           {/* Ringed Swatch Wells Row (Sheet Society ring style in Loomhouse palette) */}
           <div className="flex flex-wrap items-center gap-2" aria-label="Color options">
-            {product.colors.slice(0, 4).map((color) => {
+            {displayColours.slice(0, 4).map((color) => {
               const isSelected = activeColor.name === color.name;
               return (
                 <button
@@ -161,7 +171,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   onMouseEnter={() => setHoverColor(color)}
                   onMouseOver={() => setHoverColor(color)}
                   onPointerEnter={() => setHoverColor(color)}
-                  className={`relative w-5 h-5 p-[2px] rounded-full border press-scale flex-shrink-0 focus-visible:ring-1 focus-visible:ring-[#2C1F16] ${
+                  className={`relative w-6 h-6 p-[2px] rounded-full border press-scale flex-shrink-0 focus-visible:ring-1 focus-visible:ring-[#2C1F16] ${
                     isSelected
                       ? 'border-[#2C1F16] bg-white'
                       : 'border-transparent hover:border-[#C8BAAF]'
@@ -177,9 +187,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 </button>
               );
             })}
-            {product.colors.length > 4 && (
-              <span className="text-[10px] text-[#2C1F16]/65 pl-0.5 font-medium tabular-nums flex-shrink-0">
-                +{product.colors.length - 4}
+            {displayColours.length > 4 && (
+              <span className="text-[10px] text-[#2C1F16]/75 pl-0.5 font-medium tabular-nums flex-shrink-0">
+                +{displayColours.length - 4}
               </span>
             )}
           </div>
@@ -191,7 +201,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 {hasPriceRange ? `From ${formatPKR(product.minPrice!)}` : formatPKR(product.price)}
               </span>
               {product.salePrice && (
-                <span className="text-[10px] sm:text-xs text-[#2C1F16]/55 line-through tabular-nums">
+                <span className="text-[10px] sm:text-xs text-[#2C1F16]/75 line-through tabular-nums">
                   {formatPKR(product.salePrice)}
                 </span>
               )}

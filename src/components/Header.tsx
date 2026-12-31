@@ -3,6 +3,12 @@ import { ShoppingBag, Search, Menu, X, ArrowRight, ChevronDown, ChevronRight } f
 import { BeddingCategory } from '../types';
 import { LoomhouseWordmark, LoomhouseMonogram } from './LoomhouseLogo';
 import { useAnimatedMount } from '../hooks/useMotion';
+import { PRODUCTS } from '../data/mockData';
+
+const categoryCount = (category: string): string => {
+  const n = PRODUCTS.filter((p) => p.category === category).length;
+  return n > 0 ? `${n} Designs` : '';
+};
 
 interface HeaderProps {
   cartCount: number;
@@ -45,6 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [announcementIdx, setAnnouncementIdx] = useState(0);
+  const [announcementPaused, setAnnouncementPaused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { rendered: mobileDrawerRendered, visible: mobileDrawerVisible } = useAnimatedMount(mobileMenuOpen, 180);
   const [mobileSectionOpen, setMobileSectionOpen] = useState<string | null>('bedding-essentials');
@@ -63,11 +70,13 @@ export const Header: React.FC<HeaderProps> = ({
   }, []);
 
   useEffect(() => {
+    if (announcementPaused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
       setAnnouncementIdx((prev) => (prev + 1) % ANNOUNCEMENT_MESSAGES.length);
     }, 4500);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [announcementPaused]);
 
   // Outside click & Escape-key dismissal
   useEffect(() => {
@@ -120,25 +129,25 @@ export const Header: React.FC<HeaderProps> = ({
 
   // The 11 Approved Sub-Departments mapped across organized columns
   const beddingEssentials: DepartmentItem[] = [
-    { label: 'Quilt Covers', category: 'Quilt Covers', count: '15 Styles', desc: 'Linen, corduroy & organic cotton with invisible zippers' },
-    { label: 'Fitted Sheets', category: 'Fitted Sheets', count: '8 Styles', desc: '55cm extra-deep wall with thick ribbed elastic' },
-    { label: 'Flat Sheets', category: 'Flat Sheets', count: '8 Styles', desc: 'Generously tailored drape in French flax & percale' },
-    { label: 'Pillowcase Pairs', category: 'Pillowcases', count: '10 Styles', desc: 'Standard & European tailored envelope pairs' },
-    { label: 'Bed Sheets & Sets', category: 'Bed Sheets & Sets', count: '18 Styles', desc: 'Complete coordinated duvet and sheet suites' },
+    { label: 'Quilt Covers', category: 'Quilt Covers', count: categoryCount('Quilt Covers'), desc: 'Linen, corduroy & organic cotton with invisible zippers' },
+    { label: 'Fitted Sheets', category: 'Fitted Sheets', count: categoryCount('Fitted Sheets'), desc: '55cm extra-deep wall with thick ribbed elastic' },
+    { label: 'Flat Sheets', category: 'Flat Sheets', count: categoryCount('Flat Sheets'), desc: 'Generously tailored drape in French flax & percale' },
+    { label: 'Pillowcase Pairs', category: 'Pillowcases', count: categoryCount('Pillowcases'), desc: 'Standard & European tailored envelope pairs' },
+    { label: 'Bed Sheets & Sets', category: 'Bed Sheets & Sets', count: categoryCount('Bed Sheets & Sets'), desc: 'Complete coordinated duvet and sheet suites' },
   ];
 
   const layersAndAccents: DepartmentItem[] = [
-    { label: 'Blankets & Bed Covers', category: 'Blankets & Bed Covers', count: '19 Styles', desc: 'Rory washed cotton & flannelette layers' },
-    { label: 'Cushions', category: 'Cushions', count: '31 Styles', desc: 'Plush bouclé, velvet & ribbed corduroy cushions' },
-    { label: 'Quilts & Pillows', category: 'Quilts & Pillows', count: '12 Styles', desc: 'Australian wool, cloud corn & recycled down' },
-    { label: 'Protectors & Toppers', category: 'Protectors & Toppers', count: '7 Styles', desc: 'Breathable mattress & pillow protection' },
+    { label: 'Blankets & Bed Covers', category: 'Blankets & Bed Covers', count: categoryCount('Blankets & Bed Covers'), desc: 'Rory washed cotton & flannelette layers' },
+    { label: 'Cushions', category: 'Cushions', count: categoryCount('Cushions'), desc: 'Plush bouclé, velvet & ribbed corduroy cushions' },
+    { label: 'Quilts & Pillows', category: 'Quilts & Pillows', count: categoryCount('Quilts & Pillows'), desc: 'Australian wool, cloud corn & recycled down' },
+    { label: 'Protectors & Toppers', category: 'Protectors & Toppers', count: categoryCount('Protectors & Toppers'), desc: 'Breathable mattress & pillow protection' },
   ];
 
   const livingAndFamily: DepartmentItem[] = [
-    { label: 'Bath & Towels', category: 'Bath & Towels', count: '6 Styles', desc: '600 GSM organic cotton bath sheets & robes' },
-    { label: 'Sleepwear', category: 'Sleepwear', count: '9 Styles', desc: 'Cloudknit jersey loungewear & flannelette robes' },
-    { label: 'Wellness', category: 'Wellness', count: '8 Styles', desc: 'Mulberry silk eye masks & calming sleep mists' },
-    { label: 'Kids & Baby', category: 'Kids & Baby', count: '16 Styles', desc: 'Cot sheets, toddler quilts & baby swaddles' },
+    { label: 'Bath & Towels', category: 'Bath & Towels', count: categoryCount('Bath & Towels'), desc: '600 GSM organic cotton bath sheets & robes' },
+    { label: 'Sleepwear', category: 'Sleepwear', count: categoryCount('Sleepwear'), desc: 'Cloudknit jersey loungewear & flannelette robes' },
+    { label: 'Wellness', category: 'Wellness', count: categoryCount('Wellness'), desc: 'Mulberry silk eye masks & calming sleep mists' },
+    { label: 'Kids & Baby', category: 'Kids & Baby', count: categoryCount('Kids & Baby'), desc: 'Cot sheets, toddler quilts & baby swaddles' },
   ];
 
   const signatureFabrics = [
@@ -181,8 +190,12 @@ export const Header: React.FC<HeaderProps> = ({
       {/* 
         Announcement Strip: Loomhouse Ticker (#2C1F16 Deep Brown / #EBDEC7 Warm Beige)
       */}
-      <div 
+      <div
         className="w-full py-2 px-3 sm:px-6 text-center pointer-events-auto bg-[#2C1F16] text-[#EBDEC7] border-b border-[#C8BAAF]/25 font-grotesque text-xs font-medium"
+        onMouseEnter={() => setAnnouncementPaused(true)}
+        onMouseLeave={() => setAnnouncementPaused(false)}
+        onFocus={() => setAnnouncementPaused(true)}
+        onBlur={() => setAnnouncementPaused(false)}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center justify-between text-[10px] sm:text-xs">
           <span className="hidden md:inline font-semibold tracking-[0.2em] uppercase text-[#C8BAAF]">

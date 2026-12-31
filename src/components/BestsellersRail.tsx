@@ -151,8 +151,8 @@ export const BestsellersRail: React.FC<BestsellersRailProps> = ({
             <div className="flex items-center space-x-3 self-end sm:self-auto">
               {/* Progress Indicator (transform scaleX) */}
               <div className="hidden sm:flex items-center space-x-2">
-                <span className="text-[11px] font-sans text-umber/65 tabular-nums">
-                  0{scrollIndex + 1} / 0{maxIndex + 1}
+                <span className="text-[11px] font-sans text-umber/75 tabular-nums">
+                  {String(scrollIndex + 1).padStart(2, '0')} / {String(maxIndex + 1).padStart(2, '0')}
                 </span>
                 <div className="w-16 h-0.5 bg-sand-border rounded-xs overflow-hidden">
                   <div

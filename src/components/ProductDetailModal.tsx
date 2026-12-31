@@ -402,7 +402,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             
             <div>
               {/* Category & Rating */}
-              <div className="flex items-center justify-between text-xs font-grotesque text-[#2C1F16]/75 mb-1">
+              <div className="flex items-center justify-between text-xs font-grotesque text-[#2C1F16]/75 mb-1 pr-12 lg:pr-0">
                 <span className="uppercase tracking-widest font-semibold text-[#2C1F16]">
                   {product.category}
                 </span>

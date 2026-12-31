@@ -56,7 +56,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       setPromoDiscount(0.10);
       setPromoApplied(true);
     } else {
-      setPromoError('Please enter a valid code (Try: LOOMHOUSE10)');
+      setPromoError('Please enter a valid code.');
     }
   };
 
@@ -254,7 +254,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       type="text"
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value)}
-                      placeholder="Privilege code (try LOOMHOUSE10)"
+                      placeholder="Privilege code"
                       className="w-full px-3 py-2 bg-chalk border border-sand-border rounded-xs text-xs text-soft-graphite uppercase placeholder:normal-case focus:border-umber focus-visible:outline-1 focus-visible:outline-umber"
                     />
                   </div>
@@ -273,7 +273,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   </button>
                 </div>
               )}
-              {promoError && <p className="text-[11px] text-terracotta">{promoError}</p>}
+              {promoError && <p role="alert" className="text-[11px] text-terracotta">{promoError}</p>}
 
               {/* Subtotals & Calculations in PKR */}
               <div className="space-y-1.5 text-xs font-sans text-soft-graphite">
