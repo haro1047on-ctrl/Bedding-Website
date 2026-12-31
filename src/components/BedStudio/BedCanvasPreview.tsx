@@ -409,6 +409,7 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                           alt={`${layer.product.name} in ${layer.color.name}`}
                           className="w-full h-full object-cover object-center group-hover-lift transition-transform duration-500 ease-loom-out"
                           loading="lazy"
+              decoding="async"
                           onError={() => handleImageError(errorKey)}
                         />
                       ) : (

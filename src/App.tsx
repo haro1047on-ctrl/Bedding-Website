@@ -9,11 +9,19 @@ import { BestsellersRail } from './components/BestsellersRail';
 import { SplitEditorialBanner } from './components/SplitEditorialBanner';
 import { QualityTrust } from './components/QualityTrust';
 import { Footer } from './components/Footer';
-import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer } from './components/CartDrawer';
 import { SearchModal } from './components/SearchModal';
-import { CatalogView } from './components/CatalogView';
-import { BedStudioView } from './components/BedStudio/BedStudioView';
+// Heavy views/modals are code-split: catalogue, Bed Studio and product
+// modal load on demand so the homepage initial bundle stays lean.
+const ProductDetailModal = React.lazy(() =>
+  import('./components/ProductDetailModal').then((m) => ({ default: m.ProductDetailModal }))
+);
+const CatalogView = React.lazy(() =>
+  import('./components/CatalogView').then((m) => ({ default: m.CatalogView }))
+);
+const BedStudioView = React.lazy(() =>
+  import('./components/BedStudio/BedStudioView').then((m) => ({ default: m.BedStudioView }))
+);
 
 const SizeGuideModal = React.lazy(() =>
   import('./components/SizeGuideModal').then((m) => ({ default: m.SizeGuideModal }))
@@ -370,11 +378,13 @@ export function App() {
       {/* Main Content Router */}
       <main id="main-content" className="flex-1">
         {activeView === 'builder' ? (
+          <React.Suspense fallback={<div className="pt-32 pb-24 text-center text-xs uppercase tracking-[0.2em] text-[#2C1F16]/75" role="status">Loading Bed Studio…</div>}>
           <BedStudioView
             products={PRODUCTS}
             onNavigateHome={handleNavigateHome}
             onNavigateCatalog={() => handleSelectCategory('all')}
           />
+          </React.Suspense>
         ) : activeView === 'home' ? (
           <>
             {/* Hero Video / Living-Still Section */}
@@ -414,6 +424,7 @@ export function App() {
             <QualityTrust />
           </>
         ) : (
+          <React.Suspense fallback={<div className="pt-32 pb-24 text-center text-xs uppercase tracking-[0.2em] text-[#2C1F16]/75" role="status">Loading bedding…</div>}>
           <CatalogView
             products={PRODUCTS}
             initialCategory={catalogCategory}
@@ -421,6 +432,7 @@ export function App() {
             onQuickView={handleSelectProduct}
             onNavigateHome={handleNavigateHome}
           />
+          </React.Suspense>
         )}
       </main>
 
@@ -436,6 +448,7 @@ export function App() {
       />
 
       {/* Product Detail Modal (with directional gallery slide motion) */}
+      <React.Suspense fallback={null}>
       {selectedProduct && (
         <ProductDetailModal
           product={selectedProduct}
@@ -471,6 +484,7 @@ export function App() {
         products={PRODUCTS}
         onSelectProduct={handleSelectProduct}
       />
+      </React.Suspense>
 
       {/* Secondary Modals (lazy-loaded on demand) */}
       <React.Suspense fallback={null}>

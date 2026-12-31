@@ -82,6 +82,7 @@ export const EditorialVignettes: React.FC<EditorialVignettesProps> = ({
               alt={tile.alt}
               className="w-full h-full object-cover image-reveal"
               loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-[#2C1F16]/30 pointer-events-none" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#2C1F16]/60 via-transparent to-[#2C1F16]/25 pointer-events-none" />

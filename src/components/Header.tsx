@@ -672,6 +672,7 @@ export const Header: React.FC<HeaderProps> = ({
                       alt="Darcy Corduroy Quilt Cover in Russet"
                       className="w-full h-32 object-cover hover:scale-[1.025] transition-transform duration-500 ease-[var(--ease-out)]"
                       loading="lazy"
+              decoding="async"
                     />
                   </div>
 

@@ -5,6 +5,7 @@ import { formatPKR, FREE_SHIPPING_THRESHOLD_PKR } from '../utils/format';
 import { useAnimatedMount } from '../hooks/useMotion';
 import { useDialog } from '../hooks/useDialog';
 import { getColourwayImage } from '../utils/colourway';
+import { shopifyImageAtWidth } from '../utils/images';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -158,7 +159,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   {/* Thumbnail (Strict colourway image resolution) */}
                   {getColourwayImage(item.selectedColor) ? (
                     <img
-                      src={getColourwayImage(item.selectedColor)}
+                      src={shopifyImageAtWidth(getColourwayImage(item.selectedColor), 320)}
+                      loading="lazy"
+                      decoding="async"
+                      width={160}
+                      height={192}
                       alt={`${item.product.name} in ${item.selectedColor.name}`}
                       className="w-20 h-24 object-cover bg-oat-stone/30 border border-sand-border rounded-xs flex-shrink-0"
                     />

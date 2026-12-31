@@ -173,6 +173,7 @@ export const ShopTheLook: React.FC<ShopTheLookProps> = ({
                     alt={look.title}
                     className="w-full h-full object-cover text-transparent"
                     loading="lazy"
+              decoding="async"
                   />
 
                   {/* Hotspots (visible only on active look) */}

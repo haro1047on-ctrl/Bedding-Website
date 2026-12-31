@@ -74,6 +74,7 @@ export const AtelierManifesto: React.FC<AtelierManifestoProps> = ({ onOpenMateri
                   alt={detail.title}
                   className="w-full h-full object-cover image-reveal"
                   loading="lazy"
+              decoding="async"
                 />
               </div>
 

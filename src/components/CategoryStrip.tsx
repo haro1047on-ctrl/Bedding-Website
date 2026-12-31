@@ -198,6 +198,7 @@ export const CategoryStrip: React.FC<CategoryStripProps> = ({
               alt={tile.alt}
               className="w-full h-full object-cover image-reveal"
               loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#2C1F16]/45 via-transparent to-transparent pointer-events-none" />
             <div className="absolute inset-x-3 bottom-4 z-10 flex justify-center">

@@ -40,6 +40,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ onSelectArticle 
                     alt={article.title}
                     className="w-full h-full object-cover group-hover-lift"
                     loading="lazy"
+              decoding="async"
                   />
                 </div>
 

@@ -23,6 +23,7 @@ export const SplitEditorialBanner: React.FC<SplitEditorialBannerProps> = ({
             alt="Loomhouse Darcy Corduroy bedding in Russet"
             className="w-full h-full object-cover"
             loading="lazy"
+              decoding="async"
           />
         </div>
         <div className="relative hidden md:block h-full overflow-hidden border-l border-[#EBDEC7]/40">
@@ -31,6 +32,7 @@ export const SplitEditorialBanner: React.FC<SplitEditorialBannerProps> = ({
             alt="Loomhouse French flax linen bed sheets in Warm White and Cloud"
             className="w-full h-full object-cover"
             loading="lazy"
+              decoding="async"
           />
         </div>
       </div>

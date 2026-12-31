@@ -95,6 +95,10 @@ export const Hero: React.FC<HeroProps> = ({
   const [progressKey, setProgressKey] = useState(0);
   const [textVisible, setTextVisible] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  // Poster-first: hero video only on larger screens without Save-Data /
+  // reduced-motion. Small screens, save-data and reduced-motion get the
+  // poster image and never download the video.
+  const [allowHeroVideo, setAllowHeroVideo] = useState(false);
 
   const isPaused = isHovered || isFocused;
 
@@ -115,13 +119,30 @@ export const Hero: React.FC<HeroProps> = ({
     }
   }, []);
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const wide = window.matchMedia('(min-width: 768px)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => {
+      const saveData = Boolean((navigator as any).connection?.saveData);
+      setAllowHeroVideo(wide.matches && !reduced.matches && !saveData);
+    };
+    update();
+    wide.addEventListener('change', update);
+    reduced.addEventListener('change', update);
+    return () => {
+      wide.removeEventListener('change', update);
+      reduced.removeEventListener('change', update);
+    };
+  }, []);
+
   // Preload images and manage mount state
   useEffect(() => {
     isMountedRef.current = true;
-    HERO_SLIDES.forEach(slide => {
-      const img = new Image();
-      img.src = slide.image;
-    });
+    // Only the first (LCP) slide is preloaded; later slides load lazily
+    // via their lazy <img> so mobile data is not spent upfront.
+    const img = new Image();
+    img.src = HERO_SLIDES[0].image;
 
     return () => {
       isMountedRef.current = false;
@@ -171,7 +192,7 @@ export const Hero: React.FC<HeroProps> = ({
 
   // Automated advancement every 6 seconds when not paused
   useEffect(() => {
-    if (isPaused) {
+    if (isPaused || prefersReducedMotion) {
       if (autoAdvanceTimerRef.current) {
         clearTimeout(autoAdvanceTimerRef.current);
         autoAdvanceTimerRef.current = null;
@@ -201,7 +222,7 @@ export const Hero: React.FC<HeroProps> = ({
         autoAdvanceTimerRef.current = null;
       }
     };
-  }, [currentIndex, isPaused]);
+  }, [currentIndex, isPaused, prefersReducedMotion]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -292,7 +313,7 @@ export const Hero: React.FC<HeroProps> = ({
               }`}
               aria-hidden={!isCurrent}
             >
-              {slide.video && !prefersReducedMotion ? (
+              {slide.video && allowHeroVideo && !prefersReducedMotion ? (
                 <video
                   autoPlay
                   muted
@@ -317,6 +338,10 @@ export const Hero: React.FC<HeroProps> = ({
                   }`}
                   style={{ objectPosition: slide.objectPosition || 'center center' }}
                   loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchPriority={idx === 0 ? 'high' : 'low'}
+                  width={1600}
+                  height={1000}
                 />
               )}
 

@@ -29,6 +29,7 @@ export const Newsletter: React.FC<NewsletterProps> = ({ onOpenBuildBed }) => {
               alt="Loomhouse — Textiles · Home · Living"
               className="h-14 sm:h-16 w-auto object-contain"
               loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -61,6 +62,7 @@ export const Newsletter: React.FC<NewsletterProps> = ({ onOpenBuildBed }) => {
               alt="Loomhouse sunlit oatmeal linen pillows styled for Bed Studio"
               className="aspect-[4/3] w-full object-cover hover:scale-[1.025] transition-transform duration-500 ease-[var(--ease-out)]"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

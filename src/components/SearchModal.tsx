@@ -4,6 +4,7 @@ import { Search, X, ArrowRight, ImageOff } from 'lucide-react';
 import { formatPKR } from '../utils/format';
 import { useDialog } from '../hooks/useDialog';
 import { getColourwayImage } from '../utils/colourway';
+import { shopifyImageAtWidth } from '../utils/images';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -164,7 +165,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
                           return primaryImg ? (
                             <img
-                              src={primaryImg}
+                              src={shopifyImageAtWidth(primaryImg, 160)}
+                              loading="lazy"
+                              decoding="async"
+                              width={96}
+                              height={96}
                               alt={product.name}
                               className="w-12 h-12 object-cover border border-sand-border rounded-xs flex-shrink-0"
                             />

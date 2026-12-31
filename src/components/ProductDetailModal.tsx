@@ -4,6 +4,7 @@ import { getColourwayGallery, dedupeColours } from '../utils/colourway';
 import { Product, BedSize, ColorVariant } from '../types';
 import { X, Star, ShieldCheck, Plus, Minus, ChevronDown, Check, ArrowLeft, ArrowRight, ImageOff } from 'lucide-react';
 import { formatPKR } from '../utils/format';
+import { shopifySrcSet, shopifyImageAtWidth } from '../utils/images';
 
 interface ProductDetailModalProps {
   product: Product;
@@ -308,7 +309,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       }}
                     >
                       <img
-                        src={img}
+                        src={shopifyImageAtWidth(img, 1080)}
+                        srcSet={shopifySrcSet(img, [480, 640, 800, 1080, 1440])}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        width={1080}
+                        height={1350}
+                        decoding="async"
                         alt={`${product.name} - ${selectedColor.name} (View ${idx + 1})`}
                         className="w-full h-full object-cover"
                       />
@@ -361,7 +367,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     }`}
                     aria-label={`Show image ${idx + 1}`}
                   >
-                    <img src={img} alt="" className="w-full h-full object-cover" />
+                    <img src={shopifyImageAtWidth(img, 160)} alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" width={160} height={200} />
                   </button>
                 ))}
               </div>

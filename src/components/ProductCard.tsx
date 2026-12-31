@@ -3,6 +3,7 @@ import { Product, ColorVariant } from '../types';
 import { Star, Eye, ImageOff } from 'lucide-react';
 import { formatPKR } from '../utils/format';
 import { getColourwayGallery, dedupeColours } from '../utils/colourway';
+import { shopifySrcSet, shopifyImageAtWidth } from '../utils/images';
 
 interface ProductCardProps {
   product: Product;
@@ -66,18 +67,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {currentImage ? (
           <>
             <img
-              src={currentImage}
+              src={shopifyImageAtWidth(currentImage, 800)}
+              srcSet={shopifySrcSet(currentImage)}
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              width={800}
+              height={1000}
               alt={`${product.name} in ${activeColor.name}`}
               className="pointer-events-none w-full h-full object-cover object-center transition-transform duration-500 ease-loom-out text-transparent group-hover-lift"
               loading="lazy"
+              decoding="async"
             />
             {isHovered && !hoverColor && secondaryImage && secondaryImage !== currentImage && (
               <img
-                src={secondaryImage}
+                src={shopifyImageAtWidth(secondaryImage, 800)}
+                srcSet={shopifySrcSet(secondaryImage)}
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                width={800}
+                height={1000}
                 alt={`${product.name} alternate view`}
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ease-loom-out animate-fadeIn pointer-events-none"
                 loading="lazy"
+              decoding="async"
               />
             )}
           </>
