@@ -6,7 +6,25 @@
     <meta name="site-kind" content="other" />
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin />
     <link rel="dns-prefetch" href="https://cdn.shopify.com" />
-    <link rel="preload" as="image" href="/assets/brand/panels/08-sunlit-linen-pillows.jpg" fetchpriority="high" />
+    <!-- Hero poster preload, home view only: deep links to Bed Studio /
+         catalogue / a product never show the hero, so skip the fetch.
+         Runs synchronously in <head>, before the app bundle. -->
+    <script>
+      (function () {
+        var p = new URLSearchParams(window.location.search);
+        var deepLink =
+          p.get('view') === 'builder' || p.get('view') === 'catalog' ||
+          p.has('product') || p.has('category') || p.has('color') ||
+          p.has('colour') || p.has('fabric') || p.has('material') ||
+          p.has('size') || p.has('price') || p.has('sort');
+        if (deepLink) return;
+        var l = document.createElement('link');
+        l.rel = 'preload'; l.as = 'image';
+        l.href = '/assets/brand/panels/08-sunlit-linen-pillows.jpg';
+        l.fetchPriority = 'high';
+        document.head.appendChild(l);
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/assets/brand/loomhouse-monogram.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Loomhouse | TEXTILES | HOME | LIVING</title>

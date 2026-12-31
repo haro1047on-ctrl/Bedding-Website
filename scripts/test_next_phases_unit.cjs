@@ -66,5 +66,17 @@ delete global.window;
 let threw = false;
 try { trackEvent('view_cart', {}); } catch { threw = true; }
 assert(!threw, 'analytics no-op without window/dataLayer');
+
+const pu = loadModule('src/utils/productUrl.ts');
+const sample = PRODUCTS[0];
+assert(pu.findProductBySlug(PRODUCTS, sample.id) === sample, 'exact product slug resolves');
+assert(pu.findProductBySlug(PRODUCTS, 'linen') === undefined, 'truncated slug does not substring-match');
+assert(pu.findProductBySlug(PRODUCTS, sample.id.slice(0, -2)) === undefined, 'near-miss slug does not match');
+assert(pu.findProductBySlug(PRODUCTS, '') === undefined && pu.findProductBySlug(PRODUCTS, null) === undefined, 'empty slug resolves nothing');
+const vq = pu.withVariantParam('?view=catalog&category=Quilt+Covers&utm=x', 'Warm White');
+const vp = new URLSearchParams(vq);
+assert(vp.get('variant') === 'Warm White' && vp.get('view') === 'catalog' && vp.get('utm') === 'x', 'variant sync preserves other params');
+assert(new URLSearchParams(pu.withVariantParam('?variant=Old&product=a', 'New')).get('variant') === 'New', 'variant sync replaces existing variant');
+
 console.log(`\nNext-phases unit: ${passed}/${total} passed`);
 if (passed !== total) process.exit(1);

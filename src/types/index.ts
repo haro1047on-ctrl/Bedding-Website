@@ -136,6 +136,8 @@ export interface CartItem {
   selectedSize: BedSize;
   quantity: number;
   unitPrice: number;
+  /** Bed Studio layer this line came from (e.g. 'Fitted Sheet'), if any. */
+  suiteLayer?: string;
 }
 
 export interface BedroomLook {

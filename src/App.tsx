@@ -12,6 +12,8 @@ import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
 import { SearchModal } from './components/SearchModal';
 import { trackEvent } from './utils/analytics';
+import { LazySectionBoundary } from './components/ErrorBoundary';
+import { findProductBySlug, withVariantParam } from './utils/productUrl';
 // Heavy views/modals are code-split: catalogue, Bed Studio and product
 // modal load on demand so the homepage initial bundle stays lean.
 const ProductDetailModal = React.lazy(() =>
@@ -100,9 +102,14 @@ export function App() {
         const quantity = Math.min(99, Math.max(1, Math.floor(Number(entry?.quantity) || 1)));
         const unitPrice = (product.variantPrices && product.variantPrices[entry.size]) ?? product.price;
         const key = `${product.id}-${color.name}-${entry.size}`;
+        const suiteLayer =
+          typeof entry?.layerLabel === 'string' && entry.layerLabel.trim()
+            ? entry.layerLabel.trim().slice(0, 60)
+            : undefined;
         const existing = byKey.get(key);
         if (existing) {
           existing.quantity = Math.min(99, existing.quantity + quantity);
+          if (!existing.suiteLayer && suiteLayer) existing.suiteLayer = suiteLayer;
         } else {
           const item: CartItem = {
             id: key,
@@ -111,6 +118,7 @@ export function App() {
             selectedSize: entry.size,
             quantity,
             unitPrice,
+            suiteLayer,
           };
           byKey.set(key, item);
           restored.push(item);
@@ -131,6 +139,7 @@ export function App() {
           colorName: i.selectedColor.name,
           size: i.selectedSize,
           quantity: i.quantity,
+          ...(i.suiteLayer ? { layerLabel: i.suiteLayer } : {}),
         })))
       );
     } catch {
@@ -203,20 +212,24 @@ export function App() {
   // True when we pushed the ?product= entry ourselves, so closing the
   // modal can use history.back() and Back/Forward stay coherent.
   const productPushedRef = useRef(false);
+  // Last product a view_product event fired for, so deep-link/popstate
+  // opens are tracked once and re-opens after close fire again.
+  const lastViewedProductRef = useRef<string | null>(null);
 
   const syncProductFromUrl = () => {
     const params = new URLSearchParams(window.location.search);
     const prodId = params.get('product');
     if (!prodId) {
+      lastViewedProductRef.current = null;
       setSelectedProduct(null);
       setSelectedProductColor(undefined);
       return;
     }
-    const found =
-      PRODUCTS.find((p) => p.id === prodId) ||
-      PRODUCTS.find((p) => p.id.includes(prodId));
+    // Exact slug only: a truncated ?product= must not open a substring match.
+    const found = findProductBySlug(PRODUCTS, prodId);
     if (!found) {
       // Invalid slug: ignore gracefully, keep current view.
+      lastViewedProductRef.current = null;
       setSelectedProduct(null);
       setSelectedProductColor(undefined);
       return;
@@ -225,6 +238,10 @@ export function App() {
     const colour = colourParam
       ? found.colors.find((c) => c.name.toLowerCase() === colourParam.toLowerCase())
       : undefined;
+    if (lastViewedProductRef.current !== found.id) {
+      lastViewedProductRef.current = found.id;
+      trackEvent('view_product', { product_id: found.id });
+    }
     setSelectedProduct(found);
     setSelectedProductColor(colour);
   };
@@ -291,7 +308,11 @@ export function App() {
         const key = `${line.product.id}-${line.color.name}-${line.size}`;
         const idx = next.findIndex(i => i.id === key);
         if (idx >= 0) {
-          next[idx] = { ...next[idx], quantity: Math.min(99, next[idx].quantity + line.quantity) };
+          next[idx] = {
+            ...next[idx],
+            quantity: Math.min(99, next[idx].quantity + line.quantity),
+            suiteLayer: next[idx].suiteLayer ?? line.layerLabel,
+          };
         } else {
           next.push({
             id: key,
@@ -300,6 +321,7 @@ export function App() {
             selectedSize: line.size,
             quantity: line.quantity,
             unitPrice,
+            suiteLayer: line.layerLabel,
           });
         }
       }
@@ -328,7 +350,8 @@ export function App() {
   };
 
   const handleCheckout = () => {
-    trackEvent('begin_checkout', { items: totalCartCount });
+    // Checkout is deferred: no begin_checkout event until a real
+    // checkout flow exists, so analytics never overstate intent.
     alert('Thank you for exploring Loomhouse! All orders are packaged in reusable natural linen pouches with complimentary express delivery.');
   };
 
@@ -400,6 +423,7 @@ export function App() {
   const handleSelectProduct = (product: Product, initialColor?: ColorVariant) => {
     setSelectedProduct(product);
     setSelectedProductColor(initialColor);
+    lastViewedProductRef.current = product.id;
     trackEvent('view_product', { product_id: product.id });
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -433,8 +457,24 @@ export function App() {
         window.location.pathname + (remaining ? `?${remaining}` : '') + window.location.hash
       );
     }
+    lastViewedProductRef.current = null;
     setSelectedProduct(null);
     setSelectedProductColor(undefined);
+  };
+
+  // Colourway change inside the modal: keep ?variant= shareable via
+  // replaceState (no history spam), preserving all other params.
+  // Deliberately does not setSelectedProductColor — that would reset
+  // the modal's size/quantity state via its initialColor effect.
+  const handleProductColorChange = (color: ColorVariant) => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (!selectedProduct || params.get('product') !== selectedProduct.id) return;
+    const newUrl =
+      window.location.pathname +
+      withVariantParam(window.location.search, color.name) +
+      window.location.hash;
+    window.history.replaceState(null, '', newUrl);
   };
 
   const handleScrollToSection = (sectionId: string) => {
@@ -486,6 +526,7 @@ export function App() {
       {/* Main Content Router */}
       <main id="main-content" className="flex-1">
         {activeView === 'builder' ? (
+          <LazySectionBoundary label="Bed Studio" resetKey={activeView}>
           <React.Suspense fallback={<div className="pt-32 pb-24 text-center text-xs uppercase tracking-[0.2em] text-[#2C1F16]/75" role="status">Loading Bed Studio…</div>}>
           <BedStudioView
             products={PRODUCTS}
@@ -494,6 +535,7 @@ export function App() {
             onAddSuiteToBag={handleAddSuiteToBag}
           />
           </React.Suspense>
+          </LazySectionBoundary>
         ) : activeView === 'home' ? (
           <>
             {/* Hero Video / Living-Still Section */}
@@ -533,6 +575,7 @@ export function App() {
             <QualityTrust />
           </>
         ) : (
+          <LazySectionBoundary label="The catalogue" resetKey={activeView}>
           <React.Suspense fallback={<div className="pt-32 pb-24 text-center text-xs uppercase tracking-[0.2em] text-[#2C1F16]/75" role="status">Loading bedding…</div>}>
           <CatalogView
             products={PRODUCTS}
@@ -542,6 +585,7 @@ export function App() {
             onNavigateHome={handleNavigateHome}
           />
           </React.Suspense>
+          </LazySectionBoundary>
         )}
       </main>
 
@@ -556,7 +600,9 @@ export function App() {
         onNavigateHome={handleNavigateHome}
       />
 
-      {/* Product Detail Modal (with directional gallery slide motion) */}
+      {/* Product Detail Modal: boundary wraps the modal only, so a slow
+          or failed chunk never unmounts the cart drawer / search. */}
+      <LazySectionBoundary label="Product details" compact resetKey={selectedProduct?.id}>
       <React.Suspense fallback={null}>
       {selectedProduct && (
         <ProductDetailModal
@@ -566,8 +612,11 @@ export function App() {
           onClose={handleCloseProduct}
           onAddToCart={handleAddToCart}
           onOpenSizeGuide={() => setSizeGuideOpen(true)}
+          onColorChange={handleProductColorChange}
         />
       )}
+      </React.Suspense>
+      </LazySectionBoundary>
 
       {/* Cart Drawer */}
       <CartDrawer
@@ -590,9 +639,9 @@ export function App() {
         products={PRODUCTS}
         onSelectProduct={handleSelectProduct}
       />
-      </React.Suspense>
 
       {/* Secondary Modals (lazy-loaded on demand) */}
+      <LazySectionBoundary label="That guide" compact resetKey={`${sizeGuideOpen}-${careGuideOpen}-${selectedArticle?.id ?? ''}`}>
       <React.Suspense fallback={null}>
         {sizeGuideOpen && (
           <SizeGuideModal
@@ -617,6 +666,7 @@ export function App() {
           />
         )}
       </React.Suspense>
+      </LazySectionBoundary>
 
     </div>
   );

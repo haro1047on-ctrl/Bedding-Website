@@ -199,6 +199,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       <span className="text-[11px] text-olive-ink font-sans">
                         {item.product.material}
                       </span>
+                      {item.suiteLayer && (
+                        <span className="block text-[11px] text-soft-graphite/70 font-sans">
+                          Bed Studio · {item.suiteLayer}
+                        </span>
+                      )}
                     </div>
 
                     {/* Quantity Controls & Price in PKR */}

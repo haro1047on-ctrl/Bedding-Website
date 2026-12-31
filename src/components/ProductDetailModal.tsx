@@ -20,6 +20,7 @@ interface ProductDetailModalProps {
     unitPrice?: number
   ) => void;
   onOpenSizeGuide: () => void;
+  onColorChange?: (color: ColorVariant) => void;
 }
 
 // Dummy stock states are hidden until SHOW_STOCK_STATES is enabled.
@@ -41,6 +42,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   onClose,
   onAddToCart,
   onOpenSizeGuide,
+  onColorChange,
 }) => {
   const [selectedColor, setSelectedColor] = useState<ColorVariant>(() => initialColor || product?.colors?.[0] || { name: '', hex: '', image: '' });
   const [selectedSize, setSelectedSize] = useState<BedSize>(() => {
@@ -185,6 +187,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       transitionTimerRef.current = null;
     }
     setSelectedColor(color);
+    onColorChange?.(color);
     setSelectedImageIndex(0);
     setPreviousImageIndex(null);
     setIsTransitioning(false);

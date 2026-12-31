@@ -7,7 +7,7 @@ export type AnalyticsEvent =
   | 'view_cart'
   | 'add_to_cart'
   | 'add_suite_to_bag'
-  | 'begin_checkout'
+  // 'begin_checkout' returns when a real checkout flow ships.
   | 'view_product';
 
 export const trackEvent = (
