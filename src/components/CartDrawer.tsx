@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { CartItem } from '../types';
 import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight, ShieldCheck, Check, ImageOff } from 'lucide-react';
 import { formatPKR, FREE_SHIPPING_THRESHOLD_PKR } from '../utils/format';
 import { useAnimatedMount } from '../hooks/useMotion';
+import { useDialog } from '../hooks/useDialog';
+import { getColourwayImage } from '../utils/colourway';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -29,14 +31,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [promoError, setPromoError] = useState('');
   const { rendered, visible } = useAnimatedMount(isOpen, 180);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialog(isOpen, onClose, panelRef);
 
   if (!rendered) return null;
 
@@ -77,6 +73,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       {/* Slide-over Panel */}
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
         <div
+          ref={panelRef}
           role="dialog"
           aria-modal="true"
           aria-label="Your Bedding Bag"
@@ -93,7 +90,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <h3 className="font-serif text-xl sm:text-2xl text-umber font-normal">
                   Your Bedding Bag
                 </h3>
-                <span className="text-xs font-sans text-umber/65 tabular-nums">
+                <span className="text-xs font-sans text-umber/75 tabular-nums">
                   ({items.reduce((acc, i) => acc + i.quantity, 0)})
                 </span>
               </div>
@@ -120,7 +117,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     Add <strong className="text-umber font-semibold">{formatPKR(amountToFreeShipping)}</strong> more for free delivery
                   </span>
                 )}
-                <span className="text-[11px] text-umber/65 font-medium tabular-nums">{shippingProgress}%</span>
+                <span className="text-[11px] text-umber/75 font-medium tabular-nums">{shippingProgress}%</span>
               </div>
               <div className="w-full bg-sand-border h-1.5 rounded-xs overflow-hidden">
                 <div 
@@ -135,7 +132,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           <div className="flex-1 overflow-y-auto p-5 sm:p-6 divide-y divide-sand-border">
             {items.length === 0 ? (
               <div className="text-center py-16 space-y-4">
-                <div className="w-12 h-12 mx-auto rounded-xs bg-porcelain flex items-center justify-center text-umber/60 border border-sand-border">
+                <div className="w-12 h-12 mx-auto rounded-xs bg-porcelain flex items-center justify-center text-umber/75 border border-sand-border">
                   <ShoppingBag className="w-6 h-6 stroke-[1.2]" />
                 </div>
                 <h4 className="font-serif text-xl text-umber font-normal">
@@ -159,15 +156,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               items.map((item) => (
                 <div key={item.id} className="py-4 flex space-x-4">
                   {/* Thumbnail (Strict colourway image resolution) */}
-                  {item.selectedColor?.image ? (
+                  {getColourwayImage(item.selectedColor) ? (
                     <img
-                      src={item.selectedColor.image}
+                      src={getColourwayImage(item.selectedColor)}
                       alt={`${item.product.name} in ${item.selectedColor.name}`}
                       className="w-20 h-24 object-cover bg-oat-stone/30 border border-sand-border rounded-xs flex-shrink-0"
                     />
                   ) : (
                     <div className="w-20 h-24 bg-porcelain border border-sand-border rounded-xs flex-shrink-0 flex flex-col items-center justify-center p-1 text-center">
-                      <ImageOff className="w-4 h-4 text-umber/60 mb-1" />
+                      <ImageOff className="w-4 h-4 text-umber/75 mb-1" />
                       <span className="text-[9px] text-umber/75 uppercase font-sans">
                         {item.selectedColor.name}
                       </span>
@@ -184,7 +181,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         <button
                           type="button"
                           onClick={() => onRemoveItem(item.id)}
-                          className="text-umber/55 hover:text-umber p-2 -mr-1.5 press-scale rounded-xs"
+                          className="text-umber/75 hover:text-umber p-2 -mr-1.5 press-scale rounded-xs"
                           aria-label="Remove item"
                         >
                           <Trash2 className="w-3.5 h-3.5" />

@@ -49,7 +49,7 @@ export const BedStudioSummaryBar: React.FC<BedStudioSummaryBarProps> = ({
                   </option>
                 ))}
               </select>
-              <ChevronDown className="w-3.5 h-3.5 text-umber/60 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="w-3.5 h-3.5 text-umber/75 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
 
@@ -105,7 +105,7 @@ export const BedStudioSummaryBar: React.FC<BedStudioSummaryBarProps> = ({
               type="button"
               data-testid="add-suite-to-bag-button"
               disabled={true}
-              className="py-2.5 px-4 sm:px-6 bg-sand-subtle/70 text-umber/60 border border-sand-border rounded-xs text-xs font-grotesque uppercase tracking-wider font-semibold cursor-not-allowed flex items-center space-x-2"
+              className="py-2.5 px-4 sm:px-6 bg-sand-subtle/70 text-umber/75 border border-sand-border rounded-xs text-xs font-grotesque uppercase tracking-wider font-semibold cursor-not-allowed flex items-center space-x-2"
               aria-disabled="true"
               aria-label="Suite Bundle Checkout Coming Soon"
             >

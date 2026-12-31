@@ -71,8 +71,63 @@ export function App() {
   const [selectedProductColor, setSelectedProductColor] = useState<ColorVariant | undefined>(undefined);
   const [selectedArticle, setSelectedArticle] = useState<JournalArticle | null>(null);
 
-  // Cart State (Initialized empty for a new visitor)
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  // Cart state, persisted to localStorage and validated against the
+  // catalogue on load (unknown products/colours/sizes are dropped and
+  // prices are recomputed from catalogue data, never trusted from storage).
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+    try {
+      const raw = window.localStorage.getItem('loomhouse-cart-v1');
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      const restored: CartItem[] = [];
+      for (const entry of parsed) {
+        const product = PRODUCTS.find((p) => p.id === entry?.productId);
+        if (!product) continue;
+        const color = product.colors.find((c) => c.name === entry?.colorName);
+        if (!color || !product.sizes.includes(entry?.size)) continue;
+        const quantity = Math.min(99, Math.max(1, Math.floor(Number(entry?.quantity) || 1)));
+        const unitPrice = (product.variantPrices && product.variantPrices[entry.size]) ?? product.price;
+        restored.push({
+          id: `${product.id}-${color.name}-${entry.size}`,
+          product,
+          selectedColor: color,
+          selectedSize: entry.size,
+          quantity,
+          unitPrice,
+        });
+      }
+      return restored;
+    } catch {
+      return [];
+    }
+  });
+
+  React.useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        'loomhouse-cart-v1',
+        JSON.stringify(cartItems.map((i) => ({
+          productId: i.product.id,
+          colorName: i.selectedColor.name,
+          size: i.selectedSize,
+          quantity: i.quantity,
+        })))
+      );
+    } catch {
+      // Storage unavailable (private mode etc.) — cart still works in memory.
+    }
+  }, [cartItems]);
+
+  // Per-view document title
+  React.useEffect(() => {
+    document.title =
+      activeView === 'builder'
+        ? 'Bed Studio | Loomhouse'
+        : activeView === 'catalog'
+        ? 'Shop Bedding | Loomhouse'
+        : 'Loomhouse | TEXTILES | HOME | LIVING';
+  }, [activeView]);
 
   // Toast Notification State
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -274,10 +329,16 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-porcelain text-soft-graphite flex flex-col font-sans selection:bg-oat selection:text-umber">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-[#2C1F16] focus:text-[#EBDEC7] focus:px-4 focus:py-2 focus:text-xs"
+      >
+        Skip to content
+      </a>
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#2C1F16] text-[#EBDEC7] px-5 py-3 shadow-elevated border border-[#C8BAAF]/40 text-xs font-sans flex items-center space-x-2 animate-fadeIn rounded-xs">
+        <div role="status" aria-live="polite" className="fixed bottom-6 right-6 z-50 bg-[#2C1F16] text-[#EBDEC7] px-5 py-3 shadow-elevated border border-[#C8BAAF]/40 text-xs font-sans flex items-center space-x-2 animate-fadeIn rounded-xs">
           <span className="w-1.5 h-1.5 rounded-[1px] bg-[#EBDEC7]"></span>
           <span>{toastMessage}</span>
         </div>
@@ -298,7 +359,7 @@ export function App() {
       />
 
       {/* Main Content Router */}
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {activeView === 'builder' ? (
           <BedStudioView
             products={PRODUCTS}

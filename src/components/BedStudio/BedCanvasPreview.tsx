@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BedStudioState, BedLayerSelection } from '../../types';
 import { formatPKR } from '../../utils/format';
+import { getColourwayImage } from '../../utils/colourway';
 import { Info, ImageOff, Check } from 'lucide-react';
 
 interface BedCanvasPreviewProps {
@@ -49,14 +50,7 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
   const resolveLayerImage = (layer: BedLayerSelection): string | null => {
     const errorKey = `${layer.layerKey}-${layer.product.id}-${layer.color.name}`;
     if (imageErrors[errorKey]) return null;
-
-    if (layer.color.gallery && layer.color.gallery.length > 0 && layer.color.gallery[0]) {
-      return layer.color.gallery[0];
-    }
-    if (layer.color.image) {
-      return layer.color.image;
-    }
-    return null;
+    return getColourwayImage(layer.color) || null;
   };
 
   return (
@@ -423,7 +417,7 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                           <span className="text-[9px] font-grotesque uppercase tracking-wider text-umber/70 font-medium">
                             Photography
                           </span>
-                          <span className="text-[8px] font-sans text-soft-graphite/60">
+                          <span className="text-[8px] font-sans text-soft-graphite/75">
                             Unavailable
                           </span>
                         </div>
@@ -450,7 +444,7 @@ export const BedCanvasPreview: React.FC<BedCanvasPreviewProps> = ({
                     <span className="text-[10px] font-grotesque tabular-nums font-medium text-umber">
                       {formatPKR(unitPrice)}
                     </span>
-                    <span className="text-[9px] font-grotesque uppercase tracking-wider text-umber/60 group-hover:text-umber">
+                    <span className="text-[9px] font-grotesque uppercase tracking-wider text-umber/75 group-hover:text-umber">
                       Configure
                     </span>
                   </div>

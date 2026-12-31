@@ -22,7 +22,7 @@ export const ReviewsSection: React.FC = () => {
               ))}
             </div>
             <span className="font-medium text-umber tabular-nums">4.9 / 5.0</span>
-            <span className="text-umber/65 tabular-nums">500+ reviews</span>
+            <span className="text-umber/75 tabular-nums">500+ reviews</span>
           </div>
         </div>
 
@@ -56,14 +56,14 @@ export const ReviewsSection: React.FC = () => {
               <div className="pt-4 border-t border-sand-border/80 flex items-center justify-between text-xs font-grotesque">
                 <div>
                   <span className="font-medium text-umber block">{rev.author}</span>
-                  <span className="text-[11px] text-umber/65">{rev.location}</span>
+                  <span className="text-[11px] text-umber/75">{rev.location}</span>
                 </div>
 
                 <div className="text-right">
                   <span className="text-[11px] text-umber/70 block truncate max-w-[140px]">
                     {rev.productName}
                   </span>
-                  <span className="text-[10px] text-umber/65">
+                  <span className="text-[10px] text-umber/75">
                     {rev.colorPurchased}
                   </span>
                 </div>

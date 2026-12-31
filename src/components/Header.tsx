@@ -350,7 +350,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className="w-full h-14 object-cover"
                         />
                       </div>
-                      <span className="block text-[9px] uppercase tracking-[0.2em] text-umber/65 font-grotesque font-semibold px-1">
+                      <span className="block text-[9px] uppercase tracking-[0.2em] text-umber/75 font-grotesque font-semibold px-1">
                         Loomhouse Craft & Care
                       </span>
                       <button
@@ -549,7 +549,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className="text-xs font-sans text-soft-graphite hover:text-umber flex items-baseline justify-between w-full group py-0.5 text-left transition-colors"
                         >
                           <span className="group-hover:translate-x-0.5 transition-transform">{item.label}</span>
-                          <span className="text-[10px] text-umber/55 tabular-nums group-hover:text-olive-ink transition-colors">{item.count}</span>
+                          <span className="text-[10px] text-umber/75 tabular-nums group-hover:text-olive-ink transition-colors">{item.count}</span>
                         </button>
                       </li>
                     ))}
@@ -573,7 +573,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className="text-xs font-sans text-soft-graphite hover:text-umber flex items-baseline justify-between w-full group py-0.5 text-left transition-colors"
                         >
                           <span className="group-hover:translate-x-0.5 transition-transform">{item.label}</span>
-                          <span className="text-[10px] text-umber/55 tabular-nums group-hover:text-olive-ink transition-colors">{item.count}</span>
+                          <span className="text-[10px] text-umber/75 tabular-nums group-hover:text-olive-ink transition-colors">{item.count}</span>
                         </button>
                       </li>
                     ))}
@@ -608,7 +608,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className="text-xs font-sans text-soft-graphite hover:text-umber flex items-baseline justify-between w-full group py-0.5 text-left transition-colors"
                         >
                           <span className="group-hover:translate-x-0.5 transition-transform">{item.label}</span>
-                          <span className="text-[10px] text-umber/55 tabular-nums group-hover:text-olive-ink transition-colors">{item.count}</span>
+                          <span className="text-[10px] text-umber/75 tabular-nums group-hover:text-olive-ink transition-colors">{item.count}</span>
                         </button>
                       </li>
                     ))}
@@ -706,7 +706,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <span className="text-[10px] font-grotesque uppercase tracking-[0.2em] text-umber/70 font-semibold">
                     Brand Craft &amp; Packaging
                   </span>
-                  <span className="text-[10px] font-grotesque uppercase tracking-[0.18em] text-umber/55">
+                  <span className="text-[10px] font-grotesque uppercase tracking-[0.18em] text-umber/75">
                     Textiles · Home · Living
                   </span>
                 </div>
@@ -926,7 +926,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                 {/* Section 4: Loomhouse & Information */}
                 <div className="pt-2 space-y-1 text-sm font-sans">
-                  <p className="text-[10px] uppercase tracking-widest text-umber/60 font-semibold mb-2">
+                  <p className="text-[10px] uppercase tracking-widest text-umber/75 font-semibold mb-2">
                     Loomhouse
                   </p>
 

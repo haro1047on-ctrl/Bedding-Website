@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Product, ColorVariant } from '../types';
 import { Search, X, ArrowRight, ImageOff } from 'lucide-react';
 import { formatPKR } from '../utils/format';
+import { useDialog } from '../hooks/useDialog';
+import { getColourwayImage } from '../utils/colourway';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -19,16 +21,12 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialog(isOpen, onClose, panelRef);
+
   useEffect(() => {
-    if (isOpen) {
-      inputRef.current?.focus();
-    }
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+    if (isOpen) inputRef.current?.focus();
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -41,17 +39,18 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     'Alex Stripe',
   ];
 
-  const searchResults = query.trim() === ''
+  const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const matchedColour = (p: Product) =>
+    p.colors.find(c => tokens.some(tok => c.name.toLowerCase().includes(tok))) || p.colors[0];
+  const searchResults = tokens.length === 0
     ? []
     : products.filter(p => {
-        const q = query.toLowerCase();
-        return (
-          p.name.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q) ||
-          p.material.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q) ||
-          p.colors.some(c => c.name.toLowerCase().includes(q))
-        );
+        const haystack = [
+          p.name, p.category, p.material, p.description,
+          ...p.colors.map(c => c.name),
+          ...p.sizes,
+        ].join(' ').toLowerCase();
+        return tokens.every(tok => haystack.includes(tok));
       });
 
   return (
@@ -64,6 +63,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
       <div className="relative min-h-dvh flex items-start justify-center p-4 sm:p-6 sm:pt-20">
         <div
+          ref={panelRef}
           role="dialog"
           aria-modal="true"
           aria-label="Search Loomhouse"
@@ -73,13 +73,15 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           {/* Top Search Input Row */}
           <div className="flex items-center space-x-3 pb-4 border-b border-sand-border focus-within:border-umber transition-colors">
             <Search className="w-5 h-5 text-umber/70 stroke-[1.5]" />
+            <label htmlFor="loomhouse-search" className="sr-only">Search bedding by fabric, colour, category or size</label>
             <input
+              id="loomhouse-search"
               ref={inputRef}
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by fabric, color, room element or size..."
-              className="flex-1 bg-transparent text-base sm:text-lg text-umber placeholder:text-umber/60 font-serif focus:outline-none"
+              className="flex-1 bg-transparent text-base sm:text-lg text-umber placeholder:text-umber/75 font-serif focus:outline-none"
             />
             {query && (
               <button
@@ -124,7 +126,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           {/* Results Area */}
           {query.trim() !== '' && (
             <div className="pt-6 space-y-4">
-              <div className="flex items-center justify-between text-xs text-umber/75 font-sans">
+              <div aria-live="polite" className="flex items-center justify-between text-xs text-umber/75 font-sans">
                 <span>{searchResults.length} {searchResults.length === 1 ? 'Design Found' : 'Designs Found'}</span>
                 <span>Searching: "{query}"</span>
               </div>
@@ -143,7 +145,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                       key={product.id}
                       type="button"
                       onClick={() => {
-                        onSelectProduct(product, product.colors[0]);
+                        onSelectProduct(product, matchedColour(product));
                         onClose();
                       }}
                       className="w-full text-left py-3 flex items-center justify-between cursor-pointer group hover:bg-porcelain/60 px-2 rounded-xs transition-colors"
@@ -151,11 +153,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                       <div className="flex items-center space-x-3">
                         {/* Strict 3-Tier Colourway Image Resolution (Priority 1: Gallery, Priority 2: Single Image, Priority 3: Placeholder. Zero product.images fallback) */}
                         {(() => {
-                          const primaryColor = product.colors?.[0];
-                          const primaryGallery = (primaryColor?.gallery && Array.isArray(primaryColor.gallery) && primaryColor.gallery.length > 0)
-                            ? primaryColor.gallery.filter(img => typeof img === 'string' && img.trim().length > 0)
-                            : [];
-                          const primaryImg = primaryGallery[0] || (typeof primaryColor?.image === 'string' && primaryColor.image.trim()) || '';
+                          const primaryColor = matchedColour(product);
+                          const primaryImg = getColourwayImage(primaryColor);
 
                           return primaryImg ? (
                             <img
@@ -164,7 +163,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                               className="w-12 h-12 object-cover border border-sand-border rounded-xs flex-shrink-0"
                             />
                           ) : (
-                            <div className="w-12 h-12 bg-porcelain border border-sand-border rounded-xs flex flex-col items-center justify-center flex-shrink-0 text-umber/60 p-0.5 text-center">
+                            <div className="w-12 h-12 bg-porcelain border border-sand-border rounded-xs flex flex-col items-center justify-center flex-shrink-0 text-umber/75 p-0.5 text-center">
                               <ImageOff className="w-3.5 h-3.5 mb-0.5" />
                               <span className="text-[7px] uppercase tracking-wider font-sans line-clamp-1">
                                 {primaryColor?.name || 'Unavailable'}

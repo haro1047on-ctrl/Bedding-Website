@@ -1,4 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { useDialog } from '../hooks/useDialog';
+import { getColourwayGallery, dedupeColours } from '../utils/colourway';
 import { Product, BedSize, ColorVariant } from '../types';
 import { X, Star, ShieldCheck, Plus, Minus, ChevronDown, Check, ArrowLeft, ArrowRight, ImageOff } from 'lucide-react';
 import { formatPKR } from '../utils/format';
@@ -97,18 +99,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   // 2. Single verified image: If selectedColor.image exists and is a non-empty string, use ONLY that single image.
   // 3. Missing photography: Return empty array [], triggering the dedicated missing-image placeholder.
   // PROHIBITED: NEVER fall back to product.images, another colour's hero image, or arbitrary manifest assets.
-  const displayImages = useMemo<string[]>(() => {
-    if (selectedColor?.gallery && Array.isArray(selectedColor.gallery) && selectedColor.gallery.length > 0) {
-      const validGallery = selectedColor.gallery.filter(
-        img => typeof img === 'string' && img.trim().length > 0
-      );
-      if (validGallery.length > 0) return validGallery;
-    }
-    if (selectedColor?.image && typeof selectedColor.image === 'string' && selectedColor.image.trim().length > 0) {
-      return [selectedColor.image.trim()];
-    }
-    return [];
-  }, [selectedColor?.gallery, selectedColor?.image]);
+  const displayImages = useMemo<string[]>(() => getColourwayGallery(selectedColor), [selectedColor]);
 
   // Safe image index bounded strictly by displayImages.length
   const safeImageIndex = displayImages.length > 0
@@ -129,14 +120,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   const isSelectedSizeUnavailable = currentUnavailableSizes.includes(selectedSize);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialog(isOpen, onClose, panelRef);
 
   // Early return ONLY after ALL React hooks have executed unconditionally in consistent order
   if (!isOpen || !product) return null;
@@ -244,7 +229,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       />
 
       {/* Modal Dialog Content */}
-      <div 
+      <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label={product.name}
@@ -272,7 +258,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 role="status"
                 aria-label={`Photography unavailable for ${selectedColor?.name || 'this colourway'}`}
               >
-                <div className="w-14 h-14 rounded-xs bg-[#C8BAAF]/25 border border-[#C8BAAF] flex items-center justify-center text-[#2C1F16]/60 mb-3">
+                <div className="w-14 h-14 rounded-xs bg-[#C8BAAF]/25 border border-[#C8BAAF] flex items-center justify-center text-[#2C1F16]/75 mb-3">
                   <ImageOff className="w-6 h-6 stroke-[1.5]" />
                 </div>
                 <span className="text-[11px] uppercase tracking-widest font-semibold text-[#2C1F16]/75 mb-1">
@@ -281,7 +267,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <h4 className="text-sm font-medium text-[#2C1F16] mb-1.5">
                   {selectedColor?.name ? `${selectedColor.name} Colourway` : 'Selected Colourway'}
                 </h4>
-                <p className="text-xs text-[#2C1F16]/65 max-w-xs leading-relaxed">
+                <p className="text-xs text-[#2C1F16]/75 max-w-xs leading-relaxed">
                   Studio photography is currently in preparation for this shade. Crafted to order in 100% authentic {product.material.toLowerCase()}.
                 </p>
 
@@ -439,7 +425,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {product.colors.map((color) => {
+                  {dedupeColours(product.colors).map((color) => {
                     const isSelected = selectedColor.name === color.name;
                     return (
                       <button
@@ -519,19 +505,19 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           data-available={!isUnavailable}
                           className={`relative py-2.5 px-2 text-center rounded-xs border text-xs press-scale overflow-hidden ${
                             isUnavailable
-                              ? 'bg-[#C8BAAF]/25 border-[#C8BAAF] text-[#2C1F16]/65 cursor-not-allowed'
+                              ? 'bg-[#C8BAAF]/25 border-[#C8BAAF] text-[#2C1F16]/75 cursor-not-allowed'
                               : isSelected
                               ? 'bg-[#2C1F16] text-[#EBDEC7] border-[#2C1F16] font-medium shadow-2xs'
                               : 'bg-white border-[#C8BAAF] text-[#2C1F16] hover:border-[#2C1F16]'
                           }`}
                           aria-label={`${size}${isUnavailable ? ' - Sold out' : ''}`}
                         >
-                          <span className={`block font-medium ${isUnavailable ? 'line-through text-[#2C1F16]/65' : ''}`}>
+                          <span className={`block font-medium ${isUnavailable ? 'line-through text-[#2C1F16]/75' : ''}`}>
                             {size}
                           </span>
                           {sizePrice && (
                             <span className={`block text-[10px] mt-0.5 tabular-nums ${
-                              isUnavailable ? 'text-[#2C1F16]/65' : isSelected ? 'text-[#EBDEC7]/85' : 'text-[#2C1F16]/70'
+                              isUnavailable ? 'text-[#2C1F16]/75' : isSelected ? 'text-[#EBDEC7]/85' : 'text-[#2C1F16]/70'
                             }`}>
                               {isUnavailable ? 'Sold Out' : formatPKR(sizePrice)}
                             </span>
@@ -580,7 +566,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   disabled={isAddedFeedback || isSelectedSizeUnavailable}
                   className={`flex-1 py-3.5 px-4 text-xs font-grotesque uppercase tracking-widest font-semibold press-scale transition-colors duration-150 ease-loom-out flex items-center justify-center space-x-2 rounded-xs shadow-sm ${
                     isSelectedSizeUnavailable
-                      ? 'bg-[#C8BAAF]/35 text-[#2C1F16]/55 cursor-not-allowed border border-[#C8BAAF]'
+                      ? 'bg-[#C8BAAF]/35 text-[#2C1F16]/75 cursor-not-allowed border border-[#C8BAAF]'
                       : isAddedFeedback 
                       ? 'bg-[#C8BAAF] text-[#2C1F16]' 
                       : 'bg-[#2C1F16] text-[#EBDEC7] hover:bg-[#2C1F16]/90'

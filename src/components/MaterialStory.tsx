@@ -43,7 +43,7 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
                 }`}
               >
                 <span className={`text-[10px] uppercase tracking-widest font-grotesque block ${
-                  isSelected ? 'text-olive-ink font-medium' : 'text-umber/60'
+                  isSelected ? 'text-olive-ink font-medium' : 'text-umber/75'
                 }`}>
                   {spec.weight}
                 </span>
@@ -86,7 +86,7 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
             {/* Spec Matrix */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-grotesque border-t border-b border-sand-border py-4">
               <div className="space-y-1">
-                <span className="text-umber/60 text-[11px] block">
+                <span className="text-umber/75 text-[11px] block">
                   Handfeel &amp; Texture
                 </span>
                 <span className="font-medium text-umber text-sm">
@@ -95,7 +95,7 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
               </div>
 
               <div className="space-y-1">
-                <span className="text-umber/60 text-[11px] block">
+                <span className="text-umber/75 text-[11px] block">
                   Thermal Regulation
                 </span>
                 <span className="font-medium text-umber text-sm">
@@ -104,7 +104,7 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
               </div>
 
               <div className="space-y-1">
-                <span className="text-umber/60 text-[11px] block">
+                <span className="text-umber/75 text-[11px] block">
                   Endurance &amp; Longevity
                 </span>
                 <span className="font-medium text-umber text-sm">
@@ -113,7 +113,7 @@ export const MaterialStory: React.FC<MaterialStoryProps> = ({ onOpenCareGuide })
               </div>
 
               <div className="space-y-1">
-                <span className="text-umber/60 text-[11px] block">
+                <span className="text-umber/75 text-[11px] block">
                   Ideal Sleeper Profile
                 </span>
                 <span className="font-medium text-umber text-sm">

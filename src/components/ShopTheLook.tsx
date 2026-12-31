@@ -268,7 +268,7 @@ export const ShopTheLook: React.FC<ShopTheLookProps> = ({
                         <button
                           type="button"
                           onClick={() => setActiveHotspotId(null)}
-                          className="p-1 text-soft-graphite/60 hover:text-umber transition-colors"
+                          className="p-1 text-soft-graphite/75 hover:text-umber transition-colors"
                           aria-label="Close hotspot detail"
                         >
                           <X className="w-4 h-4" />
@@ -380,7 +380,7 @@ export const ShopTheLook: React.FC<ShopTheLookProps> = ({
                         <span className="text-xs font-sans font-semibold text-umber">
                           {formatPKR(product.price)}
                         </span>
-                        <span className="text-xs font-sans text-soft-graphite/60 pl-1.5">
+                        <span className="text-xs font-sans text-soft-graphite/75 pl-1.5">
                           · {product.material}
                         </span>
                       </div>

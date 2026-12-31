@@ -220,7 +220,7 @@ export const Footer: React.FC<FooterProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
-                className="bg-white border border-[#C8BAAF] text-[#2C1F16] text-xs px-3.5 py-2.5 rounded-l-xs flex-1 min-w-0 placeholder:text-[#2C1F16]/55 focus-visible:outline-2 focus-visible:outline-[#2C1F16] focus-visible:outline-offset-1 focus:border-[#2C1F16] transition-colors"
+                className="bg-white border border-[#C8BAAF] text-[#2C1F16] text-xs px-3.5 py-2.5 rounded-l-xs flex-1 min-w-0 placeholder:text-[#2C1F16]/75 focus-visible:outline-2 focus-visible:outline-[#2C1F16] focus-visible:outline-offset-1 focus:border-[#2C1F16] transition-colors"
                 required
               />
               <button
@@ -260,7 +260,7 @@ export const Footer: React.FC<FooterProps> = ({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
-              className="bg-white border border-[#C8BAAF] text-[#2C1F16] text-xs px-3.5 py-2.5 rounded-l-xs flex-1 min-w-0 placeholder:text-[#2C1F16]/55"
+              className="bg-white border border-[#C8BAAF] text-[#2C1F16] text-xs px-3.5 py-2.5 rounded-l-xs flex-1 min-w-0 placeholder:text-[#2C1F16]/75"
               required
             />
             <button

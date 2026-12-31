@@ -305,7 +305,7 @@ export const BedLayerAccordion: React.FC<BedLayerAccordionProps> = ({
                         {s}
                       </span>
                       {!available && (
-                        <span className="text-[9px] uppercase font-bold tracking-wider text-umber/65">
+                        <span className="text-[9px] uppercase font-bold tracking-wider text-umber/75">
                           Sold Out
                         </span>
                       )}

@@ -83,7 +83,7 @@ export const AtelierManifesto: React.FC<AtelierManifestoProps> = ({ onOpenMateri
                   <h3 className="font-awesome text-xl text-[#2C1F16] font-normal leading-snug tracking-normal">
                     {detail.title}
                   </h3>
-                  <p className="text-[11px] font-medium text-[#2C1F16]/65 uppercase tracking-wider mt-1 mb-2">
+                  <p className="text-[11px] font-medium text-[#2C1F16]/75 uppercase tracking-wider mt-1 mb-2">
                     {detail.subtitle}
                   </p>
                   <p className="text-xs text-[#2C1F16]/75 leading-relaxed">

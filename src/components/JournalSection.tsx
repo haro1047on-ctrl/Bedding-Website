@@ -44,7 +44,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ onSelectArticle 
                 </div>
 
                 {/* Article Meta (Category + Date + ReadTime) */}
-                <div className="flex items-center flex-wrap gap-x-3 text-[11px] text-umber/65 font-grotesque mb-2">
+                <div className="flex items-center flex-wrap gap-x-3 text-[11px] text-umber/75 font-grotesque mb-2">
                   <span className="font-medium text-umber">{article.category}</span>
                   <span>{article.date}</span>
                   <span>{article.readTime}</span>

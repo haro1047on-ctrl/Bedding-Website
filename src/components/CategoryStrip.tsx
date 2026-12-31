@@ -80,7 +80,7 @@ export const CategoryStrip: React.FC<CategoryStripProps> = ({
         */}
         <div className="mb-4">
           <div className="flex items-center justify-between mb-2 px-1">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-umber/65 font-grotesque font-semibold">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-umber/75 font-grotesque font-semibold">
               Browse by Department
             </span>
             <div className="hidden sm:flex items-center space-x-1.5">
@@ -138,7 +138,7 @@ export const CategoryStrip: React.FC<CategoryStripProps> = ({
                     }`}
                   >
                     <span>{pill.label}</span>
-                    <span className={`text-[10px] tabular-nums ${isActive ? 'text-porcelain/75' : 'text-umber/60'}`}>
+                    <span className={`text-[10px] tabular-nums ${isActive ? 'text-porcelain/75' : 'text-umber/75'}`}>
                       {pill.count}
                     </span>
                   </button>

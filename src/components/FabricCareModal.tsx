@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useRef } from 'react';
 import { X } from 'lucide-react';
 import { useAnimatedMount } from '../hooks/useMotion';
+import { useDialog } from '../hooks/useDialog';
 
 interface FabricCareModalProps {
   isOpen: boolean;
@@ -10,14 +11,8 @@ interface FabricCareModalProps {
 export const FabricCareModal: React.FC<FabricCareModalProps> = ({ isOpen, onClose }) => {
   const { rendered, visible } = useAnimatedMount(isOpen, 180);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [isOpen, onClose]);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialog(isOpen, onClose, panelRef);
 
   if (!rendered) return null;
 
@@ -51,6 +46,10 @@ export const FabricCareModal: React.FC<FabricCareModalProps> = ({ isOpen, onClos
 
       <div className="relative min-h-screen flex items-center justify-center p-4 sm:p-6">
         <div
+          ref={panelRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Fabric care guide"
           className={`relative w-full max-w-3xl bg-chalk border border-sand-border rounded-xs shadow-elevated p-6 sm:p-10 z-10 max-h-[90vh] overflow-y-auto transition-[opacity,transform] duration-200 ease-loom-out ${
             visible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-[0.97] translate-y-2'
           }`}

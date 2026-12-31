@@ -282,7 +282,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       {/* Editorial Title Banner */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-4 pb-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center space-x-2 text-xs font-grotesque text-[#2C1F16]/65 mb-3" aria-label="Breadcrumb">
+        <nav className="flex items-center space-x-2 text-xs font-grotesque text-[#2C1F16]/75 mb-3" aria-label="Breadcrumb">
           <button onClick={onNavigateHome} className="hover:text-[#2C1F16] transition-colors">
             Home
           </button>
@@ -343,7 +343,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 }`}
               >
                 <span>{cat.label}</span>
-                <span className={`text-[10px] ${isActive ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/60'}`}>
+                <span className={`text-[10px] ${isActive ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/75'}`}>
                   ({count})
                 </span>
               </button>
@@ -684,7 +684,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-xs text-umber hover:border-umber hover:bg-oat/20 transition-colors duration-150 cursor-pointer shadow-2xs"
               >
                 <span>{cat}</span>
-                <X className="w-3 h-3 text-[#2C1F16]/65 hover:text-[#2C1F16]" />
+                <X className="w-3 h-3 text-[#2C1F16]/75 hover:text-[#2C1F16]" />
               </button>
             ))}
             {filters.materials.map(mat => (
@@ -696,7 +696,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-xs text-umber hover:border-umber hover:bg-oat/20 transition-colors duration-150 cursor-pointer shadow-2xs"
               >
                 <span>Fabric: {mat}</span>
-                <X className="w-3 h-3 text-[#2C1F16]/65 hover:text-[#2C1F16]" />
+                <X className="w-3 h-3 text-[#2C1F16]/75 hover:text-[#2C1F16]" />
               </button>
             ))}
             {filters.colors.map(col => (
@@ -708,7 +708,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-xs text-umber hover:border-umber hover:bg-oat/20 transition-colors duration-150 cursor-pointer shadow-2xs"
               >
                 <span>Colour: {col}</span>
-                <X className="w-3 h-3 text-[#2C1F16]/65 hover:text-[#2C1F16]" />
+                <X className="w-3 h-3 text-[#2C1F16]/75 hover:text-[#2C1F16]" />
               </button>
             ))}
             {filters.sizes.map(sz => (
@@ -720,7 +720,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-xs text-umber hover:border-umber hover:bg-oat/20 transition-colors duration-150 cursor-pointer shadow-2xs"
               >
                 <span>Size: {sz}</span>
-                <X className="w-3 h-3 text-[#2C1F16]/65 hover:text-[#2C1F16]" />
+                <X className="w-3 h-3 text-[#2C1F16]/75 hover:text-[#2C1F16]" />
               </button>
             ))}
             <button
@@ -832,7 +832,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           }`}
                         >
                           <span>{c.label}</span>
-                          <span className={`text-[10px] tabular-nums ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/60'}`}>
+                          <span className={`text-[10px] tabular-nums ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/75'}`}>
                             ({count})
                           </span>
                         </button>
@@ -871,7 +871,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           }`}
                         >
                           <span className="truncate">{m.label}</span>
-                          <span className={`text-[10px] tabular-nums ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/60'}`}>
+                          <span className={`text-[10px] tabular-nums ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/75'}`}>
                             ({count})
                           </span>
                         </button>
@@ -918,7 +918,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                             />
                             <span className="truncate text-[11px]">{c.label}</span>
                           </div>
-                          <span className={`text-[9px] tabular-nums ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/60'}`}>
+                          <span className={`text-[9px] tabular-nums ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/75'}`}>
                             ({count})
                           </span>
                         </button>
@@ -959,7 +959,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           }`}
                         >
                           <span>{s.label}</span>
-                          <span className={`text-[10px] tabular-nums ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/60'}`}>
+                          <span className={`text-[10px] tabular-nums ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/75'}`}>
                             ({count})
                           </span>
                         </button>
