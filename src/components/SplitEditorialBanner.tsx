@@ -27,8 +27,8 @@ export const SplitEditorialBanner: React.FC<SplitEditorialBannerProps> = ({
         </div>
         <div className="relative hidden md:block h-full overflow-hidden border-l border-[#EBDEC7]/40">
           <img
-            src="/assets/brand/panels/07-gift-boxes.jpg"
-            alt="Loomhouse signature beige and espresso gift boxes"
+            src="/assets/sheetsociety-catalog/bed-sheets/linen-bedding-warm-white-01.jpg"
+            alt="Loomhouse French flax linen bed sheets in Warm White and Cloud"
             className="w-full h-full object-cover"
             loading="lazy"
           />
