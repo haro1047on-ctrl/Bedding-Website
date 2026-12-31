@@ -185,6 +185,7 @@ export interface FilterState {
   colors: string[];
   materials: BeddingMaterial[];
   sizes: BedSize[];
+  priceRanges: string[];
   sortBy: 'featured' | 'price-low' | 'price-high' | 'rating';
 }
 
@@ -193,6 +194,7 @@ export interface FacetCounts {
   colors: Record<string, number>;
   materials: Record<string, number>;
   sizes: Record<string, number>;
+  priceRanges: Record<string, number>;
 }
 
 // Bed Studio (Phase 6) Type Definitions

@@ -12,13 +12,14 @@ import { isSizeAvailable } from '../../utils/filterUtils';
 import { BedCanvasPreview } from './BedCanvasPreview';
 import { BedLayerAccordion } from './BedLayerAccordion';
 import { BedPresetStrip } from './BedPresetStrip';
-import { BedStudioSummaryBar } from './BedStudioSummaryBar';
+import { BedStudioSummaryBar, SuiteCartLine } from './BedStudioSummaryBar';
 import { ArrowLeft, Sliders, Layers, RotateCcw } from 'lucide-react';
 
 interface BedStudioViewProps {
   products: Product[];
   onNavigateHome: () => void;
   onNavigateCatalog: () => void;
+  onAddSuiteToBag?: (lines: SuiteCartLine[], suiteTotal: number) => void;
 }
 
 const PRESETS: BedStudioPreset[] = [
@@ -58,6 +59,7 @@ export const BedStudioView: React.FC<BedStudioViewProps> = ({
   products,
   onNavigateHome,
   onNavigateCatalog,
+  onAddSuiteToBag,
 }) => {
   // Category-specific product pools
   const fittedSheetProducts = useMemo(() => products.filter(p => p.category === 'Fitted Sheets'), [products]);
@@ -451,6 +453,7 @@ export const BedStudioView: React.FC<BedStudioViewProps> = ({
       <BedStudioSummaryBar
         state={studioState}
         onUpdateMasterSize={handleUpdateMasterSize}
+        onAddSuiteToBag={onAddSuiteToBag}
       />
 
     </div>

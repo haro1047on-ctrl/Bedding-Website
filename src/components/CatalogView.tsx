@@ -3,6 +3,7 @@ import { Product, BeddingCategory, BeddingMaterial, BedSize, ColorVariant, Filte
 import { ProductCard } from './ProductCard';
 import { ChevronDown, X, SlidersHorizontal, Check, RotateCcw } from 'lucide-react';
 import { useAnimatedMount } from '../hooks/useMotion';
+import { SHOW_RATINGS } from '../config';
 
 const isLightHex = (hex: string) => {
   const c = hex.replace('#', '');
@@ -18,6 +19,7 @@ import {
   AVAILABLE_MATERIALS,
   AVAILABLE_COLORS,
   AVAILABLE_SIZES,
+  AVAILABLE_PRICE_RANGES,
   normalizeText,
   productMatchesFilters,
   sortProducts,
@@ -59,7 +61,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     return { ...DEFAULT_FILTER_STATE };
   });
 
-  const [activeDropdown, setActiveDropdown] = useState<'category' | 'material' | 'color' | 'size' | 'sort' | null>(null);
+  const [activeDropdown, setActiveDropdown] = useState<'category' | 'material' | 'color' | 'size' | 'price' | 'sort' | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const { rendered: mobileDrawerRendered, visible: mobileDrawerVisible } = useAnimatedMount(mobileFiltersOpen, 180);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -194,7 +196,19 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     });
   };
 
-  const removeFilter = (type: 'category' | 'material' | 'color' | 'size', value: string) => {
+  const togglePriceRange = (range: string) => {
+    updateFilters(prev => {
+      const exists = prev.priceRanges.includes(range);
+      return {
+        ...prev,
+        priceRanges: exists
+          ? prev.priceRanges.filter(r => r !== range)
+          : [...prev.priceRanges, range],
+      };
+    });
+  };
+
+  const removeFilter = (type: 'category' | 'material' | 'color' | 'size' | 'price', value: string) => {
     updateFilters(prev => {
       switch (type) {
         case 'category':
@@ -205,6 +219,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           return { ...prev, colors: prev.colors.filter(c => normalizeText(c) !== normalizeText(value)) };
         case 'size':
           return { ...prev, sizes: prev.sizes.filter(s => normalizeText(s) !== normalizeText(value)) };
+        case 'price':
+          return { ...prev, priceRanges: prev.priceRanges.filter(r => r !== value) };
       }
     });
   };
@@ -626,6 +642,61 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               )}
             </div>
 
+            {/* Price Dropdown */}
+            <div className="relative">
+              <button
+                type="button"
+                data-testid="filter-dropdown-price"
+                aria-expanded={activeDropdown === 'price'}
+                aria-haspopup="true"
+                onClick={() => setActiveDropdown(activeDropdown === 'price' ? null : 'price')}
+                className={`px-3.5 py-2 border rounded-xs text-xs font-medium flex items-center space-x-2 press-scale ${
+                  filters.priceRanges.length > 0
+                    ? 'border-[#2C1F16] bg-[#2C1F16] text-[#EBDEC7]'
+                    : activeDropdown === 'price'
+                    ? 'border-[#2C1F16] bg-white text-[#2C1F16]'
+                    : 'border-[#C8BAAF] bg-white text-[#2C1F16] hover:border-[#2C1F16]'
+                }`}
+              >
+                <span>Price {filters.priceRanges.length > 0 ? `(${filters.priceRanges.length})` : ''}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === 'price' ? 'rotate-180' : ''}`} />
+              </button>
+              {activeDropdown === 'price' && (
+                <div data-testid="dropdown-menu-price" className="absolute top-full left-0 mt-1.5 w-64 bg-white border border-[#C8BAAF] shadow-elevated p-3.5 z-30 rounded-xs origin-top-left animate-fadeIn">
+                  <div className="flex items-center justify-between mb-2.5 px-1 border-b border-sand-border/40 pb-2">
+                    <span className="text-[11px] font-semibold text-[#2C1F16]/75 uppercase tracking-wider">Price (PKR)</span>
+                    {filters.priceRanges.length > 0 && (
+                      <button type="button" onClick={() => updateFilters(prev => ({ ...prev, priceRanges: [] }))} className="text-[10px] text-terracotta underline hover:opacity-80">Reset</button>
+                    )}
+                  </div>
+                  <div className="space-y-1">
+                    {AVAILABLE_PRICE_RANGES.map((r) => {
+                      const isSelected = filters.priceRanges.includes(r.value);
+                      const count = facetCounts.priceRanges[r.value] || 0;
+                      return (
+                        <button
+                          key={r.value}
+                          type="button"
+                          data-testid={`option-price-${r.value}`}
+                          aria-pressed={isSelected}
+                          onClick={() => togglePriceRange(r.value)}
+                          className={`w-full text-left px-2.5 py-1.5 text-xs rounded hover:bg-[#EBDEC7]/45 flex items-center justify-between transition-colors ${isSelected ? 'font-semibold text-[#2C1F16] bg-[#EBDEC7]/65' : 'text-[#2C1F16]/85'}`}
+                        >
+                          <div className="flex items-center space-x-2">
+                            <div className={`w-3.5 h-3.5 border rounded flex items-center justify-center ${isSelected ? 'bg-umber border-umber text-white' : 'border-sand-border'}`}>
+                              {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
+                            </div>
+                            <span>{r.label}</span>
+                          </div>
+                          <span className="text-[10px] text-soft-graphite/75 tabular-nums">({count})</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
             {/* Clear All Filters Button if any active */}
             {activeFiltersCount > 0 && (
               <button
@@ -665,7 +736,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               <option value="featured">Featured</option>
               <option value="price-low">Price: Low to High (PKR)</option>
               <option value="price-high">Price: High to Low (PKR)</option>
-              <option value="rating">Highest Rated</option>
+              {SHOW_RATINGS && <option value="rating">Highest Rated</option>}
             </select>
           </div>
 
@@ -725,6 +796,21 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 <X className="w-3 h-3 text-[#2C1F16]/75 hover:text-[#2C1F16]" />
               </button>
             ))}
+            {filters.priceRanges.map(range => {
+              const label = AVAILABLE_PRICE_RANGES.find(r => r.value === range)?.label || range;
+              return (
+                <button
+                  key={`chip-price-${range}`}
+                  type="button"
+                  data-testid={`active-chip-price-${range}`}
+                  onClick={() => removeFilter('price', range)}
+                  className="inline-flex items-center space-x-1.5 px-3 py-1 bg-white border border-sand-border text-xs rounded-xs text-umber hover:border-umber hover:bg-oat/20 transition-colors duration-150 cursor-pointer shadow-2xs"
+                >
+                  <span>Price: {label}</span>
+                  <X className="w-3 h-3 text-[#2C1F16]/75 hover:text-[#2C1F16]" />
+                </button>
+              );
+            })}
             <button
               type="button"
               data-testid="clear-all-filters"
@@ -964,6 +1050,35 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                           <span className={`text-[10px] tabular-nums ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/75'}`}>
                             ({count})
                           </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Price */}
+                <div>
+                  <div className="flex items-center justify-between mb-2.5">
+                    <span className="font-semibold text-[#2C1F16] uppercase tracking-wider block">Price</span>
+                    {filters.priceRanges.length > 0 && (
+                      <button type="button" onClick={() => updateFilters(prev => ({ ...prev, priceRanges: [] }))} className="text-[10px] text-terracotta underline">Reset</button>
+                    )}
+                  </div>
+                  <div className="space-y-1">
+                    {AVAILABLE_PRICE_RANGES.map((r) => {
+                      const isSelected = filters.priceRanges.includes(r.value);
+                      const count = facetCounts.priceRanges[r.value] || 0;
+                      return (
+                        <button
+                          key={r.value}
+                          type="button"
+                          data-testid={`mobile-option-price-${r.value}`}
+                          aria-pressed={isSelected}
+                          onClick={() => togglePriceRange(r.value)}
+                          className={`w-full text-left py-2 px-2.5 rounded flex items-center justify-between transition-colors ${isSelected ? 'bg-[#2C1F16] text-[#EBDEC7] font-medium' : 'text-[#2C1F16]/80 hover:bg-white'}`}
+                        >
+                          <span>{r.label}</span>
+                          <span className={`text-[10px] tabular-nums ${isSelected ? 'text-[#EBDEC7]/80' : 'text-[#2C1F16]/75'}`}>({count})</span>
                         </button>
                       );
                     })}

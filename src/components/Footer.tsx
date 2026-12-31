@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BeddingCategory } from '../types';
-import { ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { LoomhouseLockup, LoomhouseMonogram } from './LoomhouseLogo';
 
 interface FooterProps {
@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({
   onNavigateHome,
 }) => {
   const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+  const [newsletterNotice, setNewsletterNotice] = useState<string | null>(null);
   const [openSections, setOpenSections] = useState<{ [key: string]: boolean }>({
     shop: false,
     materials: false,
@@ -39,13 +39,16 @@ export const Footer: React.FC<FooterProps> = ({
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
-      setSubscribed(true);
-      setTimeout(() => {
-        setEmail('');
-        setSubscribed(false);
-      }, 4000);
+    const value = email.trim();
+    // Honest state: no capture backend exists yet, so never claim a
+    // signup or promise a welcome code. Validate, then say so plainly.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      setNewsletterNotice('Please enter a valid email address.');
+      return;
     }
+    setNewsletterNotice(
+      'Our newsletter is launching soon — signups are not open yet, so nothing was saved. Please check back shortly.'
+    );
   };
 
   return (
@@ -208,7 +211,7 @@ export const Footer: React.FC<FooterProps> = ({
               Keep Dreaming
             </p>
             <p className="text-xs text-[#2C1F16]/80 leading-relaxed">
-              Join the Loomhouse community for new weaves, rest notes, and 10% off your first order.
+              Join the Loomhouse community for new weaves and rest notes. Newsletter signups open soon.
             </p>
             <form onSubmit={handleSubscribe} className="flex w-full">
               <label htmlFor="footer-newsletter-email" className="sr-only">
@@ -228,12 +231,12 @@ export const Footer: React.FC<FooterProps> = ({
                 className="bg-[#2C1F16] text-[#EBDEC7] px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold rounded-r-xs hover:bg-[#2C1F16]/90 press-scale flex items-center justify-center flex-shrink-0"
                 aria-label="Subscribe to Loomhouse newsletter"
               >
-                {subscribed ? <Check className="w-4 h-4" /> : <span>Sign Up</span>}
+                <span>Sign Up</span>
               </button>
             </form>
-            {subscribed && (
-              <p className="text-[11px] text-[#2C1F16] font-medium animate-fadeIn">
-                Welcome to Loomhouse. Check your inbox for your 10% welcome code.
+            {newsletterNotice && (
+              <p role="status" className="text-[11px] text-[#2C1F16] font-medium animate-fadeIn">
+                {newsletterNotice}
               </p>
             )}
           </div>
@@ -268,9 +271,14 @@ export const Footer: React.FC<FooterProps> = ({
               className="bg-[#2C1F16] text-[#EBDEC7] px-4 py-2.5 text-xs font-semibold rounded-r-xs press-scale flex items-center justify-center flex-shrink-0"
               aria-label="Subscribe to Loomhouse newsletter"
             >
-              {subscribed ? <Check className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+              <ArrowRight className="w-4 h-4" />
             </button>
           </form>
+          {newsletterNotice && (
+            <p role="status" className="text-[11px] text-[#2C1F16] font-medium animate-fadeIn">
+              {newsletterNotice}
+            </p>
+          )}
 
           <div className="space-y-3 text-xs">
             <div className="border-b border-[#C8BAAF] pb-3">

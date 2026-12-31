@@ -1,11 +1,39 @@
 import { Product, BeddingCategory, BeddingMaterial, BedSize, FilterState, FacetCounts } from '../types';
+import { SHOW_RATINGS, SHOW_STOCK_STATES } from '../config';
 
 export const DEFAULT_FILTER_STATE: FilterState = {
   categories: [],
   colors: [],
   materials: [],
   sizes: [],
+  priceRanges: [],
   sortBy: 'featured',
+};
+
+export interface PriceRangeOption {
+  label: string;
+  value: string;
+  min: number;
+  max: number; // exclusive; Infinity for open-ended
+}
+
+export const AVAILABLE_PRICE_RANGES: PriceRangeOption[] = [
+  { label: 'Under Rs. 5,000', value: 'under-5000', min: 0, max: 5000 },
+  { label: 'Rs. 5,000 – 10,000', value: '5000-10000', min: 5000, max: 10000 },
+  { label: 'Rs. 10,000 – 20,000', value: '10000-20000', min: 10000, max: 20000 },
+  { label: 'Rs. 20,000 – 40,000', value: '20000-40000', min: 20000, max: 40000 },
+  { label: 'Over Rs. 40,000', value: 'over-40000', min: 40000, max: Infinity },
+];
+
+/** Entry price used for filtering/sorting: lowest variant price. */
+export const productEntryPrice = (product: Product): number =>
+  product.minPrice || product.price;
+
+export const productInPriceRange = (product: Product, rangeValue: string): boolean => {
+  const range = AVAILABLE_PRICE_RANGES.find((r) => r.value === rangeValue);
+  if (!range) return false;
+  const price = productEntryPrice(product);
+  return price >= range.min && price < range.max;
 };
 
 export const AVAILABLE_CATEGORIES: { label: string; value: BeddingCategory }[] = [
@@ -115,6 +143,21 @@ export function isSizeAvailable(
   });
   if (!hasSize) return false;
 
+  // Dummy stock must not hide sizes while SHOW_STOCK_STATES is off.
+  // (Colourway existence is still honoured.)
+  if (!SHOW_STOCK_STATES) {
+    if (selectedColors && selectedColors.length > 0) {
+      return product.colors.some(c =>
+        selectedColors.some(sc => {
+          const nsc = normalizeText(sc);
+          const nc = normalizeText(c.name);
+          return nc === nsc || nc.includes(nsc) || nsc.includes(nc);
+        })
+      );
+    }
+    return true;
+  }
+
   // Product-level unavailable sizes check
   if (product.unavailableSizes && product.unavailableSizes.some(s => {
     const ns = normalizeText(s);
@@ -200,6 +243,12 @@ export function productMatchesFilters(
     if (!colorMatch) return false;
   }
 
+  // Price facet (OR within group, on entry/lowest variant price)
+  if (filters.priceRanges && filters.priceRanges.length > 0) {
+    const priceMatch = filters.priceRanges.some((r) => productInPriceRange(product, r));
+    if (!priceMatch) return false;
+  }
+
   // Size facet (OR within group, respecting variant availability)
   if (filters.sizes.length > 0) {
     const sizeMatch = filters.sizes.some(sz => 
@@ -225,7 +274,7 @@ export function sortProducts(
     if (sortBy === 'price-high') {
       return (b.minPrice || b.price) - (a.minPrice || a.price);
     }
-    if (sortBy === 'rating') {
+    if (sortBy === 'rating' && SHOW_RATINGS) {
       return b.rating - a.rating;
     }
     // 'featured': Bestsellers prioritized, then default catalogue stability
@@ -285,11 +334,20 @@ export function computeFacetCounts(
     ).length;
   });
 
+  // 5. Price counts (exclude price filter — disjunctive)
+  const nonPriceFilters: FilterState = { ...filters, priceRanges: [] };
+  const priceProducts = products.filter(p => productMatchesFilters(p, nonPriceFilters));
+  const priceCounts: Record<string, number> = {};
+  AVAILABLE_PRICE_RANGES.forEach(r => {
+    priceCounts[r.value] = priceProducts.filter(p => productInPriceRange(p, r.value)).length;
+  });
+
   return {
     categories: categoryCounts,
     colors: colorCounts,
     materials: materialCounts,
     sizes: sizeCounts,
+    priceRanges: priceCounts,
   };
 }
 
@@ -301,7 +359,8 @@ export function getActiveFilterCount(filters: FilterState): number {
     filters.categories.length +
     filters.colors.length +
     filters.materials.length +
-    filters.sizes.length
+    filters.sizes.length +
+    (filters.priceRanges ? filters.priceRanges.length : 0)
   );
 }
 
@@ -400,7 +459,13 @@ export function parseUrlFilters(search: string): FilterState {
   const rawSizes = getValues('size');
   const validSizes = dedupeAndMatch(rawSizes, AVAILABLE_SIZES);
 
-  // 5. Sort
+  // 5. Price ranges (?price=under-5000,5000-10000)
+  const rawPrices = getValues('price');
+  const validPriceRanges = AVAILABLE_PRICE_RANGES
+    .map(r => r.value)
+    .filter(v => rawPrices.some(raw => raw.trim().toLowerCase() === v));
+
+  // 6. Sort
   const sortParam = params.get('sort');
   const validSorts: FilterState['sortBy'][] = ['featured', 'price-low', 'price-high', 'rating'];
   const sortBy = (sortParam && validSorts.includes(sortParam as any))
@@ -412,6 +477,7 @@ export function parseUrlFilters(search: string): FilterState {
     colors: validColors,
     materials: validMaterials,
     sizes: validSizes,
+    priceRanges: validPriceRanges,
     sortBy,
   };
 }
@@ -448,6 +514,7 @@ export function serializeUrlFilters(
   params.delete('fabric');
   params.delete('material');
   params.delete('size');
+  params.delete('price');
   params.delete('sort');
 
   // Categories
@@ -470,6 +537,11 @@ export function serializeUrlFilters(
   // Sizes
   filters.sizes.forEach(sz => {
     if (sz) params.append('size', sz);
+  });
+
+  // Price ranges
+  (filters.priceRanges || []).forEach(r => {
+    if (r) params.append('price', r);
   });
 
   // Sort

@@ -4,6 +4,7 @@ import { Star, Eye, ImageOff } from 'lucide-react';
 import { formatPKR } from '../utils/format';
 import { getColourwayGallery, dedupeColours } from '../utils/colourway';
 import { shopifySrcSet, shopifyImageAtWidth } from '../utils/images';
+import { SHOW_RATINGS } from '../config';
 
 interface ProductCardProps {
   product: Product;
@@ -141,11 +142,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <span className="uppercase tracking-[0.14em] font-medium text-[#2C1F16]/75 truncate max-w-[65%]">
               {product.material}
             </span>
+            {SHOW_RATINGS && (
             <div className="flex items-center space-x-0.5 sm:space-x-1 text-[#2C1F16]/90 flex-shrink-0">
               <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#2C1F16] text-[#2C1F16]" />
               <span className="font-semibold text-[11px] sm:text-xs tabular-nums">{product.rating}</span>
               <span className="text-[#2C1F16]/75 text-[9px] sm:text-[10px] tabular-nums">({product.reviewsCount})</span>
             </div>
+            )}
           </div>
 
           {/* Product Title in Editorial Serif */}

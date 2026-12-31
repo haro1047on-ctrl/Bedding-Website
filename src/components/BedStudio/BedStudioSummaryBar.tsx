@@ -3,9 +3,18 @@ import { BedStudioState, BedSize, BedStudioLayerKey } from '../../types';
 import { ShoppingBag, ChevronDown } from 'lucide-react';
 import { formatPKR } from '../../utils/format';
 
+export interface SuiteCartLine {
+  product: BedStudioState['layers'][BedStudioLayerKey]['product'];
+  color: BedStudioState['layers'][BedStudioLayerKey]['color'];
+  size: BedSize;
+  quantity: number;
+  layerLabel: string;
+}
+
 interface BedStudioSummaryBarProps {
   state: BedStudioState;
   onUpdateMasterSize: (size: BedSize) => void;
+  onAddSuiteToBag?: (lines: SuiteCartLine[], suiteTotal: number) => void;
 }
 
 const SUPPORTED_MASTER_SIZES: BedSize[] = ['Single', 'Double', 'Queen', 'King', 'Super King'];
@@ -13,6 +22,7 @@ const SUPPORTED_MASTER_SIZES: BedSize[] = ['Single', 'Double', 'Queen', 'King', 
 export const BedStudioSummaryBar: React.FC<BedStudioSummaryBarProps> = ({
   state,
   onUpdateMasterSize,
+  onAddSuiteToBag,
 }) => {
   const { masterSize, layers } = state;
 
@@ -99,28 +109,30 @@ export const BedStudioSummaryBar: React.FC<BedStudioSummaryBarProps> = ({
             </p>
           </div>
 
-          {/* Action Button: Bundle checkout coming soon */}
-          <div className="relative group">
-            <button
-              type="button"
-              data-testid="add-suite-to-bag-button"
-              disabled={true}
-              className="py-2.5 px-4 sm:px-6 bg-sand-subtle/70 text-umber/75 border border-sand-border rounded-xs text-xs font-grotesque uppercase tracking-wider font-semibold cursor-not-allowed flex items-center space-x-2"
-              aria-disabled="true"
-              aria-label="Suite Bundle Checkout Coming Soon"
-            >
-              <ShoppingBag className="w-4 h-4 stroke-[1.5] text-umber/50" />
-              <span>Suite Bundle Coming Soon</span>
-            </button>
-
-            {/* Hover Tooltip */}
-            <div className="absolute bottom-full right-0 mb-2 w-64 bg-umber text-chalk text-[11px] font-sans p-3 rounded-xs shadow-elevated opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 ease-loom-out z-50 text-left">
-              <div className="text-[#EBDEC7] font-semibold text-[10px] uppercase tracking-wider mb-1">
-                Individual Layer Configuration
-              </div>
-              Customize your size, fabric, and colourway for each layer above. One-click suite checkout is arriving shortly.
-            </div>
-          </div>
+          {/* Add suite to bag: layers become normal merged cart lines.
+              No bundle discount is invented; total is the sum of layers. */}
+          <button
+            type="button"
+            data-testid="add-suite-to-bag-button"
+            disabled={activeLayers.length === 0 || !onAddSuiteToBag}
+            onClick={() =>
+              onAddSuiteToBag?.(
+                activeLayers.map((l) => ({
+                  product: l.product,
+                  color: l.color,
+                  size: l.size,
+                  quantity: l.quantity,
+                  layerLabel: l.layerLabel,
+                })),
+                suiteTotal
+              )
+            }
+            className="py-2.5 px-4 sm:px-6 bg-[#2C1F16] text-[#EBDEC7] hover:bg-[#2C1F16]/90 border border-[#2C1F16] rounded-xs text-xs font-grotesque uppercase tracking-wider font-semibold press-scale flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            aria-label={`Add suite to bag, ${formatPKR(suiteTotal)}`}
+          >
+            <ShoppingBag className="w-4 h-4 stroke-[1.5]" />
+            <span>Add Suite to Bag — {formatPKR(suiteTotal)}</span>
+          </button>
 
         </div>
 

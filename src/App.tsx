@@ -11,6 +11,7 @@ import { QualityTrust } from './components/QualityTrust';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
 import { SearchModal } from './components/SearchModal';
+import { trackEvent } from './utils/analytics';
 // Heavy views/modals are code-split: catalogue, Bed Studio and product
 // modal load on demand so the homepage initial bundle stays lean.
 const ProductDetailModal = React.lazy(() =>
@@ -50,6 +51,7 @@ const isCatalogSearch = () => {
     p.has('fabric') ||
     p.has('material') ||
     p.has('size') ||
+    p.has('price') ||
     p.has('sort')
   );
 };
@@ -153,11 +155,7 @@ export function App() {
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
-      const prodId = params.get('product');
-      if (prodId) {
-        const found = PRODUCTS.find(p => p.id === prodId || p.id.includes(prodId));
-        if (found) setSelectedProduct(found);
-      }
+      if (params.get('product')) syncProductFromUrl();
       if (params.get('cart') === 'true') {
         setCartOpen(true);
       }
@@ -178,6 +176,8 @@ export function App() {
         const params = new URLSearchParams(window.location.search);
         if (params.get('view') === 'builder') {
           setActiveView('builder');
+          productPushedRef.current = false;
+          syncProductFromUrl();
           return;
         }
         const isCatalog =
@@ -188,8 +188,11 @@ export function App() {
           params.has('fabric') ||
           params.has('material') ||
           params.has('size') ||
+          params.has('price') ||
           params.has('sort');
         setActiveView(isCatalog ? 'catalog' : 'home');
+        productPushedRef.current = false;
+        syncProductFromUrl();
       }
     };
     window.addEventListener('popstate', handlePopState);
@@ -197,6 +200,34 @@ export function App() {
   }, []);
 
   const toastTimerRef = useRef<number | null>(null);
+  // True when we pushed the ?product= entry ourselves, so closing the
+  // modal can use history.back() and Back/Forward stay coherent.
+  const productPushedRef = useRef(false);
+
+  const syncProductFromUrl = () => {
+    const params = new URLSearchParams(window.location.search);
+    const prodId = params.get('product');
+    if (!prodId) {
+      setSelectedProduct(null);
+      setSelectedProductColor(undefined);
+      return;
+    }
+    const found =
+      PRODUCTS.find((p) => p.id === prodId) ||
+      PRODUCTS.find((p) => p.id.includes(prodId));
+    if (!found) {
+      // Invalid slug: ignore gracefully, keep current view.
+      setSelectedProduct(null);
+      setSelectedProductColor(undefined);
+      return;
+    }
+    const colourParam = params.get('variant');
+    const colour = colourParam
+      ? found.colors.find((c) => c.name.toLowerCase() === colourParam.toLowerCase())
+      : undefined;
+    setSelectedProduct(found);
+    setSelectedProductColor(colour);
+  };
 
   const showToast = (message: string) => {
     setToastMessage(message);
@@ -242,7 +273,45 @@ export function App() {
         }
       ];
     });
+    trackEvent('add_to_cart', { product_id: product.id, quantity, value: itemUnitPrice * quantity });
     showToast(`Added ${quantity}x ${product.name} (${color.name}, ${size}) to your bag.`);
+    setCartOpen(true);
+  };
+
+  // Bed Studio: enabled layers become normal cart lines, merged by the
+  // same composite key as single adds. No bundle discount is applied.
+  const handleAddSuiteToBag = (
+    lines: { product: Product; color: ColorVariant; size: BedSize; quantity: number; layerLabel: string }[],
+    suiteTotal: number
+  ) => {
+    setCartItems(prev => {
+      const next = [...prev];
+      for (const line of lines) {
+        const unitPrice = (line.product.variantPrices && line.product.variantPrices[line.size]) ?? line.product.price;
+        const key = `${line.product.id}-${line.color.name}-${line.size}`;
+        const idx = next.findIndex(i => i.id === key);
+        if (idx >= 0) {
+          next[idx] = { ...next[idx], quantity: Math.min(99, next[idx].quantity + line.quantity) };
+        } else {
+          next.push({
+            id: key,
+            product: line.product,
+            selectedColor: line.color,
+            selectedSize: line.size,
+            quantity: line.quantity,
+            unitPrice,
+          });
+        }
+      }
+      return next;
+    });
+    trackEvent('add_suite_to_bag', { layers: lines.length, value: suiteTotal });
+    showToast(`Added your ${lines.length}-layer suite to your bag.`);
+    setCartOpen(true);
+  };
+
+  const openCart = () => {
+    trackEvent('view_cart', { items: totalCartCount });
     setCartOpen(true);
   };
 
@@ -259,6 +328,7 @@ export function App() {
   };
 
   const handleCheckout = () => {
+    trackEvent('begin_checkout', { items: totalCartCount });
     alert('Thank you for exploring Loomhouse! All orders are packaged in reusable natural linen pouches with complimentary express delivery.');
   };
 
@@ -275,6 +345,7 @@ export function App() {
       params.delete('fabric');
       params.delete('material');
       params.delete('size');
+      params.delete('price');
       params.delete('sort');
       const remaining = params.toString();
       const newUrl = window.location.pathname + (remaining ? `?${remaining}` : '') + window.location.hash;
@@ -294,6 +365,7 @@ export function App() {
       params.delete('fabric');
       params.delete('material');
       params.delete('size');
+      params.delete('price');
       params.delete('sort');
       const newUrl = window.location.pathname + '?' + params.toString() + window.location.hash;
       window.history.pushState(null, '', newUrl);
@@ -312,6 +384,7 @@ export function App() {
       params.delete('fabric');
       params.delete('material');
       params.delete('size');
+      params.delete('price');
       params.delete('sort');
       if (category !== 'all') {
         params.set('category', category);
@@ -327,6 +400,41 @@ export function App() {
   const handleSelectProduct = (product: Product, initialColor?: ColorVariant) => {
     setSelectedProduct(product);
     setSelectedProductColor(initialColor);
+    trackEvent('view_product', { product_id: product.id });
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const alreadyThere = params.get('product') === product.id;
+      params.set('product', product.id);
+      if (initialColor) params.set('variant', initialColor.name);
+      else params.delete('variant');
+      const newUrl = window.location.pathname + '?' + params.toString() + window.location.hash;
+      if (alreadyThere) {
+        window.history.replaceState(null, '', newUrl);
+      } else {
+        window.history.pushState(null, '', newUrl);
+        productPushedRef.current = true;
+      }
+    }
+  };
+
+  const handleCloseProduct = () => {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('product')) {
+      if (productPushedRef.current) {
+        productPushedRef.current = false;
+        window.history.back(); // popstate closes the modal
+        return;
+      }
+      const params = new URLSearchParams(window.location.search);
+      params.delete('product');
+      params.delete('variant');
+      const remaining = params.toString();
+      window.history.replaceState(
+        null, '',
+        window.location.pathname + (remaining ? `?${remaining}` : '') + window.location.hash
+      );
+    }
+    setSelectedProduct(null);
+    setSelectedProductColor(undefined);
   };
 
   const handleScrollToSection = (sectionId: string) => {
@@ -364,7 +472,7 @@ export function App() {
       {/* Main Header (Transparent on Hero, Solid on Scroll) */}
       <Header
         cartCount={totalCartCount}
-        onOpenCart={() => setCartOpen(true)}
+        onOpenCart={openCart}
         onOpenSearch={() => setSearchOpen(true)}
         onSelectCategory={handleSelectCategory}
         onOpenBuildBed={handleOpenBuildBed}
@@ -383,6 +491,7 @@ export function App() {
             products={PRODUCTS}
             onNavigateHome={handleNavigateHome}
             onNavigateCatalog={() => handleSelectCategory('all')}
+            onAddSuiteToBag={handleAddSuiteToBag}
           />
           </React.Suspense>
         ) : activeView === 'home' ? (
@@ -454,10 +563,7 @@ export function App() {
           product={selectedProduct}
           initialColor={selectedProductColor}
           isOpen={!!selectedProduct}
-          onClose={() => {
-            setSelectedProduct(null);
-            setSelectedProductColor(undefined);
-          }}
+          onClose={handleCloseProduct}
           onAddToCart={handleAddToCart}
           onOpenSizeGuide={() => setSizeGuideOpen(true)}
         />

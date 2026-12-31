@@ -5,6 +5,7 @@ import { Product, BedSize, ColorVariant } from '../types';
 import { X, Star, ShieldCheck, Plus, Minus, ChevronDown, Check, ArrowLeft, ArrowRight, ImageOff } from 'lucide-react';
 import { formatPKR } from '../utils/format';
 import { shopifySrcSet, shopifyImageAtWidth } from '../utils/images';
+import { SHOW_RATINGS, SHOW_STOCK_STATES } from '../config';
 
 interface ProductDetailModalProps {
   product: Product;
@@ -21,6 +22,18 @@ interface ProductDetailModalProps {
   onOpenSizeGuide: () => void;
 }
 
+// Dummy stock states are hidden until SHOW_STOCK_STATES is enabled.
+const unavailableFor = (product: Product, colorName?: string): BedSize[] => {
+  if (!SHOW_STOCK_STATES || !product) return [];
+  if (colorName && product.colorUnavailableSizes?.[colorName]) {
+    return product.colorUnavailableSizes[colorName];
+  }
+  if (colorName === product.colors?.[0]?.name && product.unavailableSizes) {
+    return product.unavailableSizes;
+  }
+  return [];
+};
+
 export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   product,
   initialColor,
@@ -33,9 +46,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const [selectedSize, setSelectedSize] = useState<BedSize>(() => {
     if (!product || !product.sizes || product.sizes.length === 0) return 'Queen';
     const initCol = initialColor || product.colors?.[0];
-    const unavail = (product.colorUnavailableSizes && initCol && product.colorUnavailableSizes[initCol.name])
-      || (initCol && initCol.name === product.colors[0]?.name ? product.unavailableSizes : [])
-      || [];
+    const unavail = unavailableFor(product, initCol?.name);
     return product.sizes.find(s => !unavail.includes(s)) || product.sizes[0];
   });
   const [selectedImageIndex, setSelectedImageIndex] = useState<number>(0);
@@ -56,9 +67,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   useEffect(() => {
     if (product) {
       const defColor = initialColor || product.colors[0];
-      const unavail = (product.colorUnavailableSizes && defColor && product.colorUnavailableSizes[defColor.name])
-        || (defColor && defColor.name === product.colors[0]?.name ? product.unavailableSizes : [])
-        || [];
+      const unavail = unavailableFor(product, defColor?.name);
       const validSize = product.sizes.find(s => !unavail.includes(s)) || product.sizes[0];
 
       setSelectedColor(defColor);
@@ -108,16 +117,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     : 0;
 
   // Authentic Unavailable Sizes for Active Colourway (Unconditional hook)
-  const currentUnavailableSizes = useMemo<BedSize[]>(() => {
-    if (!product) return [];
-    if (product.colorUnavailableSizes && selectedColor?.name && product.colorUnavailableSizes[selectedColor.name]) {
-      return product.colorUnavailableSizes[selectedColor.name];
-    }
-    if (selectedColor?.name === product.colors?.[0]?.name && product.unavailableSizes) {
-      return product.unavailableSizes;
-    }
-    return [];
-  }, [product, selectedColor?.name]);
+  const currentUnavailableSizes = useMemo<BedSize[]>(
+    () => unavailableFor(product, selectedColor?.name),
+    [product, selectedColor?.name]
+  );
 
   const isSelectedSizeUnavailable = currentUnavailableSizes.includes(selectedSize);
 
@@ -187,9 +190,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     setIsTransitioning(false);
 
     // Reconcile size availability for the newly selected colourway
-    const newUnavailable = (product.colorUnavailableSizes && product.colorUnavailableSizes[color.name])
-      || (color.name === product.colors[0]?.name ? product.unavailableSizes : [])
-      || [];
+    const newUnavailable = unavailableFor(product, color.name);
 
     if (newUnavailable.includes(selectedSize)) {
       // Find the first available size for this colourway
@@ -398,11 +399,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <span className="uppercase tracking-widest font-semibold text-[#2C1F16]">
                   {product.category}
                 </span>
+                {SHOW_RATINGS && (
                 <div className="flex items-center space-x-1 text-[#2C1F16]">
                   <Star className="w-3.5 h-3.5 fill-[#2C1F16] text-[#2C1F16]" />
                   <span className="font-medium tabular-nums">{product.rating}</span>
                   <span className="text-[#2C1F16]/70 tabular-nums">({product.reviewsCount} reviews)</span>
                 </div>
+                )}
               </div>
 
               {/* Title & Dynamic Price */}

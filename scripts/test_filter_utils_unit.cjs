@@ -25,6 +25,7 @@ function loadProductionModule(relPath) {
   const filePath = path.join(__dirname, '..', relPath);
   const result = esbuild.buildSync({
     entryPoints: [filePath],
+    bundle: true,
     write: false,
     format: 'cjs',
     target: 'node18',
@@ -201,8 +202,11 @@ console.log('\n--- SECTION 4: isSizeAvailable Production Function with Inventory
 const corduroyQuiltCover = PRODUCTS.find(p => p.id === 'corduroy-quilt-cover-russet');
 assertUnit(!!corduroyQuiltCover, 'Target product corduroy-quilt-cover-russet exists in authentic catalogue');
 
-assertUnit(isSizeAvailable(corduroyQuiltCover, 'Double', ['Olive']) === false, 'isSizeAvailable: Olive in Double is unavailable on corduroy quilt cover');
-assertUnit(isSizeAvailable(corduroyQuiltCover, 'King', ['Olive']) === false, 'isSizeAvailable: Olive in King is unavailable on corduroy quilt cover');
+// Stock data is dummy and SHOW_STOCK_STATES=false (src/config.ts), so
+// dummy-unavailable sizes must NOT present as sold out. Flip these back
+// when the client supplies a real stock list and the flag is enabled.
+assertUnit(isSizeAvailable(corduroyQuiltCover, 'Double', ['Olive']) === true, 'isSizeAvailable: dummy stock hidden, Olive in Double not sold out');
+assertUnit(isSizeAvailable(corduroyQuiltCover, 'King', ['Olive']) === true, 'isSizeAvailable: dummy stock hidden, Olive in King not sold out');
 assertUnit(isSizeAvailable(corduroyQuiltCover, 'Queen', ['Olive']) === true, 'isSizeAvailable: Olive in Queen is available on corduroy quilt cover');
 assertUnit(isSizeAvailable(corduroyQuiltCover, 'Double', ['Russet']) === true, 'isSizeAvailable: Russet in Double is available on corduroy quilt cover');
 assertUnit(isSizeAvailable(corduroyQuiltCover, 'Double', ['Olive', 'Russet']) === true, 'isSizeAvailable OR rule: Double available when both Olive and Russet are selected');
@@ -275,37 +279,14 @@ function refHasSize(p, sz, selectedColors) {
     return ns === normSize || ns.startsWith(normSize);
   });
   if (!hasBase) return false;
-  if (p.unavailableSizes && p.unavailableSizes.some(s => {
-    const ns = s.toLowerCase().replace(/[-_]+/g, ' ').trim();
-    return ns === normSize || ns.startsWith(normSize);
-  })) return false;
-
+  // Dummy stock hidden (SHOW_STOCK_STATES=false): unavailable lists ignored,
+  // colourway existence still honoured.
   if (selectedColors && selectedColors.length > 0) {
-    const matching = p.colors.filter(c => selectedColors.some(sc => {
+    return p.colors.some(c => selectedColors.some(sc => {
       const nsc = sc.toLowerCase().replace(/[-_]+/g, ' ').trim();
       const nc = c.name.toLowerCase().replace(/[-_]+/g, ' ').trim();
       return nc === nsc || nc.includes(nsc) || nsc.includes(nc);
     }));
-    if (matching.length === 0) return false;
-    return matching.some(c => {
-      const unavail = p.colorUnavailableSizes && p.colorUnavailableSizes[c.name];
-      if (!unavail) return true;
-      return !unavail.some(s => {
-        const ns = s.toLowerCase().replace(/[-_]+/g, ' ').trim();
-        return ns === normSize || ns.startsWith(normSize);
-      });
-    });
-  }
-
-  if (p.colorUnavailableSizes && Object.keys(p.colorUnavailableSizes).length > 0) {
-    return p.colors.some(c => {
-      const unavail = p.colorUnavailableSizes && p.colorUnavailableSizes[c.name];
-      if (!unavail) return true;
-      return !unavail.some(s => {
-        const ns = s.toLowerCase().replace(/[-_]+/g, ' ').trim();
-        return ns === normSize || ns.startsWith(normSize);
-      });
-    });
   }
   return true;
 }
