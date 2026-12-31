@@ -41,7 +41,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
   const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
   const matchedColour = (p: Product) =>
-    p.colors.find(c => tokens.some(tok => c.name.toLowerCase().includes(tok))) || p.colors[0];
+    // Prefer an exact colour-name word match (e.g. "cloud" in "Warm Cloud")
+    // over a substring hit inside another word, to cut false positives.
+    p.colors.find(c =>
+      tokens.some(tok => c.name.toLowerCase().split(/[^a-z0-9]+/).includes(tok))
+    ) ||
+    p.colors.find(c => tokens.some(tok => c.name.toLowerCase().includes(tok))) ||
+    p.colors[0];
   const searchResults = tokens.length === 0
     ? []
     : products.filter(p => {

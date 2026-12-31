@@ -81,21 +81,30 @@ export function App() {
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return [];
       const restored: CartItem[] = [];
-      for (const entry of parsed) {
+      const byKey = new Map<string, CartItem>();
+      for (const entry of parsed.slice(0, 100)) {
         const product = PRODUCTS.find((p) => p.id === entry?.productId);
         if (!product) continue;
         const color = product.colors.find((c) => c.name === entry?.colorName);
         if (!color || !product.sizes.includes(entry?.size)) continue;
         const quantity = Math.min(99, Math.max(1, Math.floor(Number(entry?.quantity) || 1)));
         const unitPrice = (product.variantPrices && product.variantPrices[entry.size]) ?? product.price;
-        restored.push({
-          id: `${product.id}-${color.name}-${entry.size}`,
-          product,
-          selectedColor: color,
-          selectedSize: entry.size,
-          quantity,
-          unitPrice,
-        });
+        const key = `${product.id}-${color.name}-${entry.size}`;
+        const existing = byKey.get(key);
+        if (existing) {
+          existing.quantity = Math.min(99, existing.quantity + quantity);
+        } else {
+          const item: CartItem = {
+            id: key,
+            product,
+            selectedColor: color,
+            selectedSize: entry.size,
+            quantity,
+            unitPrice,
+          };
+          byKey.set(key, item);
+          restored.push(item);
+        }
       }
       return restored;
     } catch {

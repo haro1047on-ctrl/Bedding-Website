@@ -72,7 +72,13 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       }
     };
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setActiveDropdown(null);
+      if (event.key === 'Escape' && activeDropdown) {
+        const trigger = dropdownRef.current?.querySelector<HTMLElement>(
+          `[data-testid="filter-dropdown-${activeDropdown}"]`
+        );
+        setActiveDropdown(null);
+        trigger?.focus();
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleEscape);
@@ -80,7 +86,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, []);
+  }, [activeDropdown]);
 
   // Listen to browser Back/Forward navigation (popstate)
   useEffect(() => {
@@ -156,7 +162,6 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         : [...prev.categories, cat];
       return { ...prev, categories: nextCats };
     });
-      setActiveDropdown(null);
   };
 
   const toggleMaterial = (mat: BeddingMaterial) => {
@@ -167,7 +172,6 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         : [...prev.materials, mat];
       return { ...prev, materials: nextMats };
     });
-      setActiveDropdown(null);
   };
 
   const toggleColor = (colLabel: string) => {
@@ -178,7 +182,6 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         : [...prev.colors, colLabel];
       return { ...prev, colors: nextColors };
     });
-      setActiveDropdown(null);
   };
 
   const toggleSize = (sz: BedSize) => {
@@ -189,7 +192,6 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         : [...prev.sizes, sz];
       return { ...prev, sizes: nextSizes };
     });
-      setActiveDropdown(null);
   };
 
   const removeFilter = (type: 'category' | 'material' | 'color' | 'size', value: string) => {
@@ -414,7 +416,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                             </div>
                             <span>{cat.label}</span>
                           </div>
-                          <span className="text-[10px] text-soft-graphite/50 tabular-nums">({count})</span>
+                          <span className="text-[10px] text-soft-graphite/75 tabular-nums">({count})</span>
                         </button>
                       );
                     })}
@@ -480,7 +482,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                             </div>
                             <span className="truncate">{mat.label}</span>
                           </div>
-                          <span className="text-[10px] text-soft-graphite/50 tabular-nums">({count})</span>
+                          <span className="text-[10px] text-soft-graphite/75 tabular-nums">({count})</span>
                         </button>
                       );
                     })}
@@ -549,7 +551,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                             </span>
                             <span className="truncate">{c.label}</span>
                           </div>
-                          <span className="text-[10px] text-soft-graphite/50 tabular-nums ml-1">({count})</span>
+                          <span className="text-[10px] text-soft-graphite/75 tabular-nums ml-1">({count})</span>
                         </button>
                       );
                     })}
@@ -615,7 +617,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                             </div>
                             <span>{s.label}</span>
                           </div>
-                          <span className="text-[10px] text-soft-graphite/50 tabular-nums">({count})</span>
+                          <span className="text-[10px] text-soft-graphite/75 tabular-nums">({count})</span>
                         </button>
                       );
                     })}

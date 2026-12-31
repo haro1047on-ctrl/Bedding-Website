@@ -861,7 +861,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className="w-full min-h-[44px] text-left text-sm font-sans text-soft-graphite hover:text-olive-ink flex items-center justify-between py-2"
                         >
                           <span>{item.label}</span>
-                          <span className="text-xs text-umber/40">{item.count}</span>
+                          <span className="text-xs text-umber/75">{item.count}</span>
                         </button>
                       ))}
                     </div>
@@ -889,7 +889,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className="w-full min-h-[44px] text-left text-sm font-sans text-soft-graphite hover:text-olive-ink flex items-center justify-between py-2"
                         >
                           <span>{item.label}</span>
-                          <span className="text-xs text-umber/40">{item.count}</span>
+                          <span className="text-xs text-umber/75">{item.count}</span>
                         </button>
                       ))}
                     </div>
@@ -917,7 +917,7 @@ export const Header: React.FC<HeaderProps> = ({
                           className="w-full min-h-[44px] text-left text-sm font-sans text-soft-graphite hover:text-olive-ink flex items-center justify-between py-2"
                         >
                           <span>{item.label}</span>
-                          <span className="text-xs text-umber/40">{item.count}</span>
+                          <span className="text-xs text-umber/75">{item.count}</span>
                         </button>
                       ))}
                     </div>

@@ -993,6 +993,7 @@ function cleanup(chromeProc) {
   } catch (e) {}
 
   const reportPath = 'scripts/results/phase3_interaction_test_results.json';
+  fs.mkdirSync(require('path').dirname(reportPath), { recursive: true });
   fs.writeFileSync(reportPath, JSON.stringify({
     timestamp: new Date().toISOString(),
     branch: currentBranch,

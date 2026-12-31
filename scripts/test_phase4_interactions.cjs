@@ -1214,6 +1214,7 @@ async function run() {
 
       const finalExitCode = (process.exitCode || (passedTests === totalTests && totalTests > 0 ? 0 : 1));
 
+      fs.mkdirSync('scripts/results', { recursive: true });
       fs.writeFileSync(
         'scripts/results/phase4_interaction_test_results.json',
         JSON.stringify({

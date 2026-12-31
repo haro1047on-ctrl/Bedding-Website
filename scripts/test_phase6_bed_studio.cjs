@@ -944,6 +944,7 @@ async function run() {
       };
 
       const outPath = path.join(process.cwd(), 'scripts', 'results', 'phase6_bed_studio_test_results.json');
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
       fs.writeFileSync(outPath, JSON.stringify(resultsPayload, null, 2), 'utf-8');
       console.log(`[EVIDENCE] Test results successfully written to: ${outPath}`);
 
