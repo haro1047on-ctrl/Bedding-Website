@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO(client-domain): update origins to the client domain at launch. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://bedding-website-eight.vercel.app/</loc></url>
+  <url><loc>https://bedding-website-eight.vercel.app/?view=catalog</loc></url>
+  <url><loc>https://bedding-website-eight.vercel.app/?view=builder</loc></url>
+</urlset>

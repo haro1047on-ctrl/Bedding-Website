@@ -24,7 +24,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const USER_DATA_DIR = path.join(__dirname, '..', 'scratch_chromedir_phase3');
 const PORT = 5198;
 
@@ -992,7 +992,7 @@ function cleanup(chromeProc) {
     currentBranch = execSync('git branch --show-current', { encoding: 'utf8' }).trim();
   } catch (e) {}
 
-  const reportPath = 'src/data/phase3_interaction_test_results.json';
+  const reportPath = 'scripts/results/phase3_interaction_test_results.json';
   fs.writeFileSync(reportPath, JSON.stringify({
     timestamp: new Date().toISOString(),
     branch: currentBranch,

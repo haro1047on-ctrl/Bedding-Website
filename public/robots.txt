@@ -1,0 +1,5 @@
+# TODO(client-domain): update the sitemap origin at launch.
+User-agent: *
+Allow: /
+
+Sitemap: https://bedding-website-eight.vercel.app/sitemap.xml

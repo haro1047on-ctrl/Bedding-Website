@@ -50,3 +50,6 @@ scratch_next_data.json
 sheetsociety_product_urls.json
 scratch_*
 scratch/
+
+# Test run outputs
+scripts/results/

@@ -34,7 +34,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const USER_DATA_DIR = path.join(__dirname, '..', 'scratch_chromedir_interactions');
 const PORT = 5199;
 
@@ -669,7 +669,7 @@ function cleanup(chromeProc) {
     currentBranch = execSync('git branch --show-current', { encoding: 'utf8' }).trim();
   } catch (e) {}
 
-  const interactionReportPath = 'src/data/client_interaction_test_results.json';
+  const interactionReportPath = 'scripts/results/client_interaction_test_results.json';
   fs.writeFileSync(interactionReportPath, JSON.stringify({
     timestamp: new Date().toISOString(),
     branch: currentBranch,

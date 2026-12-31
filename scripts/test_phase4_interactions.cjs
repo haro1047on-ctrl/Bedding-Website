@@ -42,7 +42,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const USER_DATA_DIR = path.join(__dirname, '..', 'scratch_chromedir_phase4');
 const PORT = 5197;
 
@@ -1215,7 +1215,7 @@ async function run() {
       const finalExitCode = (process.exitCode || (passedTests === totalTests && totalTests > 0 ? 0 : 1));
 
       fs.writeFileSync(
-        'src/data/phase4_interaction_test_results.json',
+        'scripts/results/phase4_interaction_test_results.json',
         JSON.stringify({
           timestamp: new Date().toISOString(),
           branch: currentBranch,

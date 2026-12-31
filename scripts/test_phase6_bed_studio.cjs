@@ -24,7 +24,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const USER_DATA_DIR = path.join(__dirname, '..', 'scratch_chromedir_phase6');
 const PORT = 5199;
 
@@ -943,7 +943,7 @@ async function run() {
         records: testRecords
       };
 
-      const outPath = path.join(process.cwd(), 'src', 'data', 'phase6_bed_studio_test_results.json');
+      const outPath = path.join(process.cwd(), 'scripts', 'results', 'phase6_bed_studio_test_results.json');
       fs.writeFileSync(outPath, JSON.stringify(resultsPayload, null, 2), 'utf-8');
       console.log(`[EVIDENCE] Test results successfully written to: ${outPath}`);
 

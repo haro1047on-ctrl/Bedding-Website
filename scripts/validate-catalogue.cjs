@@ -367,7 +367,7 @@ async function runValidation() {
   const searchCode = fs.readFileSync('src/components/SearchModal.tsx', 'utf8');
   if (searchCode.includes('product.images[0]') || searchCode.includes('product.images[')) {
     reportFail('SearchModal.tsx contains fallback to product.images!');
-  } else if (!searchCode.includes('ImageOff') || !searchCode.includes('primaryGallery[0]')) {
+  } else if (!searchCode.includes('ImageOff') || !(searchCode.includes('primaryGallery[0]') || searchCode.includes('getColourwayImage'))) {
     reportFail('SearchModal.tsx lacks the 3-tier colourway resolver or missing-image placeholder!');
   } else {
     console.log('[PASS] SearchModal.tsx: zero fallback to product.images (3-tier resolution & ImageOff placeholder enforced)');
